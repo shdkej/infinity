@@ -260,3 +260,9 @@
 - **PO 통합:** 기존 3-case candidate에서 정상/충돌/근거부족 verdict를 유지하고, 충돌 2쌍에 각각 원문 라벨·URL·관측시각·문구를 인라인 귀속했다. PO focused harness 재실행 및 byte-compare PASS: 3 cases, 5 fallback assertions, 2 provenance pairs, external calls 0; normal/insufficient 기존 저장 verdict carry-forward. 최종 output SHA-256 `aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea`. 기존 `current-result.md`/receipt도 실행·C/A·hash를 기록한다.
 - **보존/증거 경계:** 원격 첨부 4개+receipt의 수신본은 receipt와 SHA 5/5 일치; KL 로컬 복사본 6개(README 포함)도 checksum 확인. 다만 원격 receipt는 `published_receipt:null`, 상태 `content_reviewed_remote_preservation_pending`; Windows 원본 경로/원격 게시완료는 검증하지 않았다. 출처 내용은 모두 reported-unverified이며 live 값·현재 신청 가능성·고객 행동/수요 증거가 아니다.
 - **다음 단계:** 밤 계약은 낮 결과·수용 기준·이 증거 해시를 반영하되 실제 Goal 시작은 22:00 KST, 종료 12/1 08:00, SAM 검수 08:10 그대로. 낮 업무는 18:00에 닫고 제품 구현/게시·외부 접근은 하지 않는다.
+
+### 2026-11-30 22:05 KST — CMO PO-artifact 경로 정정·야간 평가 재개
+
+- **상황:** CMO의 승인된 read-only 사전확인이 기존 receipt/KL 패키지 검증 후 PO `current-result.md`와 `customer_flow_candidate_output.json` 경로를 찾지 못해 평가 보류로 종료한 것을 확인했다. 해당 PO 산출물은 이미 승인된 경로 `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/`에 존재한다.
+- **조치/착수 확인:** 기존 `agent:marketing:main`에 정확한 절대경로와 입력 파일 목록을 한 차례 인계하고, 기존 야간 계약 범위에서 고객 문구의 수용/기각 C/A를 작성하도록 했다. sessions_send는 queued 접수됐고, 이후 native inventory에서 같은 기존 main이 `running`으로 확인됐다. 새 session/Goal/cron은 생성하지 않았다.
+- **현 상태/다음 확인:** CMO의 실제 산출물·판정은 아직 회수되지 않아 완료 주장하지 않는다. 기존 CMO main 회신이 오면 exact PO input을 읽었는지, reported-unverified 경계를 유지하는지 직접 검수하고 C/A를 취합한다. PO의 승인된 offline candidate 실행은 기존 main에서 진행 중이며 별도 재배정하지 않는다. 외부 재조회, 제품 변경·배포, 비용/권한 변경은 제외한다.
