@@ -297,3 +297,11 @@
 ### 2026-11-30 22:59 KST — 소스 checkout·조건부 배포 경로 확인
 
 - Project task status at 2026-11-30 22:59 KST: the designated checkout `/home/ubuntu/workspace/space/infra-aws-static-sites/sites/policycock/` contains only README.md and the Space main tree has unrelated changes; do not edit/stage it. Existing policycock worktree `/home/ubuntu/workspace/worktrees/policycock-detail-provenance-20261201` was read-only checked: clean `codex/policycock-detail-provenance-20261201`, HEAD equals origin/main `e1592ed894d98ed01652e1596ff2ff20db3954bf`; PO is executing source inventory there. No product source change is confirmed yet. Deployment condition: `projects/policycock/PROJECT.md` §2 and `TASKS.md` PC-005 record the prior explicit user authorization “스페이스로 정적배포해줘”; policycock README specifies scoped `dist/` push and existing static-site workflow, no Terraform for this UI change. The PO was steered to use that existing route only after required tests, otherwise leave unshipped; no new infrastructure/cost/permissions.
+
+
+### 2026-11-30 23:03 KST — Windows Genie 결과 상태 보정
+
+- 사용자 제공 local office-activity 확인에 따르면 Windows `genie-remote` 작업 `a4887cd6b67c675adcbe494d`는 22:48:38–22:56:11 KST 실행 후 `ended` 상태다. 이를 실제 실행 완료 상태로만 기록하고 브라우저 검증 성공으로 간주하지 않는다.
+- 기존 managed handoff 경로(`/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/` 및 KL remote-journey-source 기록)를 exact run ID로 확인했으나 결과/receipt artifact를 찾지 못했다. 상태는 `run ended, result unrecovered`. 동일 thread 작업을 중복 실행하지 않는다.
+- delegated Slack read는 provider/account-context 권한 경계로 거부됐다. CLI·토큰·다른 계정으로 우회하지 않으며, 기존 Slack message가 sent인 사실은 결과 수락/검증과 구분한다.
+- 다음: 기존 승인 경로에서 artifact/receipt가 전달되면 근거를 검수하고 변경 preview URL/revision이 준비됐을 때 같은 요청의 후속 브라우저 검증으로 연결한다. 그 전까지 성공 미확정으로 유지한다.
