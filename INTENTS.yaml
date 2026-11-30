@@ -270,7 +270,10 @@ lanes:
     source: user-authorized daily proposal; OPENCLAW_COMMON.md §2.1.1
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
-    next_action: r3 Do/C/A·receipt 완료 후 의미 있는 개선 P를 같은 기존 main들에 연결했다. CMO run d2c3b3ee-2400-4109-b7eb-071413cf637e는 실제 연도·당시 단계·등록 출처만 쓰는 카드/fallback 개선안을 계획 중이며, PO run b780cdac-5029-4453-adb0-8f7351f6e88b는 기존 fixture로 현행 코드와 managed-only 최소 수정 후보를 비교하는 P를 계획 중이다. SAM은 P를 검토한 뒤 Do를 승인한다. root native cron list로 기존 16:00/17:55/22:00/22:05/익일08:00/08:10, 신규 4 checkpoint 및 09:00 계획을 확인했고 09:00 payload 보완도 확인됨; SAM get not-found는 가시성 제한이며 예약 누락이 아니다. 예약은 root 소유, SAM 추가 변경 없음.
+    next_action: >-
+      CMO r4 C/A는 부분 PASS(정적자료의 연도·당시 단계·출처만; 마지막 기록일과 URL live 응답 미확인). PO r4 managed-only 비교는 4 fixture PASS/0 외부 호출, 후보 PASS·현행 코드 FAIL이며 product source 미변경; phase registry는 agent tool unavailable로 미검증. 오늘 새 공개 시장 원문은 아직 없다.
+      원격 Windows Genie P를 13:32:47 KST 기존 Slack thread 1795997240.220709에서 요청했고 receipt 1796013167.514739 확인. 기존 market-map의 공식 대안 1–2곳에서 비로그인 검색→상세→원문/재방문 흐름 조사; SAM 검토 전 Do 시작 금지.
+      P가 오면 기존 thread에서 즉시 검토 후 승인된 Do로 연결한다. 14:00 KST 기존 checkpoint에서 실제 run·첫 page evidence 확인, 이미 running이면 중복 인계 금지. root 소유 cron/Common/PRD는 SAM이 수정하지 않는다. 기존 밤 제어/익일 검수 유지. 상세는 artifacts/team-day-plan-20261130/work/plan.md.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
