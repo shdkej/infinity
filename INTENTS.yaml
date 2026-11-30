@@ -273,7 +273,7 @@ lanes:
     next_action: >-
       CMO r4 C/A는 부분 PASS(정적자료의 연도·당시 단계·출처만; 마지막 기록일과 URL live 응답 미확인). PO r4 managed-only 비교는 4 fixture PASS/0 외부 호출, 후보 PASS·현행 코드 FAIL이며 product source 미변경; phase registry는 agent tool unavailable로 미검증. 오늘 새 공개 시장 원문은 아직 없다.
       원격 Windows Genie P를 13:32:47 KST 기존 Slack thread 1795997240.220709에서 요청했고 receipt 1796013167.514739 확인. 기존 market-map의 공식 대안 1–2곳에서 비로그인 검색→상세→원문/재방문 흐름 조사; SAM 검토 전 Do 시작 금지.
-      P가 오면 기존 thread에서 즉시 검토 후 승인된 Do로 연결한다. 14:00 KST 기존 checkpoint에서 실제 run·첫 page evidence 확인, 이미 running이면 중복 인계 금지. root 소유 cron/Common/PRD는 SAM이 수정하지 않는다. 기존 밤 제어/익일 검수 유지. 상세는 artifacts/team-day-plan-20261130/work/plan.md.
+      root snapshot 13:37:31 KST는 원격 working만 보여 주며 P/Do/시장근거는 미확인. P가 오면 14:00 전이라도 즉시 검토·Do 승인·첫 page evidence를 회수하고, 기존 14:00 checkpoint에서 다시 확인하되 already-running이면 중복 인계 금지. 13:30 checkpoint history receipt는 미확인; root manual due 시도 ran:false/already-running process f06bc547-f456-46a3-82ed-5fbcb284bc13. 자동 미실행으로 단정 금지. root가 14/15/17 및 09:00 payload에 Genie를 포함했고 시간·대상·활성·발송·야간 불변(`jobs-final/config-verification.json`). 낮 종료 경계 18:00 KST 이후; 17:00은 checkpoint. root 소유 cron/Common/PRD는 SAM 미수정; 기존 밤 제어/익일 검수 유지. 상세 artifacts/team-day-plan-20261130/work/plan.md.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
