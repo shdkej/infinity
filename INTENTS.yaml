@@ -270,7 +270,7 @@ lanes:
     source: user-authorized daily proposal; OPENCLAW_COMMON.md §2.1.1
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
-    next_action: 16:00 오후 기획·17:55 목표 검수 후 기존 담당자가 22:00 야간 실행, 익일 08:00 종료·08:10 결과 검수로 이어간다(KST).
+    next_action: 13:30 KST 기존 recovery main의 중앙 점검. 고딘/피오 P run(각각 6fd7efdc-cb6e-4a15-9a46-76be18f8f0c0 / 7a9d52a9-edb8-424c-961d-774e1debcf05)을 중복 전송 없이 회수해 SAM이 검토하고, 승인 범위의 실제 Do→즉시 C/A→같은 담당자 후속으로 연결한다. 단발 중앙 점검 13:30/14:00/15:00/17:00 설치. 기존 16:00/09시 계획 예약은 자동화 권한상 조회 불가로 수정·대체하지 않음. 야간 22:00–08:00 및 08:10 검수 manifest 보존.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
