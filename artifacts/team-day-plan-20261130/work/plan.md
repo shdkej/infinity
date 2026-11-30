@@ -345,3 +345,10 @@
 - **배포/라이브 근거:** 기존 Space AWS static workflow Actions `46440324583` (`557c31b`)와 `46441616588` (`055664d`) 모두 GitHub에서 Success 확인; 후자는 S3 sync/CloudFront invalidation 완료를 PO receipt에 기록. `https://policy.minimalcollector.com/`는 web fetch HTTP 200, live verification receipt는 53개 dist assets/세 경로 byte match/정책 10건 fallback/375px Chromium을 기록. SAM이 `qa/live-policy-detail-source-fallback-375.png` (SHA-256 `c4e7b96ee33d40034fcb57b51a2bc7b42bc930854fe79b07b38fcbd453357998`)를 직접 열어 실제 상세 화면의 unknown 안내·링크 억제를 확인했다.
 - **범위/C/A:** 현행 timeline 자료에는 provenance 원문/관측시각이 없어 라이브는 source unknown과 링크 억제가 맞다. 완전 출처 비교는 synthetic fixture test만. 고객 효과·현재 효력·신청 가능성 미검증. `case_source_opened` 기존 consent gate 유지, 출처/URL/phrase analytics 속성 추가 없음.
 - **남은 항목:** Windows Genie `a4887cd6b67c675adcbe494d`의 결과/receipt는 끝내 미회수; Slack 권한 우회나 재실행 없이 이 상태로 둔다. 실제 제품 구현·live browser 테스트는 Linux Chromium에서 통과했지만 이 remote result criterion은 미완료이므로 기존 08:00 stop/08:10 final review에서 recovery 여부만 확인하고 Goal close 여부를 판단한다.
+
+
+### 2026-12-01 04:00 KST — Windows 결과 회수 체크포인트
+
+- 기존 #desk thread `1795997240.220709`에서 마지막으로 읽은 메시지 `1796056257.253289` 이후 새 메시지 없음(`hasMore:false`). SAM이 기존 `teamday-po/current-result.md`, `receipt.md`, `remote-journey-source` 관련 기록을 exact run ID `a4887cd6b67c675adcbe494d`로 좁혀 확인했지만 새 결과/보존 영수증은 없다. 기존 PO receipt의 `result unrecovered`와 일치한다.
+- **상태:** Windows 작업은 `ended` 보고까지만 확인; 검증 성공은 주장하지 않는다. Product UI, `npm test`/check, 배포 및 라이브 Linux Chromium C/A는 완료. 남은 유일한 외부 의존성은 해당 Windows browser run의 실제 artifact/receipt 수신·검수다.
+- **행동/재개 조건:** 기존 담당자·thread·요청을 유지하며 중복 실행하지 않는다. Slack 권한 거부는 우회하지 않는다. 원래 managed artifact/receipt가 도착하면 SAM이 바로 읽고 C/A 반영; 미도착이면 05:00 KST에 동일한 원본/managed 경로만 재확인한다(60분 이내). 새 Goal/session/cron은 만들지 않고 기존 08:00 종료·08:10 최종 검수 경계를 보존한다.
