@@ -270,7 +270,7 @@ lanes:
     source: user-authorized daily proposal; OPENCLAW_COMMON.md §2.1.1
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
-    next_action: 13:30 KST 기존 recovery main의 중앙 점검. 고딘/피오 P run(각각 6fd7efdc-cb6e-4a15-9a46-76be18f8f0c0 / 7a9d52a9-edb8-424c-961d-774e1debcf05)을 중복 전송 없이 회수해 SAM이 검토하고, 승인 범위의 실제 Do→즉시 C/A→같은 담당자 후속으로 연결한다. 단발 중앙 점검 13:30/14:00/15:00/17:00 설치. 기존 16:00/09시 계획 예약은 자동화 권한상 조회 불가로 수정·대체하지 않음. 야간 22:00–08:00 및 08:10 검수 manifest 보존.
+    next_action: r3 Do/C/A·receipt 완료 후 의미 있는 개선 P를 같은 기존 main들에 연결했다. CMO run d2c3b3ee-2400-4109-b7eb-071413cf637e는 실제 연도·당시 단계·등록 출처만 쓰는 카드/fallback 개선안을 계획 중이며, PO run b780cdac-5029-4453-adb0-8f7351f6e88b는 기존 fixture로 현행 코드와 managed-only 최소 수정 후보를 비교하는 P를 계획 중이다. SAM은 P를 검토한 뒤 Do를 승인한다. root native cron list로 기존 16:00/17:55/22:00/22:05/익일08:00/08:10, 신규 4 checkpoint 및 09:00 계획을 확인했고 09:00 payload 보완도 확인됨; SAM get not-found는 가시성 제한이며 예약 누락이 아니다. 예약은 root 소유, SAM 추가 변경 없음.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
