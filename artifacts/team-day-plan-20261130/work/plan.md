@@ -322,3 +322,11 @@
 - **CMO link:** 완료된 r9를 반복하지 않고 실제 `dist/` copy를 검토하도록 기존 CMO main followup queued; normal/equal, source difference, missing-evidence copy만 검토하며 product edit은 요청하지 않음.
 - **Windows limitation:** `genie-remote` run ended per user-provided office-activity update; actual browser evidence/receipt remains unrecovered. No duplicate run or alternate Slack credentials/read bypass. Local PO browser harness is the available equivalent for implementation/DOM pathways; Windows-specific result stays unresolved.
 - **Next:** PO code fix+focused/full regression and local browser preview; CMO rendered-copy review; SAM integrate C/A and assess existing approved Space static-site workflow. Next result check is on the current PO/CMO run returns; existing 12/1 08:00 stop, 08:10 review remain.
+
+
+### 2026-11-30 23:24 KST — CMO r10 UI 보완 검수·PO 회귀 진행
+
+- **CMO r10 검수:** `ui-review-r10.md` SHA-256 `4114f557a3485149914596bea0798633fd3d4eae8a56eaabc8fe049c5a9a967e`, receipt `81ef5e77ed446c5b96046f9b0fe0327758e90e0fbd99fc1bc1df34f39e476c38`, metadata JSON 유효. 동등 문구·서로 다른 출처·완전 provenance 게이트는 PASS. 누락 provenance unknown 안내와 빈 날짜 scheduled 표기 두 결함 및 실제 데이터 coverage gap을 기록. CMO 리뷰는 source/code 정적 검토이며 브라우저·screenshot 검증은 아님.
+- **현재 diff 대조:** PO worktree의 `renderSourceRows`는 불완전 출처 시 unknown 안내를 노출하고, 날짜 없는 scheduled 항목은 `일정 시점 미기록`으로 표시한다. 정상 scheduled 문구는 `자료 표기: 예정`으로 한정하며 browser assertion도 추가된 상태를 확인. 실제 legacy data에는 원문 phrase/관측시각이 없으므로 실제 행은 보수적 unknown fallback으로 두고, 두 출처 비교는 injected test fixture coverage로 구분한다. 이 한계를 PO에 전달했다.
+- **회귀 진행:** 기존 PO main은 전체 `npm test`를 실행 중(기존 run `9bb0a106-3285-4c78-9bb3-1d1df0b25e84`); 아직 종료 결과가 없어 PASS 주장 없음. 통과 후 SAM이 실제 출력·screenshot·동의 gated event 계약을 확인한다. Windows Genie `a4887cd6b67c675adcbe494d`는 ended지만 artifact/receipt 미회수이므로 별도 브라우저 성공은 미확정. 기존 static deploy 경로는 승인 확인됐으나 테스트 전 배포하지 않는다.
+- **다음:** PO 전체 테스트와 preview 증거를 같은 run에서 회수하고, 통과 시 C/A 및 배포 가능 단계 판단을 이어간다. Windows proof 미회수·실제 데이터 provenance 부족·고객효과 미측정은 각각 범위를 제한해 명시한다. 기존 Goal ID·12/1 08:00 종료·08:10 검수는 유지한다.
