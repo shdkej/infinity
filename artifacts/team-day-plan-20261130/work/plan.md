@@ -292,3 +292,8 @@
 - **실제 착수:** 기존 CMO main followup `599855bf-2b5f-4794-9f89-67f44b6f6bff`, PO main followup `9bb0a106-3285-4c78-9bb3-1d1df0b25e84` 접수 후 두 session 모두 `running` 확인. CMO는 고객/시장 근거와 필요한 공개 원문·문구/효과 기준, PO는 실제 소스 구현·회귀/브라우저 및 측정 준비 담당. Windows Genie는 기존 Slack #desk thread `1795997240.220709`에서 `<@U0CHX8QA7S8>` 멘션 포함 검증요청을 전송, Slack delivery receipt `1796046515.669449`; 실제 수락·브라우저 결과는 아직 미회수.
 - **checkout 경계:** 지정 main checkout에는 README만 있고 working tree에 대규모 무관 변경이 있어 손대거나 stage하지 않는다. PO에게 실제 소스가 있는 기존 shared-repo worktree들의 ancestry/status를 확인하고 안전한 기존 checkout을 선택하도록 정정 steer를 보냈다.
 - **다음 확인:** PO가 기존 worktree/정본 소스를 확정하고 코드를 착수했는지, CMO 실제 근거/기획 결과, Windows Genie의 thread 응답과 브라우저 접수/결과를 회수한다. 08:00 전에 구현·회귀·브라우저·계측 준비·배포여부 각각 완료/차단을 판단해 Goal을 닫는다.
+
+
+### 2026-11-30 22:59 KST — 소스 checkout·조건부 배포 경로 확인
+
+- Project task status at 2026-11-30 22:59 KST: the designated checkout `/home/ubuntu/workspace/space/infra-aws-static-sites/sites/policycock/` contains only README.md and the Space main tree has unrelated changes; do not edit/stage it. Existing policycock worktree `/home/ubuntu/workspace/worktrees/policycock-detail-provenance-20261201` was read-only checked: clean `codex/policycock-detail-provenance-20261201`, HEAD equals origin/main `e1592ed894d98ed01652e1596ff2ff20db3954bf`; PO is executing source inventory there. No product source change is confirmed yet. Deployment condition: `projects/policycock/PROJECT.md` §2 and `TASKS.md` PC-005 record the prior explicit user authorization “스페이스로 정적배포해줘”; policycock README specifies scoped `dist/` push and existing static-site workflow, no Terraform for this UI change. The PO was steered to use that existing route only after required tests, otherwise leave unshipped; no new infrastructure/cost/permissions.
