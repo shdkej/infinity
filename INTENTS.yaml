@@ -289,8 +289,9 @@ lanes:
         approve: teamday:v1:20261130:r1:mQ7x3R9n:approve
         revise: teamday:v1:20261130:r1:mQ7x3R9n:revise
         skip: teamday:v1:20261130:r1:mQ7x3R9n:skip
-      message_id: null
-      thread_id: null
+      message_id: '1795997240.220709'
+      thread_id: '1795997240.220709'
+      sent_at: '2026-11-30T00:07:20Z'
   active: []
   latest_cycle:
     cycle_id: backlog-triage-2026-10-29-role-watchers-r32

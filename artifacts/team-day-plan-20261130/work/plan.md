@@ -73,4 +73,4 @@
 - approve: `teamday:v1:20261130:r1:mQ7x3R9n:approve`
 - revise: `teamday:v1:20261130:r1:mQ7x3R9n:revise`
 - skip: `teamday:v1:20261130:r1:mQ7x3R9n:skip`
-- 계획 발송 전 상태: pending, message/thread ID는 발송 영수증 확인 후 기록
+- 실제 발송·원문 대조: message/thread `1795997240.220709`, 2026-11-30 09:07:20 KST. Slack 원문에서 본문·3개 value 확인; 현재 선택 대기
