@@ -1,20 +1,22 @@
 {
-  "objective": "기존 r4 mock 결과와 보고된 포털 여정의 증거 등급·제품 흐름 한계를 단일 내부 메모 night-evidence-bridge.md로 구분한다.",
+  "objective": "낮에 검증한 3-case customer-flow candidate를 4-case+로 확장해 normal / reported source conflict / insufficient evidence / empty-field fallback을 재현 가능한 오프라인 검증 패키지로 완성하고, 사용자 판단에 필요한 provenance/copy contract를 CMO와 맞춘다.",
   "success_criteria": [
-    "한 파일에서 synthetic verified와 reported/unverified를 구분하고 기존 근거 경로를 연결한다.",
-    "URL·현재 신청 가능성·고객행동/수요·정책콕 UI·back/scroll은 unknown/untested로 유지한다.",
-    "포털/기관의 보고된 마감 문구를 그대로 보존하고 충돌을 임의 해소하거나 데이터를 보정하지 않는다.",
-    "제품 수정·배포 완료나 고객 검증 완료를 주장하지 않는다."
+    "최종 existing candidate harness 재현 PASS; 최소 normal, source conflict, insufficient, missing-field 사례와 source/date/status/time fallback 결과를 검증하고 외부 호출 0을 확인한다.",
+    "충돌하는 각 문구 쌍마다 exact reported label, URL, phrase, 개별 KST observation time을 inline provenance로 연결하고 둘 다 reported_unverified로 유지한다.",
+    "누락된 source URL은 링크를 억제하고, date/status/source/time 누락은 보수적 fallback으로 unknown/incomplete 처리하며 현재값·신청가능성을 추정하지 않는다.",
+    "낮 최종 output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea와 fixture/harness/source hashes를 재현 근거로 기록한다.",
+    "실제 public page/live 값, UI/운영, 신청 가능성, 고객 행동·수요는 미검증으로 명시; 제품소스/배포/외부접근은 금지한다."
   ],
   "scope": [
-    "시간: 기존 제어 2026-11-30 22:00–2026-12-01 08:00 KST. SAM의 P 검수 완료 전과 22:00 전에는 Goal/Do를 시작하지 않는다.",
-    "입력: 기존 teamday-po current-result.md, r4 p1_candidate_compare_output.json, r5 plan.md, 원장에 복구한 포털 원문 보고. 원격 내용은 보고 수준으로만 사용한다.",
-    "출력: /home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/night-evidence-bridge.md 한 파일.",
-    "제외: 새 조사·URL 접속·브라우저 실행·제품/Space 소스·설정·권한·배포·계정/API/실사용자 자료·공개/모집/광고/지출."
+    "시간: actual Goal/Do는 2026-11-30 22:00–2026-12-01 08:00 KST에만; 기존 SAM 검수 08:10. 낮은 18:00 종료. 이 계약 갱신은 실행 시작이 아니다.",
+    "입력: 낮 Do `customer_flow_candidate.py`, 3-case fixture/output, CMO walkthrough receipt, KL remote journey source package; exact artifact strings and timestamps only from preserved files.",
+    "출력: `customer_flow_improvement_candidate.py`, fixture/harness/output 및 기존 `current-result.md`/`receipt.md` 업데이트—모두 `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/` 아래.",
+    "제외: policycock product/source/project/Space 변경, UI 구현/운영/배포, 새 공개 조사/URL 조회/브라우저, API/계정/credential, 고객 원시 데이터·모집·연락, 게시·제출·광고·지출·권한, 새 session/cron."
   ],
   "evidence": [
-    "직접 검증 가능한 기존 결과: outputs/managed/2026-11-30/teamday-po/current-result.md 및 p1_candidate_compare_output.json (synthetic mock/fixture; 제품 동작 검증 아님).",
-    "reported/unverified: Slack thread 1795997240.220709, Windows Genie message 1796021580.572699, remote run ego-taskspace-54, reported artifact SHA-256 c978b8bee1eed11067bdadff92d0da1366860eb0b70b98b1e241a6b45b2a8b1b.",
-    "기존 receipt는 revision do-market-journey-4, reported SHA-256 05fc8b33…d4e351; capture 없음 및 published_receipt:null을 보존한다."
+    "PO existing managed current-result.md and customer_flow_candidate_output.json; output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; focused harness byte-compare PASS (3 cases, 5 fallback assertions, 2 provenance pairs, external calls 0).",
+    "PO existing candidate/fixture/harness under /home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po; exact SHA values documented in current-result.md/receipt.md.",
+    "CMO receipt `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/receipt.md`, SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923; 5 isolated fallback assertions PASS.",
+    "KL preserved remote-journey-source README and exact artifacts; attachment integrity 5/5, but remote `published_receipt:null`. These remain reported/unverified, not live evidence."
   ]
 }

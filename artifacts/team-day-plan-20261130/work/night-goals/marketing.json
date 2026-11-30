@@ -1,22 +1,21 @@
 {
-  "objective": "오늘 설문 원문, 기존 저장 제품 지표 원문(있을 때만), 보고된 포털 관찰을 출처별 한계와 함께 대조해 고객가설 1개와 반대 설명 1개의 지원 여부를 분석 메모 1개로 남긴다.",
+  "objective": "기존 고객·정적 카드·reported portal evidence와 PO 오프라인 candidate를 연결해, 출처·관측시점 차이를 사용자가 판단하도록 돕는 문구/정보 흐름 개선안 1세트를 평가하고 기각/수용 근거를 남긴다.",
   "success_criteria": [
-    "설문 원문의 문항·분기·응답 분모를 직접 연결하고 H1/A1에 해당하는 질문만 분자/분모와 함께 요약한다.",
-    "저장된 PostHog 원본과 관측시각·기간·이벤트/사용자 정의가 기존 경로에서 확인될 때만 사용하며, 없으면 PENDING으로 남기고 요약값으로 대체하지 않는다.",
-    "포털 원문 artifact/URL을 기존 경로에서 직접 확인할 수 있을 때만 출처별 문구·관측시각을 인용하고, 없으면 reported/PENDING으로 남긴다.",
-    "설문·제품 로그·조사자 포털 여정의 모집단과 측정 차이를 분리하고, 결론은 제한적 지지·대안 우세·판단불가 중 근거에 맞게 표시한다.",
-    "산출물은 night-hypothesis-r5.md 한 파일이며 고객 수요·대표성·PMF·지불의사·반복사용을 확정하지 않는다."
+    "39/146은 설문 보기 문장/해당 분기 자기보고로만 인용하며 고객 발화·시장수요로 확장하지 않는다.",
+    "보고된 각 source phrase는 정확한 라벨·URL·해당 KST 관측시각에 연결하고 reported_unverified로 표기; 충돌을 자동으로 해소하거나 현재값이라 단정하지 않는다.",
+    "정상/출처충돌/근거부족/empty-field fallback에서 카피 후보와 사용 흐름을 비교하고 source/date/status/time 누락 시 보수적 표기·링크 억제 기준을 반영한다.",
+    "PO 최종 output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea와 CMO fallback receipt SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923를 입력 증거로 연결한다.",
+    "현재 공고 효력·신청 가능성·고객 행동/수요·사용성 검증 완료를 주장하지 않는다; 기각 기준은 날짜를 확인일처럼 표시, 충돌 자동 해결, 근거 없는 활성 링크."
   ],
   "scope": [
-    "시간: 기존 제어 2026-11-30 22:00–2026-12-01 08:00 KST 중 최대 90분. SAM 승인과 22:00 경계 전에는 시작하지 않는다.",
-    "입력: 기존 설문 PDF/XLSX, 기존 CMO managed C/A·계획, 저장된 PostHog 원문(현재 확인되지 않음), 원격 포털 관찰(보고 수준이며 원문 artifact는 현재 미확인).",
-    "출력: /home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/night-hypothesis-r5.md 한 파일.",
-    "제외: 외부 출처 검색·브라우저 재탐색·API/계정 조회·모집·인터뷰·연락·게시·광고·지출·권한 확대·제품 변경/배포."
+    "실행 가능 시간: 기존 2026-11-30 22:00–2026-12-01 08:00 KST; 기존 SAM 검수는 08:10. 낮 종료 18:00, 밤 Goal 시작 22:00를 보존한다. 지금 실제 Goal/Do를 시작하지 않는다.",
+    "입력: CMO `receipt.md`, `scenario-check-r4.md`, `plan-r6.md`; PO `current-result.md` 및 `customer_flow_candidate_output.json`; KL 보존 `reports/team-day-plan-20261130/remote-journey-source`의 4 원문/receipt.",
+    "제외: 새 고객 접촉/모집, 공개 브라우저/외부 URL 재조회, API/계정, 원시 개인정보, 광고/게시/연락/제출/지출/권한 확대, 제품/UI 소스 변경/배포."
   ],
   "evidence": [
-    "검증할 원본: /home/ubuntu/workspace/projects/policycock/reports/customer-survey-2026-11-19/source/dooit-survey-report.pdf (SHA-256 88340e9fcc03a737225441b6fcb511fd0f073438067ef338732032cf362441cd).",
-    "검증할 원본: /home/ubuntu/workspace/projects/policycock/reports/customer-survey-2026-11-19/source/respondent-data.xlsx (SHA-256 6a30ee14cf6ecd59c1cfdfe2e1ca86e2c6029e051c2bd3559763db7d59cc043a); 개인 응답 행/식별정보를 산출물에 복사하지 않는다.",
-    "기존 저장 제품 근거: CMO managed의 기존 findings/current-result와 원래 수집된 지표 export만 사용. export가 없으면 지표 근거 PENDING.",
-    "포털 근거: SAM 원장에 연결된 Slack 원문 thread 1795997240.220709 및 Windows Genie 회신 message 1796021580.572699; 원격 artifact 본문은 직접 미검증이므로 관찰은 reported/unverified."
+    "CMO existing receipt: Q8 self-report limitations, static card walkthrough and r7 five fallback assertions PASS; SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923.",
+    "PO current-result.md and candidate output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; harness PASS, provenance pairs/fallback assertions and 0 external calls.",
+    "KL preserved remote-journey-source files with README and per-file hashes; 5/5 receipt hash matching, but remote published receipt remains null; treat exact phrases/times as reported-only.",
+    "Night output path remains existing managed CMO directory; summarize acceptance decision and open gaps, not a recap-only memo."
   ]
 }
