@@ -89,11 +89,11 @@
 ## 실제 승인 후 실행·인계 기록
 
 - **사용자 알림:** 원문 Slack thread `1795997240.220709`에 복구 이유·남은 시간표·제외 범위를 실제 줄바꿈 3줄로 한 번 전송. receipt `1796006215.306219` (11:36 KST); 공개 보고는 이 원문만 사용.
-- **고딘 CMO:** 실제 실행 session `agent:marketing:subagent:1e4b8cb5-7a3e-4531-9b41-210ce3c22c89`, 최초 run `5530a5db-9c56-4106-8e5e-63f2386198cb`. Plan r1 직접 열람·검수 뒤에만 Do를 허용했습니다. Plan 경로 `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/plan.md` (실제 파일시각 11:37:59 KST), 결과 `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/findings.md` 및 `receipt.md` 직접 열람 완료. 결과는 기존 조사·보존 집계만 사용하고 표본/분모와 반대 설명을 보존했으며, 신규 외부 조회·게시·모집은 없음. SAM의 Plan 검토 후 후속 run `5ff2c8cb-24e4-4be7-91d9-12f78b81520e`로 실행을 인계해 완료했습니다.
-- **피오 PO:** 실제 실행 session `agent:genie:subagent:775e94a9-3847-40fd-9b40-392fb301c469`, Plan run `149094c2-2260-481c-9602-7f3a7936c29f`; Plan `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/plan.md`와 receipt를 직접 열어 검수했습니다(실제 파일시각 11:38:34 KST). 저장자료만 사용하며 계정/API·코드/설정 변경 없는 단일 읽기전용 대조안으로 적합. SAM 검토 후 Do follow-up `b92c290a-4b03-4723-b804-98a83e2a215a`를 발송했으며, 해당 시점에는 실제 검증 결과를 아직 받지 못해 대기 상태입니다.
+- **고딘 CMO:** 실제 실행 session `agent:marketing:subagent:1e4b8cb5-7a3e-4531-9b41-210ce3c22c89`, 최초 run `5530a5db-9c56-4106-8e5e-63f2386198cb`. Plan r1 직접 열람·검수 뒤에만 Do를 허용했습니다. Plan 경로 `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/plan.md` (실제 파일시각 11:37:59 KST), 결과 `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/findings.md` 및 `receipt.md` 직접 열람 완료. 11:52 KST 첫 C에서 결과 파일까지 대조: 계획된 분석 산출물·표본/분모·반대 설명이 있으며 실행 범위 준수. 신규 외부 조회·게시·모집 없음. SAM의 Plan 검토 후 후속 run `5ff2c8cb-24e4-4be7-91d9-12f78b81520e`로 Do 완료. 고객가설 자체는 검증 완료가 아니라 미검증으로 남음.
+- **피오 PO:** 실제 실행 session `agent:genie:subagent:775e94a9-3847-40fd-9b40-392fb301c469`, Plan run `149094c2-2260-481c-9602-7f3a7936c29f`; Plan `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/plan.md`와 receipt를 직접 열어 검수했습니다(실제 파일시각 11:38:34 KST). 저장자료만 사용하며 계정/API·코드/설정 변경 없는 단일 읽기전용 대조안으로 적합. SAM 검토 후 Do follow-up `b92c290a-4b03-4723-b804-98a83e2a215a`를 발송. 11:43 KST에 `current-result.md`·`receipt.md`가 생성됐고, 11:52 KST 첫 C에서 직접 열어 대조했습니다. 결과는 부분 통과: 정의·분모와 저장된 값은 대조됐지만 GA4 25/26 차이·timezone/추출시각·동의율·중복률은 미해결로 명시. 계정 접근/API/설정/광고 조작 없이 승인된 저장자료 한정 실행.
 - **hj 여행 상태:** session `agent:hj:main`, 회신 run `c6ebe227-b152-47d4-bd49-a01749b04aa1`에서 11:39 KST 상태를 확인. 현재 도시·실제 이동·예약은 미확인. 최신 dashboard data는 11/25 생성, 위치 기록은 11/26 Bolivia이며 계획상 11/20–29 Bolivia, 11/29–12/19 Patagonia지만 이후 실제 이동·항공/숙소 예약 근거는 없음. 새 예약·변경·연락은 하지 않았습니다.
 - **원격 Windows 지니:** 기존 유지보수 요청이 별도로 존재한다는 계획 기록은 확인했으나, 이번 세션의 Slack read는 provider/account context가 없어 실패했고 연결된 node 목록에도 원격 Windows 실행기가 보이지 않았습니다. 중복 handoff를 보내지 않았으며 기존 요청의 승인 대기/실행/영수증은 미검증 상태입니다. 이는 고딘·피오의 오늘 낮 업무를 막지 않습니다.
-- **C 회수 예약:** 첫 결과 확인은 오늘 11:58 KST의 유한한 1회 실행 `1ab3124f-811e-4f32-a366-b4cd066e66c6`로 현재 session `agent:main:team-day-recovery-20261130`에 연결. 당일 종료 회수는 17:55 KST one-shot `b3e9c565-c815-45bc-b603-65392e12b7f4`로 연결했습니다. 상시 cron은 추가하지 않았습니다. 두 실행은 별도 체크이며, 실제 수신 전에는 C 완료로 간주하지 않습니다.
+- **C 회수 예약:** 첫 C는 2026-11-30 11:52:44 KST에 SAM이 직접 회수·검증했습니다(원래 예정한 11:58보다 앞당김). 따라서 미실행 11:58 one-shot `1ab3124f-811e-4f32-a366-b4cd066e66c6`는 중복 방지를 위해 제거했습니다. 당일 종료 회수는 17:55 KST one-shot `b3e9c565-c815-45bc-b603-65392e12b7f4`로 현재 session `agent:main:team-day-recovery-20261130`에 계속 연결되어 있습니다. 상시 cron은 추가하지 않았으며 실제 종료 C는 아직 미수행.
 
 ## SAM 제출 근거 점검 (read-only; 2026-11-30 11:42–11:48 KST)
 
@@ -102,3 +102,11 @@
 - [노성호_활동보고서](https://docs.google.com/document/d/1S1PcsW1BHZtoTSXWT9TkXTt1zZMYO7m9/edit)는 Drive metadata상 11/26 수정본이었습니다. 문서 기재 지출 7건·₩1,959,675(광고 항목 ₩499,675, 설문 ₩495,000 포함)와 멘토링 기록을 읽었으나 영수증/거래내역과 대조하지 않았습니다. 11/27–30 추가 지출이나 최종 금액도 확인되지 않았으므로 이 문서 숫자를 12/1 최종치로 단정하지 않습니다.
 - 11/28 저장 분석 기록상 GA4 11/21–27 sessions 25와 채널 행 합 26의 차이는 미해결, PostHog 227은 동의 집계 이벤트 건수이며 신청 3건은 고유 신청/완료로 확인되지 않았습니다. Instagram 유료 광고 계정/Insights는 PC-009 기록에서 조회 불가였고, `instagram / social` 유입으로 유료성과를 대체하지 않습니다. 사용자가 정한 12/1 13:00 마감은 변경하지 않았으며 문서 수정·외부 제출은 하지 않았습니다.
 - 읽은 원본: `/home/ubuntu/workspace/projects/policycock/reports/customer-survey-2026-11-19/analysis.md`, `source/respondent-data.xlsx`, `projects/policycock/CHANNELS.md`, `TASKS.md`, `docs/INTEGRATIONS.md`, Drive의 위 두 제출 초안. 새 기록은 이 SAM 소유 Infinity plan에만 저장합니다.
+
+
+### 첫 C 결과 — 2026-11-30 11:52 KST
+
+- 검증 담당 SAM이 실제 실행 세션·파일을 직접 확인: 고딘 Plan→검수→Do→`findings.md`/`receipt.md` 산출물 PASS (범위·근거 경계 준수; 고객 수요 가설 자체는 미검증); 피오 Plan→검수→Do→`current-result.md`/`receipt.md` 산출물 PARTIAL PASS (저장 정의·값 대조, 25/26 차이 등 확인 불가를 명시).
+- hj 회신은 현재 일정·예약을 확정하지 못하고 실제 위치/이동 증거 없음으로 상태를 분리했습니다. SAM 제출 근거 점검 결과와 원격 지니 미검증 상태도 같은 원장에 기록했습니다.
+- 미완료: 원격 Windows 지니의 기존 요청/영수증 확인; 제출 초안의 132개 커뮤니티 글 출처 연결, 활동보고서 11/27–30 변동·영수증 대조. 이는 현재 계정/문서 접근·증거 한계이며, 외부 제출·야간 Goal을 시작할 사유가 아닙니다.
+- 다음 실질 연결: 17:55 KST one-shot `b3e9c565-c815-45bc-b603-65392e12b7f4`에서 당일 산출물·남은 막힘·18:00 종료 상태를 다시 직접 검증하고 같은 Infinity 원장에 닫습니다.
