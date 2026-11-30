@@ -27,7 +27,9 @@
 
 ### 피오 — 대체 제품의 기능·가격·탐색 흐름
 
+- **조사 방식 시험:** 사용자 요청으로 첫 승인 조사에 Google Gemini판 `gemini-deep-research`를 사용한다. 조사 전 이름 검색·본문 읽기를 확인하고, 필요하면 2개 트랙·트랙당 최대 8개 검색/도구 단계로 진행한다. 실제 원문·반대 근거·시간/도구 사용량과 다음 개선/실험 결정을 같은 산출물에 남기며 한국어로 보고한다. 상세 절차는 AGENT DAILY의 「피오의 Gemini Deep Research 시험」을 따른다. 현재 스킬 설치·읽기 점검은 조사 실행/완료나 하루 승인으로 세지 않는다.
 - **질문:** K-Startup·기업마당과 새로 발견한 관련 서비스는 공고 검색부터 자격·일정·담당기관 원문 확인까지 어떤 기능과 탐색 흐름을 제공하며, 공개된 가격·변경 이력은 무엇인가?
+- **설치 검증:** Prompt Archive `94e9a3f`의 고정 upstream `6a5e364114af46a31afd64f833a41e3d83271da6`을 피오 전용으로 연결했다. native skills 목록에서 eligible/modelVisible을 확인했고 SAM·고딘에는 새 스킬이 노출되지 않는다. 기존 MIT 스킬·다른 카탈로그 항목은 보존했다. 독립 Red 검토 PASS이며 실제 조사 효과는 첫 실행 후 판단한다. Context Pack: `/home/ubuntu/.local/state/openclaw/gemini-deep-research-trial-20261201-context.json`; 사용 근거는 AI의 복잡성 감시(290–298행), Tool의 완료 주체(90–94행), AGENT DAILY의 시장조사 계약이다.
 - **고정 웹 후보:** [K-Startup](https://www.k-startup.go.kr/web), [기업마당](https://www.bizinfo.go.kr/), [디스콰이엇](https://disquiet.io/)의 관련 제품 원문.
 - **고정 SNS 후보:** EO X, Threads·Instagram에서 발견한 관련 서비스의 공식 계정·실제 이용 후기. 게시물 목록만으로 제품 성능이나 수요를 단정하지 않는다.
 - **새 출처 탐색:** 검색에서 발견한 대체 서비스의 실제 제품 페이지·가격 페이지·변경 공지 중 질문에 직접 답하는 원문을 후보로 선정한다. 경쟁사 기능·가격은 실제 확인된 범위만 적는다.
