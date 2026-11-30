@@ -8,7 +8,10 @@
     "실제 public page/live 값, UI/운영, 신청 가능성, 고객 행동·수요는 미검증으로 명시; 제품소스/배포/외부접근은 금지한다.",
     "CMO r8의 결정 기준을 반영한다: provenance·모호함 보류는 조건부 내부 구조 수용; 무조건 open_official_source 사용자 CTA/자동 현행 판정/구현은 보류한다. 내부 advice와 customer_action은 구분하고 synthetic 정상 사례에 고객용 CTA를 내지 않는다.",
     "fallback regression은 완전한 seed에서 한 필드만 누락하는 독립 검사로 수행한다. 출처명/URL/관측시각 중 하나라도 빠지면 해당 source-row link를 숨기고, 날짜/상태 결손은 unknown/incomplete 및 고객 행동 없음으로 처리한다.",
-    "재현 harness는 변경 가능한 append-only CMO receipt의 과거 hash에 직접 의존하지 않는다. immutable CMO r8 evaluation SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5와 거기서 인용된 기존 CMO receipt/output hash를 검증한다."
+    "재현 harness는 변경 가능한 append-only CMO receipt의 과거 hash에 직접 의존하지 않는다. immutable CMO r8 evaluation SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5와 거기서 인용된 기존 CMO receipt/output hash를 검증한다.",
+    "기존 3개 classification은 보존하되 무조건 `open_official_source`를 고객 CTA로 노출하지 않고, 내부 후보 advice와 customer_action을 분리한다. 모든 synthetic/reported cases는 customer_action null/disabled.",
+    "완전한 in-memory seed에서 year/date/stage/status/source_label/source_reference/observed_at을 하나씩 제거하는 7개 isolated assertions를 실행한다; source label·URL·관측시각 누락 링크 false, date/status 누락 unknown/incomplete 및 action 없음.",
+    "최종 harness 2회 실행 결과와 persisted output이 byte-identical이고 0 external calls여야 한다; 변경된 CMO r8 evaluation immutably pin해 이후 append-only receipt 변경으로 재현을 깨뜨리지 않는다."
   ],
   "scope": [
     "시간: actual Goal/Do는 2026-11-30 22:00–2026-12-01 08:00 KST에만; 기존 SAM 검수 08:10. 낮은 18:00 종료. 이 계약 갱신은 실행 시작이 아니다.",
@@ -21,6 +24,8 @@
     "PO existing candidate/fixture/harness under /home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po; exact SHA values documented in current-result.md/receipt.md.",
     "CMO receipt `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/receipt.md`, SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923; 5 isolated fallback assertions PASS.",
     "KL preserved remote-journey-source README and exact artifacts; attachment integrity 5/5, but remote `published_receipt:null`. These remain reported/unverified, not live evidence.",
-    "CMO r8 immutable evaluation `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional accept info structure, reject unconditional CTA, identifies missing-observed_at link gate."
+    "CMO r8 immutable evaluation `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional accept info structure, reject unconditional CTA, identifies missing-observed_at link gate.",
+    "Final night package output SHA-256 0cbe78d6adbd8ffbf0e16f700f7786826d53f35dbe050b1ea68a76bc286176a8; candidate bf6a3c9ccc4af6e083e2f2484c2920f80085d03d98e8d41e29305a537e86346d; harness dcafc2c7f7a50f33ab549ad9a25f43d038775502c99776eff96834dff7310173; fixture 6cce20a6c306f1e681c8603d496973ff5db9e2d14ac4ef8171a567e67d134f1d. SAM reran twice, output byte-identical, PASS (4 cases/7 isolated assertions/2 provenance pairs/0 calls).",
+    "CMO r8 evaluation SHA d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional internal information architecture acceptance; customer CTA/current-status judgment/product implementation remain held."
   ]
 }

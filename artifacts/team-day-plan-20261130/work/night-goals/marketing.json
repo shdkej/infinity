@@ -16,6 +16,8 @@
     "CMO existing receipt: Q8 self-report limitations, static card walkthrough and r7 five fallback assertions PASS; SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923.",
     "PO current-result.md and candidate output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; harness PASS, provenance pairs/fallback assertions and 0 external calls.",
     "KL preserved remote-journey-source files with README and per-file hashes; 5/5 receipt hash matching, but remote published receipt remains null; treat exact phrases/times as reported-only.",
-    "Night output path remains existing managed CMO directory; summarize acceptance decision and open gaps, not a recap-only memo."
+    "Night output path remains existing managed CMO directory; summarize acceptance decision and open gaps, not a recap-only memo.",
+    "CMO r8 evaluation artifact `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; CMO C/A conditionally accepts provenance structure and ambiguity hold; rejects unconditional CTA/current-state adjudication.",
+    "Final PO night package output SHA-256 0cbe78d6adbd8ffbf0e16f700f7786826d53f35dbe050b1ea68a76bc286176a8; SAM independent double-run byte-match PASS, 4 cases, 7 isolated fallbacks, 2 reported source pairs, 0 external calls; customer actions disabled."
   ]
 }
