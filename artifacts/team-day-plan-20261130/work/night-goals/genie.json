@@ -5,7 +5,10 @@
     "충돌하는 각 문구 쌍마다 exact reported label, URL, phrase, 개별 KST observation time을 inline provenance로 연결하고 둘 다 reported_unverified로 유지한다.",
     "누락된 source URL은 링크를 억제하고, date/status/source/time 누락은 보수적 fallback으로 unknown/incomplete 처리하며 현재값·신청가능성을 추정하지 않는다.",
     "낮 최종 output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea와 fixture/harness/source hashes를 재현 근거로 기록한다.",
-    "실제 public page/live 값, UI/운영, 신청 가능성, 고객 행동·수요는 미검증으로 명시; 제품소스/배포/외부접근은 금지한다."
+    "실제 public page/live 값, UI/운영, 신청 가능성, 고객 행동·수요는 미검증으로 명시; 제품소스/배포/외부접근은 금지한다.",
+    "CMO r8의 결정 기준을 반영한다: provenance·모호함 보류는 조건부 내부 구조 수용; 무조건 open_official_source 사용자 CTA/자동 현행 판정/구현은 보류한다. 내부 advice와 customer_action은 구분하고 synthetic 정상 사례에 고객용 CTA를 내지 않는다.",
+    "fallback regression은 완전한 seed에서 한 필드만 누락하는 독립 검사로 수행한다. 출처명/URL/관측시각 중 하나라도 빠지면 해당 source-row link를 숨기고, 날짜/상태 결손은 unknown/incomplete 및 고객 행동 없음으로 처리한다.",
+    "재현 harness는 변경 가능한 append-only CMO receipt의 과거 hash에 직접 의존하지 않는다. immutable CMO r8 evaluation SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5와 거기서 인용된 기존 CMO receipt/output hash를 검증한다."
   ],
   "scope": [
     "시간: actual Goal/Do는 2026-11-30 22:00–2026-12-01 08:00 KST에만; 기존 SAM 검수 08:10. 낮은 18:00 종료. 이 계약 갱신은 실행 시작이 아니다.",
@@ -17,6 +20,7 @@
     "PO existing managed current-result.md and customer_flow_candidate_output.json; output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; focused harness byte-compare PASS (3 cases, 5 fallback assertions, 2 provenance pairs, external calls 0).",
     "PO existing candidate/fixture/harness under /home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po; exact SHA values documented in current-result.md/receipt.md.",
     "CMO receipt `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/receipt.md`, SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923; 5 isolated fallback assertions PASS.",
-    "KL preserved remote-journey-source README and exact artifacts; attachment integrity 5/5, but remote `published_receipt:null`. These remain reported/unverified, not live evidence."
+    "KL preserved remote-journey-source README and exact artifacts; attachment integrity 5/5, but remote `published_receipt:null`. These remain reported/unverified, not live evidence.",
+    "CMO r8 immutable evaluation `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional accept info structure, reject unconditional CTA, identifies missing-observed_at link gate."
   ]
 }
