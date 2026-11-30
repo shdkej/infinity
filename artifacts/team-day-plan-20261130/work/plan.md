@@ -266,3 +266,10 @@
 - **상황:** CMO의 승인된 read-only 사전확인이 기존 receipt/KL 패키지 검증 후 PO `current-result.md`와 `customer_flow_candidate_output.json` 경로를 찾지 못해 평가 보류로 종료한 것을 확인했다. 해당 PO 산출물은 이미 승인된 경로 `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/`에 존재한다.
 - **조치/착수 확인:** 기존 `agent:marketing:main`에 정확한 절대경로와 입력 파일 목록을 한 차례 인계하고, 기존 야간 계약 범위에서 고객 문구의 수용/기각 C/A를 작성하도록 했다. sessions_send는 queued 접수됐고, 이후 native inventory에서 같은 기존 main이 `running`으로 확인됐다. 새 session/Goal/cron은 생성하지 않았다.
 - **현 상태/다음 확인:** CMO의 실제 산출물·판정은 아직 회수되지 않아 완료 주장하지 않는다. 기존 CMO main 회신이 오면 exact PO input을 읽었는지, reported-unverified 경계를 유지하는지 직접 검수하고 C/A를 취합한다. PO의 승인된 offline candidate 실행은 기존 main에서 진행 중이며 별도 재배정하지 않는다. 외부 재조회, 제품 변경·배포, 비용/권한 변경은 제외한다.
+
+### 2026-11-30 22:15 KST — CMO r8 C/A와 candidate 회귀 게이트 재개
+
+- **CMO r8 검수:** `teamday-cmo/market-flow-copy-evaluation-r8.md` SHA-256 `d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5`를 직접 읽었다. 출처·시점 provenance 보존과 모호할 때 판단 보류를 내부 구조 후보로 조건부 수용; 무조건 `open_official_source` 고객 CTA, 자동 현행 판정, 구현/출시는 기각·보류. Q8 39/146은 분기 자기보고만이며 현재값·신청 여부·수요는 미검증.
+- **실제 candidate gap:** CMO output은 PO helper의 missing year/stage/observed_at에서 `link_enabled=true`인 케이스를 지적했다. 기존 4-case harness는 모든 필드가 비어 있는 단일 fallback fixture를 여덟번 재사용해 isolated missing-observed-at + populated source-label/URL 조합을 검증하지 않는다. 또한 harness rerun은 CMO receipt가 r8 append로 SHA가 달라져 historical SHA pin에서 fail했다. 따라서 기존 PASS만으로 해당 gap 해소를 주장하지 않는다.
+- **인계·착수:** 위 근거와 변경 요청을 기존 `agent:genie:main`에 followup 한 번으로 전달했다. 접수 후 native inventory에서 기존 main `running` 확인; 새 session/Goal/cron은 생성하지 않았다. 요청 범위는 existing managed candidate/harness에서 isolated omission과 customer CTA gate를 검증하고 immutable r8 evaluation SHA를 pin해 재현성 회복하는 것. 새 외부 접근·제품/UI 변경은 제외.
+- **계약:** 기존 `night-goals/genie.json`에 r8 acceptance gate와 immutable evaluation SHA를 추가해 JSON 검증 및 scoped push를 마쳤다. 이번 followup의 PO C/A·최종 test는 아직 미회수. 다음은 동일 PO main 회신을 직접 검수하고 실제 harness 재현/해시를 확인한 뒤 원장·managed receipt·밤 계약에 마감 기록을 갱신한다. 08:10 KST SAM 검수 경계 유지.
