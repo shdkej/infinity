@@ -1,0 +1,20 @@
+{
+  "objective": "기존 r4 mock 결과와 보고된 포털 여정의 증거 등급·제품 흐름 한계를 단일 내부 메모 night-evidence-bridge.md로 구분한다.",
+  "success_criteria": [
+    "한 파일에서 synthetic verified와 reported/unverified를 구분하고 기존 근거 경로를 연결한다.",
+    "URL·현재 신청 가능성·고객행동/수요·정책콕 UI·back/scroll은 unknown/untested로 유지한다.",
+    "포털/기관의 보고된 마감 문구를 그대로 보존하고 충돌을 임의 해소하거나 데이터를 보정하지 않는다.",
+    "제품 수정·배포 완료나 고객 검증 완료를 주장하지 않는다."
+  ],
+  "scope": [
+    "시간: 기존 제어 2026-11-30 22:00–2026-12-01 08:00 KST. SAM의 P 검수 완료 전과 22:00 전에는 Goal/Do를 시작하지 않는다.",
+    "입력: 기존 teamday-po current-result.md, r4 p1_candidate_compare_output.json, r5 plan.md, 원장에 복구한 포털 원문 보고. 원격 내용은 보고 수준으로만 사용한다.",
+    "출력: /home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/night-evidence-bridge.md 한 파일.",
+    "제외: 새 조사·URL 접속·브라우저 실행·제품/Space 소스·설정·권한·배포·계정/API/실사용자 자료·공개/모집/광고/지출."
+  ],
+  "evidence": [
+    "직접 검증 가능한 기존 결과: outputs/managed/2026-11-30/teamday-po/current-result.md 및 p1_candidate_compare_output.json (synthetic mock/fixture; 제품 동작 검증 아님).",
+    "reported/unverified: Slack thread 1795997240.220709, Windows Genie message 1796021580.572699, remote run ego-taskspace-54, reported artifact SHA-256 c978b8bee1eed11067bdadff92d0da1366860eb0b70b98b1e241a6b45b2a8b1b.",
+    "기존 receipt는 revision do-market-journey-4, reported SHA-256 05fc8b33…d4e351; capture 없음 및 published_receipt:null을 보존한다."
+  ]
+}

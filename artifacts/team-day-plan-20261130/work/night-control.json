@@ -21,7 +21,12 @@
       "source_artifacts": [
         "plan.md",
         "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/plan.md",
-        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/findings.md"
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/findings.md",
+        "night-goals/marketing.json",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/plan-r5.md",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-journey-c-a.md",
+        "/home/ubuntu/workspace/projects/policycock/reports/customer-survey-2026-11-19/source/dooit-survey-report.pdf",
+        "/home/ubuntu/workspace/projects/policycock/reports/customer-survey-2026-11-19/source/respondent-data.xlsx"
       ],
       "day_session_key": "agent:marketing:subagent:1e4b8cb5-7a3e-4531-9b41-210ce3c22c89"
     },
@@ -33,7 +38,10 @@
       "source_artifacts": [
         "plan.md",
         "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/plan.md",
-        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/current-result.md"
+        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/current-result.md",
+        "night-goals/genie.json",
+        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/p1_candidate_compare_output.json",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-journey-c-a.md"
       ],
       "day_session_key": "agent:genie:subagent:775e94a9-3847-40fd-9b40-392fb301c469"
     }
