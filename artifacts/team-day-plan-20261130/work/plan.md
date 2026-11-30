@@ -305,3 +305,11 @@
 - 기존 managed handoff 경로(`/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/` 및 KL remote-journey-source 기록)를 exact run ID로 확인했으나 결과/receipt artifact를 찾지 못했다. 상태는 `run ended, result unrecovered`. 동일 thread 작업을 중복 실행하지 않는다.
 - delegated Slack read는 provider/account-context 권한 경계로 거부됐다. CLI·토큰·다른 계정으로 우회하지 않으며, 기존 Slack message가 sent인 사실은 결과 수락/검증과 구분한다.
 - 다음: 기존 승인 경로에서 artifact/receipt가 전달되면 근거를 검수하고 변경 preview URL/revision이 준비됐을 때 같은 요청의 후속 브라우저 검증으로 연결한다. 그 전까지 성공 미확정으로 유지한다.
+
+
+### 2026-11-30 23:06 KST — CMO r9 검수 및 PO 구현 기준 전달
+
+- **검수:** CMO `detail-screen-recommendation-r9.md` SHA-256 `743910234ea0a77799cd52bd31bbc75cf6dfcff890e4477a9add990cc4bce8aa`를 직접 읽고 SHA 대조했다. receipt SHA `c7f91fc39c5169f181ae1b4d60750954a44ed74815d3eaacc65fa12ce007896b`; metadata JSON valid. 같은 Goal `809ea74d-88c0-42b1-b1db-c09d8ca917cd` active, 기존 08:00 stop/08:10 review 확인.
+- **판단:** 출처별 원문·표기·관측시각을 나란히 보존하고 모호하면 판단 보류하는 정보 흐름은 PO 내부 후보로 조건부 수용. 문자열 차이만으로 conflict/error 판정, 무조건 출처 CTA, 현재/신청 가능성 추정은 기각. Q8 39/146은 Q6 분기 자기보고. 신규 K-Startup/NIGT/BizInfo/서천군 직접 fetch는 당시 페이지 표기만 확인; BizInfo 본문은 이번 추출에서 재확인 못함. 잔여 정원·신청 가능/자격은 미검증. Old KL rows remain reported_unverified.
+- **PO handoff:** r9 SHA와 수용 gate를 기존 PO main에 steer로 전달했다. 실제 UI source edit, 접근성·회귀, 기존 consent/event contract 내 측정준비를 계속 진행하도록 함. 현재 PO worktree에서 root가 마지막 확인한 변경은 `qa/verification.json` 검사기록뿐; detail UI implementation은 아직 독립 확인 전.
+- **Windows Genie:** 별도 보정 기록 유지—task `a4887cd6b67c675adcbe494d` ended per user-supplied office-activity update, but artifact/receipt unrecovered. No browser PASS, no rerun; Slack read authorization denied and not bypassed.
