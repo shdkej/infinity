@@ -1,6 +1,8 @@
 # 2026-11-30 하루 계획 제안 (r1, Asia/Seoul)
 
-상태: Waiting / waiting_on:user · `dispatcher_excluded: true` · `daily_plan.approval_status: pending`
+현재 상태: **Active / 오늘 낮 업무 승인·실행 중** · `dispatcher_excluded: true` · `daily_plan.approval_status: approved_daytime`
+
+아래 일정·제안 설명은 09:07 발송한 r1 원안이다. 10:01 실제 승인과 11:35 복구 이후의 일정은 마지막 「승인 복구 기록 및 남은 시간표」를 따른다. 야간 Goal만 미준비로 남으며 낮 업무는 재승인하지 않는다.
 
 ## 큰 변화와 오늘의 판단
 
@@ -73,7 +75,7 @@
 - approve: `teamday:v1:20261130:r1:mQ7x3R9n:approve`
 - revise: `teamday:v1:20261130:r1:mQ7x3R9n:revise`
 - skip: `teamday:v1:20261130:r1:mQ7x3R9n:skip`
-- 실제 발송·원문 대조: message/thread `1795997240.220709`, 2026-11-30 09:07:20 KST. Slack 원문에서 본문·3개 value 확인; 현재 선택 대기
+- 실제 발송·원문 대조: message/thread `1795997240.220709`, 2026-11-30 09:07:20 KST. Slack 원문에서 본문·3개 value 확인; 10:01 실제 승인 수신, 승인 복구 기록 참조
 
 
 ## 승인 복구 기록 및 남은 시간표 (2026-11-30 11:35 KST)
