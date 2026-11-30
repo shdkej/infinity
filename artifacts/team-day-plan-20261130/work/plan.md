@@ -313,3 +313,12 @@
 - **판단:** 출처별 원문·표기·관측시각을 나란히 보존하고 모호하면 판단 보류하는 정보 흐름은 PO 내부 후보로 조건부 수용. 문자열 차이만으로 conflict/error 판정, 무조건 출처 CTA, 현재/신청 가능성 추정은 기각. Q8 39/146은 Q6 분기 자기보고. 신규 K-Startup/NIGT/BizInfo/서천군 직접 fetch는 당시 페이지 표기만 확인; BizInfo 본문은 이번 추출에서 재확인 못함. 잔여 정원·신청 가능/자격은 미검증. Old KL rows remain reported_unverified.
 - **PO handoff:** r9 SHA와 수용 gate를 기존 PO main에 steer로 전달했다. 실제 UI source edit, 접근성·회귀, 기존 consent/event contract 내 측정준비를 계속 진행하도록 함. 현재 PO worktree에서 root가 마지막 확인한 변경은 `qa/verification.json` 검사기록뿐; detail UI implementation은 아직 독립 확인 전.
 - **Windows Genie:** 별도 보정 기록 유지—task `a4887cd6b67c675adcbe494d` ended per user-supplied office-activity update, but artifact/receipt unrecovered. No browser PASS, no rerun; Slack read authorization denied and not bypassed.
+
+
+### 2026-11-30 23:13 KST — PO 실제 상세 UI 변경 및 CMO 화면검토 연결
+
+- **제품 source diff:** PO 기존 main은 clean worktree `policycock-detail-provenance-20261201`에서 6개 파일에 첫 실제 diff를 작성했다: `dist/app.js`, `dist/index.html`, `dist/index.css`, `dist/launch.js`, `scripts/verify-browser.cjs`, `qa/verification.json`. 변경 초점은 자료 기준 연도/당시 단계와 관측시각 구분, 출처별 문구/시각 rows, 불완전 provenance의 링크 억제, 기존 consent gated `case_source_opened` 유지다.
+- **현재 단계:** 브라우저 회귀 assertion을 작성 중; 최종 test/build/preview 검수는 아직 미확인. SAM source review에서 `renderSourceRows`의 차이 안내가 phrase inequality가 아니라 2 rows 존재만으로 보이는 결함을 발견했다. PO에게 equal-phrase normal case에서 안내 숨김 검증을 추가하고 현재 diff를 수정하도록 같은 run에 steer했다. 결과 회수 즉시 SAM이 다시 확인한다.
+- **CMO link:** 완료된 r9를 반복하지 않고 실제 `dist/` copy를 검토하도록 기존 CMO main followup queued; normal/equal, source difference, missing-evidence copy만 검토하며 product edit은 요청하지 않음.
+- **Windows limitation:** `genie-remote` run ended per user-provided office-activity update; actual browser evidence/receipt remains unrecovered. No duplicate run or alternate Slack credentials/read bypass. Local PO browser harness is the available equivalent for implementation/DOM pathways; Windows-specific result stays unresolved.
+- **Next:** PO code fix+focused/full regression and local browser preview; CMO rendered-copy review; SAM integrate C/A and assess existing approved Space static-site workflow. Next result check is on the current PO/CMO run returns; existing 12/1 08:00 stop, 08:10 review remain.
