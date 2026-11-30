@@ -1,16 +1,16 @@
 {
-  "objective": "기존 고객·정적 카드·reported portal evidence와 PO 오프라인 candidate를 연결해, 출처·관측시점 차이를 사용자가 판단하도록 돕는 문구/정보 흐름 개선안 1세트를 평가하고 기각/수용 근거를 남긴다.",
+  "objective": "12/1 08:00 KST까지 기존 모두의정책 고객/시장 근거와 관련 공개 원문을 확인해 상세 화면 개선의 고객문제·반대설명·실제 문구/사용흐름·선택/기각 기준·효과 관측 기준을 PO 구현에 연결한다. 실제 UI 구현은 PO 책임이다.",
   "success_criteria": [
-    "39/146은 설문 보기 문장/해당 분기 자기보고로만 인용하며 고객 발화·시장수요로 확장하지 않는다.",
-    "보고된 각 source phrase는 정확한 라벨·URL·해당 KST 관측시각에 연결하고 reported_unverified로 표기; 충돌을 자동으로 해소하거나 현재값이라 단정하지 않는다.",
-    "정상/출처충돌/근거부족/empty-field fallback에서 카피 후보와 사용 흐름을 비교하고 source/date/status/time 누락 시 보수적 표기·링크 억제 기준을 반영한다.",
-    "PO 최종 output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea와 CMO fallback receipt SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923를 입력 증거로 연결한다.",
-    "현재 공고 효력·신청 가능성·고객 행동/수요·사용성 검증 완료를 주장하지 않는다; 기각 기준은 날짜를 확인일처럼 표시, 충돌 자동 해결, 근거 없는 활성 링크."
+    "고객문제와 반대설명을 기존 실제 고객/시장 근거 및 필요한 공개 원문에 연결하고, 설문 수치의 표본/분기 자기보고 한계를 보존한다.",
+    "상세화면 문구와 흐름을 normal/missing/conflicting source cases에서 정하고, 선택/기각 기준 및 기존 계측/동의 안에서의 효과 관측 기준을 구체화한다.",
+    "보고된 remote portal observations는 exact source/time와 reported_unverified로 구분하며 현재 효력·신청가능성·수요·고객 효과를 과장하지 않는다.",
+    "PO 실제 구현 후보/브라우저 결과와 CMO 판단을 existing Infinity plan/receipt에 연결한다. 신규 모집·연락·광고·비용·개인정보 수집·권한 확대는 없다.",
+    "종료 12/1 08:00 KST, SAM 검수 08:10 KST; 실행 결과 또는 실제 blocker를 이 시각 전 연결한다."
   ],
   "scope": [
-    "실행 가능 시간: 기존 2026-11-30 22:00–2026-12-01 08:00 KST; 기존 SAM 검수는 08:10. 낮 종료 18:00, 밤 Goal 시작 22:00를 보존한다. 지금 실제 Goal/Do를 시작하지 않는다.",
-    "입력: CMO `receipt.md`, `scenario-check-r4.md`, `plan-r6.md`; PO `current-result.md` 및 `customer_flow_candidate_output.json`; KL 보존 `reports/team-day-plan-20261130/remote-journey-source`의 4 원문/receipt.",
-    "제외: 새 고객 접촉/모집, 공개 브라우저/외부 URL 재조회, API/계정, 원시 개인정보, 광고/게시/연락/제출/지출/권한 확대, 제품/UI 소스 변경/배포."
+    "사용자 승인으로 내부 source change/browser verification은 목표 범위에 포함하되 CMO의 실제 역할은 customer evidence, public source research, copy/selection criteria.",
+    "입력은 기존 CMO evidence/PO candidate와 관련 공개 원문만; 고객 접촉·모집·DM·광고·지출·민감정보·계정권한 확대 제외.",
+    "제품 구현/배포는 CMO scope 밖; 배포는 기존 승인/서비스 절차가 확인될 때만, 효과는 실제 관측 전 미검증."
   ],
   "evidence": [
     "CMO existing receipt: Q8 self-report limitations, static card walkthrough and r7 five fallback assertions PASS; SHA-256 7318b1c784fe324674d1042f61e97da9d60f8b3eedb42e4ec3b73c292180d923.",
@@ -18,6 +18,15 @@
     "KL preserved remote-journey-source files with README and per-file hashes; 5/5 receipt hash matching, but remote published receipt remains null; treat exact phrases/times as reported-only.",
     "Night output path remains existing managed CMO directory; summarize acceptance decision and open gaps, not a recap-only memo.",
     "CMO r8 evaluation artifact `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; CMO C/A conditionally accepts provenance structure and ambiguity hold; rejects unconditional CTA/current-state adjudication.",
-    "Final PO night package output SHA-256 0cbe78d6adbd8ffbf0e16f700f7786826d53f35dbe050b1ea68a76bc286176a8; SAM independent double-run byte-match PASS, 4 cases, 7 isolated fallbacks, 2 reported source pairs, 0 external calls; customer actions disabled."
-  ]
+    "Final PO night package output SHA-256 0cbe78d6adbd8ffbf0e16f700f7786826d53f35dbe050b1ea68a76bc286176a8; SAM independent double-run byte-match PASS, 4 cases, 7 isolated fallbacks, 2 reported source pairs, 0 external calls; customer actions disabled.",
+    "2026-11-30: User expanded current approval to real UI implementation, browser verification and existing-consent measurement preparation. Native Goal edited in place, same existing goal/session IDs and stop-controller receipts preserved; no new Goal/session/cron. CMO session run 599855bf-2b5f-4794-9f89-67f44b6f6bff and PO session run 9bb0a106-3285-4c78-9bb3-1d1df0b25e84 confirmed running after dispatch; Windows Genie request delivered in existing #desk thread, acceptance/result pending."
+  ],
+  "goal_transition": {
+    "action": "edit",
+    "goal_id": "809ea74d-88c0-42b1-b1db-c09d8ca917cd",
+    "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+    "same_id_preserved": true,
+    "active_after_edit": true,
+    "deadline_control": "Existing team-day controller receipt/target unchanged; read-only status verified owned/active after edit."
+  }
 }

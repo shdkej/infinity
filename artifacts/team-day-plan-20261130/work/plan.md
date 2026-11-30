@@ -283,3 +283,12 @@
 - **완료/다음:** PO exact-token phase clear와 managed `current-result.md`/receipt/metadata 갱신 확인. 현재 C/A는 pass이며 제품 구현·배포는 승인하지 않는다. 예약된 12/1 08:10 검수는 최종 원장·보존 상태 확인 checkpoint로 유지한다.
 
 - **SAM append-only record:** Independent C/A was appended to PO `current-result.md`, `receipt.md` and `.managed-output.json`; JSON parse PASS. Current hashes: result `609b1ad4c97ebfb5cfa74bbe84f153e826712e20044560853912c612e1239b76`, receipt `268405d9609dc13e5f4db696421dffacffd16a9aab6a0c6960b749bd6f8718ae`, metadata `eab8839a33873361d460e2f1b4ed9207280ddd203122396bd3d859c9be7b2b03`. Metadata review time records this 22:24 pre-check; scheduled 08:10 final confirmation remains.
+
+
+### 2026-11-30 22:53 KST — 사용자 승인 변경 및 native Goal 전환
+
+- **새 승인 범위:** 사용자는 기존 모두의정책의 상세 화면에서 출처·시점 혼동을 줄이는 실제 UI/동작 개선, 실제 브라우저 검증, 기존 동의·계측 범위 안의 측정 준비를 승인했다. 기존 mock은 하위 근거이며 전체 목표 완료가 아니다. 개인정보 추가수집·비용·권한 확대·광고·모집/DM·자동신청은 제외. 배포는 기존 명시 승인과 정확한 서비스 경로 확인 시에만; 그 외에는 미배포 reviewable change로 끝낸다. 종료 12/1 08:00 KST, 최종검수 08:10 유지.
+- **native Goal edit:** 기존 목표를 교체하지 않고 `sessions.goal.update action=edit`로 갱신. CMO `809ea74d-88c0-42b1-b1db-c09d8ca917cd` / session `e391eccb-093c-40f4-b03d-39fab21ea26d`; PO `a4a83b18-44a3-4f6b-b2b9-debcdce7d017` / session `f731b339-91bc-40e3-bbf3-53b81fdebd38`. Gateway가 두 edit 모두 `status=updated`로 새 objective와 `status=active`를 반환했다. 같은 Goal/session ID를 유지해 기존 stop receipt 소유 연결을 보존했다. 기존 controller의 read-only status도 두 대상 모두 `owned=true`, `receipt_present=true`, `goal_status=active`, `has_active_run=true`로 확인했다. 새 Goal/receipt/automation은 만들지 않았다.
+- **실제 착수:** 기존 CMO main followup `599855bf-2b5f-4794-9f89-67f44b6f6bff`, PO main followup `9bb0a106-3285-4c78-9bb3-1d1df0b25e84` 접수 후 두 session 모두 `running` 확인. CMO는 고객/시장 근거와 필요한 공개 원문·문구/효과 기준, PO는 실제 소스 구현·회귀/브라우저 및 측정 준비 담당. Windows Genie는 기존 Slack #desk thread `1795997240.220709`에서 `<@U0CHX8QA7S8>` 멘션 포함 검증요청을 전송, Slack delivery receipt `1796046515.669449`; 실제 수락·브라우저 결과는 아직 미회수.
+- **checkout 경계:** 지정 main checkout에는 README만 있고 working tree에 대규모 무관 변경이 있어 손대거나 stage하지 않는다. PO에게 실제 소스가 있는 기존 shared-repo worktree들의 ancestry/status를 확인하고 안전한 기존 checkout을 선택하도록 정정 steer를 보냈다.
+- **다음 확인:** PO가 기존 worktree/정본 소스를 확정하고 코드를 착수했는지, CMO 실제 근거/기획 결과, Windows Genie의 thread 응답과 브라우저 접수/결과를 회수한다. 08:00 전에 구현·회귀·브라우저·계측 준비·배포여부 각각 완료/차단을 판단해 Goal을 닫는다.

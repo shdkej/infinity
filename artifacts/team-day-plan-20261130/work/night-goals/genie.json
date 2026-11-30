@@ -1,23 +1,18 @@
 {
-  "objective": "낮에 검증한 3-case customer-flow candidate를 4-case+로 확장해 normal / reported source conflict / insufficient evidence / empty-field fallback을 재현 가능한 오프라인 검증 패키지로 완성하고, 사용자 판단에 필요한 provenance/copy contract를 CMO와 맞춘다.",
+  "objective": "12/1 08:00 KST까지 모두의정책 상세 화면의 출처·시점 혼동을 줄이는 실제 UI/동작 개선을 기존 Space policycock 정본 소스에서 구현하고, 회귀·실제 브라우저 경로·기존 동의/계측 범위 내 효과 측정 준비까지 마친다. 낮 offline candidate/fallback/provenance mock은 하위 검증 근거이며 전체 목표 완료가 아니다.",
   "success_criteria": [
-    "최종 existing candidate harness 재현 PASS; 최소 normal, source conflict, insufficient, missing-field 사례와 source/date/status/time fallback 결과를 검증하고 외부 호출 0을 확인한다.",
-    "충돌하는 각 문구 쌍마다 exact reported label, URL, phrase, 개별 KST observation time을 inline provenance로 연결하고 둘 다 reported_unverified로 유지한다.",
-    "누락된 source URL은 링크를 억제하고, date/status/source/time 누락은 보수적 fallback으로 unknown/incomplete 처리하며 현재값·신청가능성을 추정하지 않는다.",
-    "낮 최종 output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea와 fixture/harness/source hashes를 재현 근거로 기록한다.",
-    "실제 public page/live 값, UI/운영, 신청 가능성, 고객 행동·수요는 미검증으로 명시; 제품소스/배포/외부접근은 금지한다.",
-    "CMO r8의 결정 기준을 반영한다: provenance·모호함 보류는 조건부 내부 구조 수용; 무조건 open_official_source 사용자 CTA/자동 현행 판정/구현은 보류한다. 내부 advice와 customer_action은 구분하고 synthetic 정상 사례에 고객용 CTA를 내지 않는다.",
-    "fallback regression은 완전한 seed에서 한 필드만 누락하는 독립 검사로 수행한다. 출처명/URL/관측시각 중 하나라도 빠지면 해당 source-row link를 숨기고, 날짜/상태 결손은 unknown/incomplete 및 고객 행동 없음으로 처리한다.",
-    "재현 harness는 변경 가능한 append-only CMO receipt의 과거 hash에 직접 의존하지 않는다. immutable CMO r8 evaluation SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5와 거기서 인용된 기존 CMO receipt/output hash를 검증한다.",
-    "기존 3개 classification은 보존하되 무조건 `open_official_source`를 고객 CTA로 노출하지 않고, 내부 후보 advice와 customer_action을 분리한다. 모든 synthetic/reported cases는 customer_action null/disabled.",
-    "완전한 in-memory seed에서 year/date/stage/status/source_label/source_reference/observed_at을 하나씩 제거하는 7개 isolated assertions를 실행한다; source label·URL·관측시각 누락 링크 false, date/status 누락 unknown/incomplete 및 action 없음.",
-    "최종 harness 2회 실행 결과와 persisted output이 byte-identical이고 0 external calls여야 한다; 변경된 CMO r8 evaluation immutably pin해 이후 append-only receipt 변경으로 재현을 깨뜨리지 않는다."
+    "프로젝트 정본의 실제 상세 화면에서 당시 기준·확인 시각·출처별 원문을 혼동 없이 표현하고, 충돌/누락은 보존·판단 보류하며 자동 현행/신청 판정과 무조건 CTA를 하지 않는다.",
+    "실제 소스 변경과 재현 가능한 회귀 테스트를 남기고 normal/missing/conflicting source paths 및 기존 기능·접근성/반응형을 확인한다.",
+    "기존 동의 및 계측 계약을 변경하지 않고 효과 측정 준비(기존 이벤트/정의/관측 기준)만 완료한다. 신규 개인정보 수집·권한·비용은 없다.",
+    "Windows Genie가 기존 #desk thread의 미로그인 브라우저에서 변경 버전을 열고 normal/missing/conflict 경로를 실제 확인해 시각·URL·revision·캡처/증거를 회신한다. 응답 전까지 접수/검증을 구분한다.",
+    "실제 고객 효과는 데이터 관측 전 미검증으로 표시하며, 구현/테스트/브라우저 증거와 다음 결정을 기존 Infinity plan/receipts에 기록한다.",
+    "운영 배포는 기존 명시 승인 및 정확한 정적 사이트 배포 경로가 모두 확인된 경우에만. 미확인 시 reviewable code/test까지 완료하고 미배포 상태로 남긴다. 종료 12/1 08:00 KST, SAM 검수 08:10 KST."
   ],
   "scope": [
-    "시간: actual Goal/Do는 2026-11-30 22:00–2026-12-01 08:00 KST에만; 기존 SAM 검수 08:10. 낮은 18:00 종료. 이 계약 갱신은 실행 시작이 아니다.",
-    "입력: 낮 Do `customer_flow_candidate.py`, 3-case fixture/output, CMO walkthrough receipt, KL remote journey source package; exact artifact strings and timestamps only from preserved files.",
-    "출력: `customer_flow_improvement_candidate.py`, fixture/harness/output 및 기존 `current-result.md`/`receipt.md` 업데이트—모두 `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/` 아래.",
-    "제외: policycock product/source/project/Space 변경, UI 구현/운영/배포, 새 공개 조사/URL 조회/브라우저, API/계정/credential, 고객 원시 데이터·모집·연락, 게시·제출·광고·지출·권한, 새 session/cron."
+    "사용자 승인으로 이전 managed-only/product-source/browser/public-source 금지는 이번 상세화면 내부 구현·브라우저검증 목적에 한해 변경; 12/1 08:00 종료와 08:10 검수 유지.",
+    "소스: projects/policycock/PROJECT.md가 연결한 Space policycock. 기존 사용자/root 변경을 보존하고 기존 적절한 checkout/worktree만 사용.",
+    "허용: 코드/UI/fixture/test 변경, 기존 consent/instrumentation 기준 확인, 로컬 preview/browser 및 공개 비로그인 브라우저 검증. 원문확인은 관련성 필요한 공개자료만.",
+    "제외: 신규 비용·권한·민감정보 수집·광고·고객 모집/DM·자동 신청·계정변경. 배포는 기존 서비스 경로의 기존 명시 승인 확인 전 금지; 확인 불가 시 미배포."
   ],
   "evidence": [
     "PO existing managed current-result.md and customer_flow_candidate_output.json; output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; focused harness byte-compare PASS (3 cases, 5 fallback assertions, 2 provenance pairs, external calls 0).",
@@ -26,6 +21,15 @@
     "KL preserved remote-journey-source README and exact artifacts; attachment integrity 5/5, but remote `published_receipt:null`. These remain reported/unverified, not live evidence.",
     "CMO r8 immutable evaluation `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/market-flow-copy-evaluation-r8.md`, SHA-256 d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional accept info structure, reject unconditional CTA, identifies missing-observed_at link gate.",
     "Final night package output SHA-256 0cbe78d6adbd8ffbf0e16f700f7786826d53f35dbe050b1ea68a76bc286176a8; candidate bf6a3c9ccc4af6e083e2f2484c2920f80085d03d98e8d41e29305a537e86346d; harness dcafc2c7f7a50f33ab549ad9a25f43d038775502c99776eff96834dff7310173; fixture 6cce20a6c306f1e681c8603d496973ff5db9e2d14ac4ef8171a567e67d134f1d. SAM reran twice, output byte-identical, PASS (4 cases/7 isolated assertions/2 provenance pairs/0 calls).",
-    "CMO r8 evaluation SHA d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional internal information architecture acceptance; customer CTA/current-status judgment/product implementation remain held."
-  ]
+    "CMO r8 evaluation SHA d64b021385c14c98f4e3f5e2fb7b303955a9333c5b5e5805bec1a4ee37a102d5; conditional internal information architecture acceptance; customer CTA/current-status judgment/product implementation remain held.",
+    "2026-11-30: User expanded current approval to real UI implementation, browser verification and existing-consent measurement preparation. Native Goal edited in place, same existing goal/session IDs and stop-controller receipts preserved; no new Goal/session/cron. CMO session run 599855bf-2b5f-4794-9f89-67f44b6f6bff and PO session run 9bb0a106-3285-4c78-9bb3-1d1df0b25e84 confirmed running after dispatch; Windows Genie request delivered in existing #desk thread, acceptance/result pending."
+  ],
+  "goal_transition": {
+    "action": "edit",
+    "goal_id": "a4a83b18-44a3-4f6b-b2b9-debcdce7d017",
+    "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
+    "same_id_preserved": true,
+    "active_after_edit": true,
+    "deadline_control": "Existing team-day controller receipt/target unchanged; read-only status verified owned/active after edit."
+  }
 }
