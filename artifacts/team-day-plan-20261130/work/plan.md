@@ -330,3 +330,10 @@
 - **현재 diff 대조:** PO worktree의 `renderSourceRows`는 불완전 출처 시 unknown 안내를 노출하고, 날짜 없는 scheduled 항목은 `일정 시점 미기록`으로 표시한다. 정상 scheduled 문구는 `자료 표기: 예정`으로 한정하며 browser assertion도 추가된 상태를 확인. 실제 legacy data에는 원문 phrase/관측시각이 없으므로 실제 행은 보수적 unknown fallback으로 두고, 두 출처 비교는 injected test fixture coverage로 구분한다. 이 한계를 PO에 전달했다.
 - **회귀 진행:** 기존 PO main은 전체 `npm test`를 실행 중(기존 run `9bb0a106-3285-4c78-9bb3-1d1df0b25e84`); 아직 종료 결과가 없어 PASS 주장 없음. 통과 후 SAM이 실제 출력·screenshot·동의 gated event 계약을 확인한다. Windows Genie `a4887cd6b67c675adcbe494d`는 ended지만 artifact/receipt 미회수이므로 별도 브라우저 성공은 미확정. 기존 static deploy 경로는 승인 확인됐으나 테스트 전 배포하지 않는다.
 - **다음:** PO 전체 테스트와 preview 증거를 같은 run에서 회수하고, 통과 시 C/A 및 배포 가능 단계 판단을 이어간다. Windows proof 미회수·실제 데이터 provenance 부족·고객효과 미측정은 각각 범위를 제한해 명시한다. 기존 Goal ID·12/1 08:00 종료·08:10 검수는 유지한다.
+
+
+### 2026-11-30 23:25 KST — PO 로컬 실제 브라우저 검증 근거 회수
+
+- **브라우저:** 기존 PO main의 `scripts/verify-browser.cjs` 결과에서 timeline/date·provenance link gate·누락/복수 source fallback, legacy 출처 unknown fallback, 375px 상세 캡처, 키보드·포커스·작은 화면·오류 복구·자동 외부 요청 없음 관련 assertion이 PASS한 것을 transcript에서 확인했다. SAM도 375px `qa/policy-detail-source-fallback-375.png`를 시각 확인: URL-only 기존 자료는 출처 주소를 감추고 관측 문구/시각 미기록 및 현행 판단 불가를 표시한다. 이는 로컬 구현 브라우저 테스트이며 Windows Genie 검증이나 운영 배포/실고객 효과 증거가 아니다.
+- **회귀 상태:** standalone browser verification의 assertion PASS는 확인했지만 상위 `npm test` 최종 exit/result는 아직 회수 전이다. 통합 suite 종료 및 코드/기존 consent-event contract 검수 전 배포/완료 처리하지 않는다.
+- **차기:** 같은 PO run의 최종 suite 결과·변경 revision을 받고 SAM 최종 diff 및 검증 확인, 그다음 기존 배포 경로/미배포 결정. 기존 Goal/deadline 유지.
