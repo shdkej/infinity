@@ -337,3 +337,11 @@
 - **브라우저:** 기존 PO main의 `scripts/verify-browser.cjs` 결과에서 timeline/date·provenance link gate·누락/복수 source fallback, legacy 출처 unknown fallback, 375px 상세 캡처, 키보드·포커스·작은 화면·오류 복구·자동 외부 요청 없음 관련 assertion이 PASS한 것을 transcript에서 확인했다. SAM도 375px `qa/policy-detail-source-fallback-375.png`를 시각 확인: URL-only 기존 자료는 출처 주소를 감추고 관측 문구/시각 미기록 및 현행 판단 불가를 표시한다. 이는 로컬 구현 브라우저 테스트이며 Windows Genie 검증이나 운영 배포/실고객 효과 증거가 아니다.
 - **회귀 상태:** standalone browser verification의 assertion PASS는 확인했지만 상위 `npm test` 최종 exit/result는 아직 회수 전이다. 통합 suite 종료 및 코드/기존 consent-event contract 검수 전 배포/완료 처리하지 않는다.
 - **차기:** 같은 PO run의 최종 suite 결과·변경 revision을 받고 SAM 최종 diff 및 검증 확인, 그다음 기존 배포 경로/미배포 결정. 기존 Goal/deadline 유지.
+
+
+### 2026-11-30 23:48 KST — 제품 배포·라이브 C/A 검수
+
+- **PO 완료물 검수:** 기존 managed `teamday-po/current-result.md`/`receipt.md`의 `Policycock detail UI / browser / release C/A` 절을 직접 읽었다. 세 product commits `557c31b`, `055664d`, `f30093d`는 PO worktree `HEAD`/`origin/main` `f30093df1d916e83adc57791033273c987e1b477`와 일치하고 worktree clean. `npm test`, `npm run check`, `git diff --check` PASS로 기록.
+- **배포/라이브 근거:** 기존 Space AWS static workflow Actions `46440324583` (`557c31b`)와 `46441616588` (`055664d`) 모두 GitHub에서 Success 확인; 후자는 S3 sync/CloudFront invalidation 완료를 PO receipt에 기록. `https://policy.minimalcollector.com/`는 web fetch HTTP 200, live verification receipt는 53개 dist assets/세 경로 byte match/정책 10건 fallback/375px Chromium을 기록. SAM이 `qa/live-policy-detail-source-fallback-375.png` (SHA-256 `c4e7b96ee33d40034fcb57b51a2bc7b42bc930854fe79b07b38fcbd453357998`)를 직접 열어 실제 상세 화면의 unknown 안내·링크 억제를 확인했다.
+- **범위/C/A:** 현행 timeline 자료에는 provenance 원문/관측시각이 없어 라이브는 source unknown과 링크 억제가 맞다. 완전 출처 비교는 synthetic fixture test만. 고객 효과·현재 효력·신청 가능성 미검증. `case_source_opened` 기존 consent gate 유지, 출처/URL/phrase analytics 속성 추가 없음.
+- **남은 항목:** Windows Genie `a4887cd6b67c675adcbe494d`의 결과/receipt는 끝내 미회수; Slack 권한 우회나 재실행 없이 이 상태로 둔다. 실제 제품 구현·live browser 테스트는 Linux Chromium에서 통과했지만 이 remote result criterion은 미완료이므로 기존 08:00 stop/08:10 final review에서 recovery 여부만 확인하고 Goal close 여부를 판단한다.
