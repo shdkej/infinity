@@ -1,18 +1,19 @@
 {
-  "objective": "12/1 08:00 KST까지 모두의정책 상세 화면의 출처·시점 혼동을 줄이는 실제 UI/동작 개선을 기존 Space policycock 정본 소스에서 구현하고, 회귀·실제 브라우저 경로·기존 동의/계측 범위 내 효과 측정 준비까지 마친다. 낮 offline candidate/fallback/provenance mock은 하위 검증 근거이며 전체 목표 완료가 아니다.",
+  "objective": "2026-12-01 현재 사용자 “고쳐줘” 지시에 따라, 08:00 KST까지 모두의정책 상세 화면의 정상 원문 링크 접근과 간결한 출처·시점 안내를 복구하고 기존 승인된 정적 배포 및 라이브 검증까지 마친다. 유효한 HTTP(S) 원문 주소의 열람 가능성과 출처 내용의 최신성·효력 검증은 분리한다. 관측 시각·원문 문구·라벨이 없다는 이유만으로 유효한 기존 출처 링크를 숨기지 않으며, 주소가 없거나 안전하지 않은 프로토콜/자격증명 포함 주소만 링크를 제한한다. 누락 메타는 간결하게 미확인으로 표시하고 같은 미기록 문구를 여러 줄 반복하지 않는다. 실제 확인한 공개 원문 정보만 근거대로 보완하며 현재 시각을 과거 관측시각으로 대체하거나 현재 적용·신청 가능성·고객 효과를 추정하지 않는다. 실제 제품 데이터의 링크 접근, 누락·동일/상충 문구·날짜 구분·모바일/키보드·안전하지 않은 URL·기존 동의 계측 계약의 회귀 검증을 수행한다. 기존 승인 범위의 소스·테스트·원격 반영·정적 배포·라이브 브라우저 근거를 남긴다. 동등한 Linux 실브라우저 검증을 사용할 수 있으며 Windows 과거 실행의 결과 미회수는 별도 한계로 남기고 이 수정의 완료를 막지 않는다. 신규 비용·권한·개인정보 수집·광고·DM·자동신청은 범위 밖이다. 기존 같은 Goal·세션·08:00 종료 제어를 유지하고 검수된 완료 조건 충족 시 실제 complete로 닫는다. SAM 검수 08:10 KST.",
   "success_criteria": [
-    "프로젝트 정본의 실제 상세 화면에서 당시 기준·확인 시각·출처별 원문을 혼동 없이 표현하고, 충돌/누락은 보존·판단 보류하며 자동 현행/신청 판정과 무조건 CTA를 하지 않는다.",
-    "실제 소스 변경과 재현 가능한 회귀 테스트를 남기고 normal/missing/conflicting source paths 및 기존 기능·접근성/반응형을 확인한다.",
-    "기존 동의 및 계측 계약을 변경하지 않고 효과 측정 준비(기존 이벤트/정의/관측 기준)만 완료한다. 신규 개인정보 수집·권한·비용은 없다.",
-    "Windows Genie가 기존 #desk thread의 미로그인 브라우저에서 변경 버전을 열고 normal/missing/conflict 경로를 실제 확인해 시각·URL·revision·캡처/증거를 회신한다. 응답 전까지 접수/검증을 구분한다.",
-    "실제 고객 효과는 데이터 관측 전 미검증으로 표시하며, 구현/테스트/브라우저 증거와 다음 결정을 기존 Infinity plan/receipts에 기록한다.",
-    "운영 배포는 기존 명시 승인 및 정확한 정적 사이트 배포 경로가 모두 확인된 경우에만. 미확인 시 reviewable code/test까지 완료하고 미배포 상태로 남긴다. 종료 12/1 08:00 KST, SAM 검수 08:10 KST."
+    "실제 제품 데이터의 유효한 HTTP(S) 원문 링크는 관측 메타 누락과 무관하게 열린다. 주소 없음·위험 프로토콜·자격증명 포함 URL은 링크를 제한한다.",
+    "출처명·원문 문구·관측시각은 실제 확인한 정보만 표시한다. 역사적 자료시점과 이번 확인시각을 분리하고 누락 안내는 한 줄로 합친다.",
+    "정상/메타누락/동일·상충 문구/날짜누락/위험 URL 및 실제 legacy 타임라인의 모바일·키보드 회귀를 검증한다.",
+    "기존 동의 게이트의 case_source_opened 계약을 유지한다. 새로운 개인정보·원문 내용 속성·이벤트를 추가하지 않는다.",
+    "소스와 검증 결과를 기존 Space main에 반영하고 승인된 기존 정적 배포 후 라이브 브라우저에서 원문 접근·간결한 안내·변경 자산을 확인한다.",
+    "동등한 Linux 실브라우저 검증을 완료 증거로 사용할 수 있다. Windows 과거 실행의 결과 미회수는 별도 한계이며 검수된 제품/고딘 Goal을 계속 active로 남길 이유가 아니다. 실제 기준 충족 시 complete, 미완료면 12/1 08:00 종료·08:10 SAM 검수.",
+    "고객 효과·현재 효력·신청 가능성은 별도 관측 전 미검증이며 기술 검증 통과와 구분한다."
   ],
   "scope": [
-    "사용자 승인으로 이전 managed-only/product-source/browser/public-source 금지는 이번 상세화면 내부 구현·브라우저검증 목적에 한해 변경; 12/1 08:00 종료와 08:10 검수 유지.",
-    "소스: projects/policycock/PROJECT.md가 연결한 Space policycock. 기존 사용자/root 변경을 보존하고 기존 적절한 checkout/worktree만 사용.",
-    "허용: 코드/UI/fixture/test 변경, 기존 consent/instrumentation 기준 확인, 로컬 preview/browser 및 공개 비로그인 브라우저 검증. 원문확인은 관련성 필요한 공개자료만.",
-    "제외: 신규 비용·권한·민감정보 수집·광고·고객 모집/DM·자동 신청·계정변경. 배포는 기존 서비스 경로의 기존 명시 승인 확인 전 금지; 확인 불가 시 미배포."
+    "12/1 현재 사용자 “고쳐줘” 지시가 메타 누락 시 모든 링크 억제·Windows 결과 필수 대기라는 이전 하위 기준을 변경한다.",
+    "기존 Space policycock 소스와 /home/ubuntu/workspace/worktrees/policycock-detail-provenance-20261201 작업본을 사용한다. 현재 사용자/타인 변경을 보존한다.",
+    "허용: 해당 UI·원문 링크·근거 데이터·회귀 검사·기존 동의 계측 준비, 필요한 공개 원문 확인과 기존 승인된 정적 배포/라이브 검증.",
+    "기존 같은 Goal/세션/08:00 종료 제어·08:10 검수 유지. 신규 비용·권한·개인정보 수집·광고·모집/DM·자동신청은 포함하지 않는다."
   ],
   "evidence": [
     "PO existing managed current-result.md and customer_flow_candidate_output.json; output SHA-256 aaa3cae3fe7da52439b4fc28f675f1ae406cffd12dd7eda573b649bb4012aeea; focused harness byte-compare PASS (3 cases, 5 fallback assertions, 2 provenance pairs, external calls 0).",
@@ -33,7 +34,8 @@
     "2026-11-30 23:48 KST PO final C/A direct review: product commits 557c31b (UI), 055664d (unknown fallback), f30093d (QA record); clean worktree HEAD=origin/main f30093df1d916e83adc57791033273c987e1b477. PO managed receipt records npm test, npm run check, diff check pass; existing AWS deploy Actions 46440324583/46441616588 succeeded. Live site HTTP 200; 53 dist files/routes and Chromium 375px fallback verification recorded. SAM directly viewed live screenshot SHA-256 c4e7b96ee33d40034fcb57b51a2bc7b42bc930854fe79b07b38fcbd453357998.",
     "Production legacy records lack exact source phrase/observed time; live display correctly says unknown and hides source link. Source conflict comparison remains synthetic fixture coverage, not production evidence. Existing case_source_opened consent gate retained without source-content properties; no new analytics/consent scope. Customer impact/current policy/application availability unverified.",
     "Residual: Windows Genie run a4887cd6b67c675adcbe494d ended but its browser result/receipt is unrecovered. Do not rerun or bypass provider/account-context Slack denial. Local Linux Chromium verified; use existing 08:00 stop/08:10 final check to decide Goal close based on this one missing remote result.",
-    "2026-12-01 04:00 KST heartbeat/SAM checkpoint: existing Slack thread 1795997240.220709 after 1796056257.253289 has no messages (hasMore=false); exact run a4887cd6b67c675adcbe494d still has no result/retention receipt in existing PO/KL managed paths. Status remains ended, result unrecovered, not browser PASS. Product/live Linux Chromium C/A remains complete. Owner: SAM; resume on receipt/artifact arrival; same-path-only retry at 05:00 KST (within 60m), preserve 08:00 stop/08:10 review; no rerun, credential bypass, new task/Goal/session/cron."
+    "2026-12-01 04:00 KST heartbeat/SAM checkpoint: existing Slack thread 1795997240.220709 after 1796056257.253289 has no messages (hasMore=false); exact run a4887cd6b67c675adcbe494d still has no result/retention receipt in existing PO/KL managed paths. Status remains ended, result unrecovered, not browser PASS. Product/live Linux Chromium C/A remains complete. Owner: SAM; resume on receipt/artifact arrival; same-path-only retry at 05:00 KST (within 60m), preserve 08:00 stop/08:10 review; no rerun, credential bypass, new task/Goal/session/cron.",
+    "2026-12-01 06:29 KST 현재 정정: 위 success_criteria/scope가 실행 기준이다. 앞선 링크 억제/Windows 필수 대기 문장은 당시 이력이며 현재 완료 조건이 아니다. native goal edit receipt: /home/ubuntu/.local/state/openclaw/backups/policycock-link-recovery-20261201/goal-edit-receipt.json; 공개 원문 2건 관측: 같은 폴더 source-observations.json. 실제 정책 효력 검증이 아님."
   ],
   "goal_transition": {
     "action": "edit",
@@ -41,6 +43,8 @@
     "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
     "same_id_preserved": true,
     "active_after_edit": true,
-    "deadline_control": "Existing team-day controller receipt/target unchanged; read-only status verified owned/active after edit."
+    "deadline_control": "Same native Goal/session and existing start receipt preserve the existing 08:00 stop target. No schedule change.",
+    "operation_id": "policycock-link-recovery-goal-edit-20261201-v1",
+    "issued_at_ms": 1796073530328
   }
 }

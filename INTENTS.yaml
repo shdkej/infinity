@@ -261,6 +261,7 @@ lanes:
     success_evidence: Intent+trace가 origin/main에 있고, 정확한 예약 ID/저장시각 경계 및 Windows 접수 영수증, 실제 guard/lock 및 게시물 최신 지표·원문 URL·관측시각을 확인한다.
     sam_schedule_owner: true
     dispatcher_excluded: true
+  active:
   - id: team-day-plan-20261130
     title: 2026-11-30 하루 계획 제안
     task_name: 2026-11-30 하루 계획 제안
@@ -271,7 +272,7 @@ lanes:
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
     next_action: >-
-      원격 Genie 검색버튼 addendum receipt 1796016370.736249 / Do run ego-taskspace-55 (14:22 KST) 보고를 14:29에 검토: 버튼 클릭 후 검색결과 URL·3건 렌더로 보고됐으며 direct query URL 우회 아님. do-search-button-check.md SHA 7b19973cbb87a2d3ea2b24b5f7a8ba71f79eb8f6740256ce55f3b7bb0d486436; receipt revision do-market-journey-3 SHA 709fe3c51a11959dd556d30762a5e7ac6774a89482e65df7abbc0009efbbb455. Slack read는 provider/account context 부재로 거절됐고 원격 파일/receipt JSON 직접 열람은 불가했으므로 이 세부정보/해시는 전달된 보고 기준, 무결성·실제 결과 콘텐츠 미검증. C/A 부분 검토: 보고대로라면 버튼 기반 UI 탐색의 추가 실행 증거지만 결과의 유효성/관련성·재현성·고객 수요를 입증하지 않음. 동일 receipt 재요청·재전송, 새 조회·조사·제품 변경 금지. 기존 15:00 checkpoint는 상태/신규 산출물만 확인; 18:00 KST까지 원격 근거가 원래 경로로 오지 않으면 미검증 한계를 기록하고 당일 closeout. 상세: artifacts/team-day-plan-20261130/work/plan.md.
+      12/1 현재 사용자 수정 승인에 따라 피오가 모두의정책의 유효 원문 링크와 간결한 미확인 안내를 복구·회귀 검증·기존 정적 배포·라이브 확인한다. 고딘 r9/r10은 검수 완료이며 native Goal complete를 확인했다. Windows 과거 실행의 결과 미회수는 별도 한계로 기록하고 동등한 Linux 브라우저 검증을 마친 제품 업무의 완료를 막지 않는다. 종료 12/1 08:00 KST, SAM 검수 08:10 유지. SAM은 별도로 12/1 09시 시장조사 포함 제안 초안을 준비하며 새 일과는 그날 승인 후 실행한다. 현재 근거와 후속: artifacts/team-day-plan-20261130/work/plan.md.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
@@ -291,12 +292,11 @@ lanes:
       approver_id: U011JEXGV6J
       approval_source_message_id: 22e83659-2d8c-4c77-b11b-f92f1fa9dd98
       approval_scope: approved_purpose_day_and_night
-      scope_amendment_source: 2026-11-30 Codex 사용자 직접 정정 - 오후 목표 구체화와 기존 에이전트 야간 연속 실행
+      scope_amendment_source: 2026-11-30 Codex 사용자 직접 정정 - 오후 목표 구체화와 기존 에이전트 야간 연속 실행; 2026-12-01 현재 사용자 링크/완료 상태 복구 지시, 09시 시장조사 제안 준비
       night_control: artifacts/team-day-plan-20261130/work/night-control.json
       message_id: '1795997240.220709'
       thread_id: '1795997240.220709'
       sent_at: '2026-11-30T00:07:20Z'
-  active: []
   latest_cycle:
     cycle_id: backlog-triage-2026-10-29-role-watchers-r32
     source_revision: c25c14b01ee7af8d1f97021346279c8b77b684d3
