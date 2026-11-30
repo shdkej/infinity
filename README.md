@@ -81,6 +81,23 @@ dispatcher 점검은 exit 0만 보지 말고 JSON의 `invalid_state`를 확인�
 
 검증은 `python3 -m unittest discover -s scripts -p 'test_miniapp_experiment.py'`와 원장/단일 trace 검사입니다. 기존 supervisor와 closeout 예약만 사용하며 보고는 native send의 실제 본문·영수증으로 확인합니다. 중단은 두 예약 disable과 run.enabled=false입니다. 설정·테스트 통과와 실제 구간 이행은 별도로 판정합니다.
 
+## 기존 세션의 야간 Goal 제어
+
+`scripts/team_day_control.py`는 오후 산출물로 확정한 목표를 기존 `agent:<agent_id>:main` 세션에서 시작하고, 지정한 종료 시각 뒤 해당 Goal만 멈춥니다. 기본값은 상태를 쓰지 않는 dry-run입니다. `start`와 `stop`에 `--apply`를 붙여야 변경하며, `status`는 항상 조회만 합니다.
+
+```bash
+python3 scripts/team_day_control.py start --manifest /absolute/path/night-control.json
+python3 scripts/team_day_control.py start --manifest /absolute/path/night-control.json --apply
+python3 scripts/team_day_control.py stop --manifest /absolute/path/night-control.json --apply
+python3 scripts/team_day_control.py status --manifest /absolute/path/night-control.json
+```
+
+Manifest JSON은 `plan_id`, 시간대가 있는 `start_at`·`end_at`, `approval_source`, `enabled`, `targets`를 가집니다. 각 target은 `agent_id`, 기존 `session_key`·`session_id`, `goal_file`, `source_artifacts` 목록을 지정합니다. 파일 경로는 manifest 디렉터리 기준이며 절대경로도 가능합니다. Goal JSON의 `objective`, `success_criteria`, `scope`, `evidence`에는 비어 있지 않은 문자열 또는 문자열 목록을 씁니다. 목표나 근거 파일이 없으면 해당 항목만 `pending`이며 다른 준비된 업무는 진행합니다.
+
+시작은 현재 Infinity 부모가 `active`·승인 상태이고 manifest가 활성화된 시간 구간에서만 허용합니다. 미완료 Goal이나 실행 중인 세션은 덮어쓰지 않습니다. 전날 완료된 Goal은 같은 세션에서 새 목표로 교체할 수 있습니다. 시작 요청은 `deliver:false`로 보내며 채널 보고는 SAM이 담당합니다. 발행 요청과 Goal ID·세션 ID·run ID 영수증은 기본 `~/.local/state/openclaw/team-day/<plan_id>/`에 잠금과 원자적 쓰기, 파일 권한 `0600`으로 저장합니다. `--state-dir`로 검증 기록을 분리할 수 있습니다. 응답 유실은 같은 요청으로 최대 두 번 재시도하며, 종료 시각 이후에는 시작을 재전송하지 않습니다. 영수증이 불명확하면 소유 Goal을 추정해 중단하지 않습니다.
+
+종료는 저장된 Goal·세션이 일치할 때 pause 후 현재 실행 ID별 abort를 요청하고, 실행이 멈췄는지 다시 조회합니다. 완료 Goal과 다른 Goal은 건드리지 않습니다. 시작이 비활성화돼도 기존 Goal의 마감은 진행합니다. 이 스크립트는 예약·원장 Git 반영·보고 발송을 하지 않으므로 SAM의 기존 운영 예약이 시작·종료 호출과 결과 회수를 담당합니다. JSON 출력의 대상별 상태를 확인해야 하며 exit 0만으로 착수·종료를 판정하지 않습니다. 검증: `python3 -m unittest discover -s scripts -p test_team_day_control.py`.
+
 ## 알려진 한계
 
 - 과거 trace에는 삭제된 `INTENTS.md` 참조와 누락 필드가 남아 있습니다. 2026-11-13 문서 정리 전 검사에서 현재 YAML 원장은 통과했지만 전체 trace 검증은 실패했습니다. 과거 증거를 추정해 채우지 않고 실제 원문을 확인할 때 보정합니다.

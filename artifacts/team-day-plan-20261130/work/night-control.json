@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "plan_id": "team-day-plan-20261130",
+  "enabled": true,
+  "approval_source": {
+    "kind": "current_user_correction",
+    "date": "2026-11-30",
+    "instruction": "밤 목표는 오후에 구체화하며 기존 에이전트가 계속 수행한다. 종료 시각과 결과 확인 연결은 운영자가 설정한다.",
+    "preserves": "기존 목적·행동 범위와 중지 지시, 외부 공개·비용·권한 경계"
+  },
+  "start_at": "2026-11-30T22:00:00+09:00",
+  "end_at": "2026-12-01T08:00:00+09:00",
+  "review_at": "2026-12-01T08:10:00+09:00",
+  "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
+  "targets": [
+    {
+      "agent_id": "marketing",
+      "session_key": "agent:marketing:main",
+      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "goal_file": "night-goals/marketing.json",
+      "source_artifacts": [
+        "plan.md",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/plan.md",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-11-30/teamday-cmo/findings.md"
+      ],
+      "day_session_key": "agent:marketing:subagent:1e4b8cb5-7a3e-4531-9b41-210ce3c22c89"
+    },
+    {
+      "agent_id": "genie",
+      "session_key": "agent:genie:main",
+      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
+      "goal_file": "night-goals/genie.json",
+      "source_artifacts": [
+        "plan.md",
+        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/plan.md",
+        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-11-30/teamday-po/current-result.md"
+      ],
+      "day_session_key": "agent:genie:subagent:775e94a9-3847-40fd-9b40-392fb301c469"
+    }
+  ],
+  "coordination": {
+    "agent_id": "main",
+    "session_key": "agent:main:team-day-recovery-20261130",
+    "slack_channel": "C0CE0DV9MM2",
+    "slack_thread": "1795997240.220709"
+  },
+  "remote_executor": {
+    "name": "Windows 지니",
+    "channel": "C0CE0DV9MM2",
+    "thread": "1795997240.220709",
+    "control_request_receipt": "1796007525.466029",
+    "status": "기존 종료 경로 확인; 실제 종료 시험과 오후 작업 영수증 회수 예정",
+    "control_reply_receipt": "1796007870.148079",
+    "correction_receipt": "1796008231.089299",
+    "control_path": "route_hermes_task.py → guarded_task.py",
+    "end_at_argument": "2026-12-01T08:00:00+09:00"
+  },
+  "schedules": [
+    {
+      "id": "dfb94505-6e54-4660-bffa-9f265df7e7d5",
+      "name": "team-day-plan-20261130 · afternoon planning",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T07:00:00.000Z"
+      },
+      "sessionTarget": "session:agent:main:team-day-recovery-20261130"
+    },
+    {
+      "id": "b3e9c565-c815-45bc-b603-65392e12b7f4",
+      "name": "2026-11-30 day plan · closeout C",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T08:55:00.000Z"
+      },
+      "sessionTarget": "session:agent:main:team-day-recovery-20261130"
+    },
+    {
+      "id": "1b135b64-c1b8-4d02-9b5d-c2332f9bbc37",
+      "name": "team-day-plan-20261130 · night start",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T13:00:00.000Z"
+      },
+      "sessionTarget": "isolated"
+    },
+    {
+      "id": "88eb555f-d04a-4686-a7b9-8c38003424a1",
+      "name": "team-day-plan-20261130 · night start check",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T13:05:00.000Z"
+      },
+      "sessionTarget": "session:agent:main:team-day-recovery-20261130"
+    },
+    {
+      "id": "740372ed-e329-4890-9ad4-335e28417738",
+      "name": "team-day-plan-20261130 · night deadline stop",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T23:00:00.000Z"
+      },
+      "sessionTarget": "isolated"
+    },
+    {
+      "id": "800731ad-dd18-4b7e-b7f0-7f4301b24a85",
+      "name": "team-day-plan-20261130 · morning results",
+      "schedule": {
+        "kind": "at",
+        "at": "2026-11-30T23:10:00.000Z"
+      },
+      "sessionTarget": "session:agent:main:team-day-recovery-20261130"
+    }
+  ]
+}

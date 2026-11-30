@@ -15,5 +15,11 @@
   "selected_action": "approve",
   "selected_at": "2026-11-30T01:01:19.162Z",
   "selected_by": "U011JEXGV6J",
-  "source_message_id": "22e83659-2d8c-4c77-b11b-f92f1fa9dd98"
+  "source_message_id": "22e83659-2d8c-4c77-b11b-f92f1fa9dd98",
+  "current_scope": "approved_day_and_night",
+  "scope_amendment": {
+    "source": "2026-11-30 current Codex user correction",
+    "recorded_at": "2026-11-30T03:03:50.127087+00:00",
+    "detail": "오후 목표 구체화 후 기존 담당자가 야간을 이어 수행; 종료 및 익일 결과 확인 연결은 운영 담당 책임"
+  }
 }

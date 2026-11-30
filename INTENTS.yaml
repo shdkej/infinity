@@ -270,16 +270,16 @@ lanes:
     source: user-authorized daily proposal; OPENCLAW_COMMON.md §2.1.1
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
-    next_action: 승인된 낮 업무를 이어 실행하고 11:58·17:55 KST C 회수 뒤 오늘 18:00까지 상태를 닫는다.
+    next_action: 16:00 오후 기획·17:55 목표 검수 후 기존 담당자가 22:00 야간 실행, 익일 08:00 종료·08:10 결과 검수로 이어간다(KST).
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
     desired_outcome: 네 담당자의 독립된 시간표·완료 증거와 실제 가능한 Goal 경계를 갖춘 당일 계획
     out_of_scope: 승인 전 업무 시작·역할 호출·Goal 생성/실행·예약·브라우저/Ego·게시/답글·개발/배포·비용·권한 변경, 중지된 Threads 재개
-    success_evidence: native callback 원본·r1 원문/발송 영수증을 대조해 낮 범위 승인만 기록하고, 담당별 Plan 검수·실제 산출물·C 회수 경로와 결과를 같은 원장에 기록하며 origin/main 원격 SHA를 검증한다. 야간 Goal과 제외 외부 행동은 시작하지 않는다.
+    success_evidence: r1 낮 승인 원본과 11/30 사용자 직접 정정을 구분해 기록한다. 오후 목표·완료 기준과 기존 담당자의 시작·종료 영수증·익일 C/A 산출물을 대조하고 같은 원장 및 KL 취합 결과의 origin/main 반영을 검증한다. 승인 밖 외부 행동과 중지된 Threads는 재개하지 않는다.
     dispatcher_excluded: true
     daily_plan:
-      approval_status: approved_daytime
+      approval_status: approved_day_and_night
       revision: r1
       nonce: mQ7x3R9n
       callback_values:
@@ -289,7 +289,9 @@ lanes:
       approved_at: '2026-11-30T01:01:19.162Z'
       approver_id: U011JEXGV6J
       approval_source_message_id: 22e83659-2d8c-4c77-b11b-f92f1fa9dd98
-      approval_scope: daytime_only
+      approval_scope: approved_purpose_day_and_night
+      scope_amendment_source: 2026-11-30 Codex 사용자 직접 정정 - 오후 목표 구체화와 기존 에이전트 야간 연속 실행
+      night_control: artifacts/team-day-plan-20261130/work/night-control.json
       message_id: '1795997240.220709'
       thread_id: '1795997240.220709'
       sent_at: '2026-11-30T00:07:20Z'
