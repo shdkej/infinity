@@ -35,7 +35,8 @@
     "Production legacy records lack exact source phrase/observed time; live display correctly says unknown and hides source link. Source conflict comparison remains synthetic fixture coverage, not production evidence. Existing case_source_opened consent gate retained without source-content properties; no new analytics/consent scope. Customer impact/current policy/application availability unverified.",
     "Residual: Windows Genie run a4887cd6b67c675adcbe494d ended but its browser result/receipt is unrecovered. Do not rerun or bypass provider/account-context Slack denial. Local Linux Chromium verified; use existing 08:00 stop/08:10 final check to decide Goal close based on this one missing remote result.",
     "2026-12-01 04:00 KST heartbeat/SAM checkpoint: existing Slack thread 1795997240.220709 after 1796056257.253289 has no messages (hasMore=false); exact run a4887cd6b67c675adcbe494d still has no result/retention receipt in existing PO/KL managed paths. Status remains ended, result unrecovered, not browser PASS. Product/live Linux Chromium C/A remains complete. Owner: SAM; resume on receipt/artifact arrival; same-path-only retry at 05:00 KST (within 60m), preserve 08:00 stop/08:10 review; no rerun, credential bypass, new task/Goal/session/cron.",
-    "2026-12-01 06:29 KST 현재 정정: 위 success_criteria/scope가 실행 기준이다. 앞선 링크 억제/Windows 필수 대기 문장은 당시 이력이며 현재 완료 조건이 아니다. native goal edit receipt: /home/ubuntu/.local/state/openclaw/backups/policycock-link-recovery-20261201/goal-edit-receipt.json; 공개 원문 2건 관측: 같은 폴더 source-observations.json. 실제 정책 효력 검증이 아님."
+    "2026-12-01 06:29 KST 현재 정정: 위 success_criteria/scope가 실행 기준이다. 앞선 링크 억제/Windows 필수 대기 문장은 당시 이력이며 현재 완료 조건이 아니다. native goal edit receipt: /home/ubuntu/.local/state/openclaw/backups/policycock-link-recovery-20261201/goal-edit-receipt.json; 공개 원문 2건 관측: 같은 폴더 source-observations.json. 실제 정책 효력 검증이 아님.",
+    "2026-12-01 06:54 KST: source 2252b03 / QA aea3b31 published; Actions 46520623970 success; live Chromium 53 assets and 10 policy details PASS. Root independently verified three deployed asset bytes and both new mobile captures. Same native Goal status complete; old Windows receipt still unrecovered and isolated."
   ],
   "goal_transition": {
     "action": "edit",
@@ -45,6 +46,14 @@
     "active_after_edit": true,
     "deadline_control": "Same native Goal/session and existing start receipt preserve the existing 08:00 stop target. No schedule change.",
     "operation_id": "policycock-link-recovery-goal-edit-20261201-v1",
-    "issued_at_ms": 1796073530328
+    "issued_at_ms": 1796073530328,
+    "completion": {
+      "status": "complete",
+      "operation_id": "policycock-live-verified-close-20261201-v1",
+      "completed_at_ms": 1796075588741,
+      "receipt": "/home/ubuntu/.local/state/openclaw/backups/policycock-link-recovery-20261201/pio-complete-receipt.json",
+      "source_commit": "2252b03d0d7ae1880d7c194cff2b57a7b1997d2b",
+      "qa_commit": "aea3b318961d974bb0e7e8530c4870e5ab8d5448"
+    }
   }
 }

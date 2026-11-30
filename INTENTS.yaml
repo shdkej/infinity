@@ -272,7 +272,7 @@ lanes:
     detail: intents/active/team-day-plan-20261130.md
     artifact: artifacts/team-day-plan-20261130/work/plan.md
     next_action: >-
-      12/1 현재 사용자 수정 승인에 따라 피오가 모두의정책의 유효 원문 링크와 간결한 미확인 안내를 복구·회귀 검증·기존 정적 배포·라이브 확인한다. 고딘 r9/r10은 검수 완료이며 native Goal complete를 확인했다. Windows 과거 실행의 결과 미회수는 별도 한계로 기록하고 동등한 Linux 브라우저 검증을 마친 제품 업무의 완료를 막지 않는다. 종료 12/1 08:00 KST, SAM 검수 08:10 유지. SAM은 별도로 12/1 09시 시장조사 포함 제안 초안을 준비하며 새 일과는 그날 승인 후 실행한다. 현재 근거와 후속: artifacts/team-day-plan-20261130/work/plan.md.
+      12/1 06:50 KST 모두의정책 링크 복구 배포·라이브 검증 완료. 고딘·피오 native Goal complete 확인. Windows 과거 결과 미회수는 별도 한계이며 제품 재실행 사유가 아니다. 남은 일정은 기존 08:10 SAM 통합 검수와 09:00 새 일과 제안이다. 오늘 시장조사·실제 개선/실험 초안은 artifacts/team-day-plan-20261201/work/plan.md에 원격 저장됐으며 당일 승인 후 시작한다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.

@@ -1,13 +1,13 @@
 # [team-day-plan-20261130] 2026-11-30 하루 계획 제안
 
-- 상태: Active / 야간 배포 후 원문 링크 복구·검증 진행
+- 상태: Active / 야간 산출물·Goal 완료, 08:10 SAM 통합 검수 예정
 - dispatcher_excluded: true
 - daily_plan.approval_status: approved_day_and_night (r1 낮 승인 + 11/30 사용자 직접 정정)
 - 상세 시간표·비교 근거·오후 Goal 기획과 실행 계약: `artifacts/team-day-plan-20261130/work/plan.md`
 - 승인 버튼 value: `artifacts/team-day-plan-20261130/work/approval-values.json`
 - Slack 발송·원문 대조: message/thread `1795997240.220709`, 2026-11-30 09:07:20 KST. 승인·수정·보류 3개 value 모두 실제 버튼에서 확인.
-- 본문: 전날 상세 UI 구현·배포·Linux 실브라우저 검수 완료 후, 현재 사용자 지시로 과도한 링크 억제와 반복 미기록 안내를 수정 중이다. 새 일과의 시장조사는 12/1 09시 제안·승인 경로로 별도 준비한다.
-- 다음: 12/1 현재 사용자 수정 승인에 따라 피오가 모두의정책의 유효 원문 링크와 간결한 미확인 안내를 복구·회귀 검증·기존 정적 배포·라이브 확인한다. 고딘 r9/r10은 검수 완료이며 native Goal complete를 확인했다. Windows 과거 실행의 결과 미회수는 별도 한계로 기록하고 동등한 Linux 브라우저 검증을 마친 제품 업무의 완료를 막지 않는다. 종료 12/1 08:00 KST, SAM 검수 08:10 유지. SAM은 별도로 12/1 09시 시장조사 포함 제안 초안을 준비하며 새 일과는 그날 승인 후 실행한다. 현재 근거와 후속: artifacts/team-day-plan-20261130/work/plan.md.
+- 본문: 정상 원문 링크 복구·누락 안내 정리·실제 출처 관측정보 보완을 배포하고 라이브 브라우저로 검수했다. 고딘·피오 Goal은 완료이며 새 일과는 12/1 09시 제안·승인 후 시작한다.
+- 다음: 12/1 06:50 KST 모두의정책 링크 복구 배포·라이브 검증 완료. 고딘·피오 native Goal complete 확인. Windows 과거 결과 미회수는 별도 한계이며 제품 재실행 사유가 아니다. 남은 일정은 기존 08:10 SAM 통합 검수와 09:00 새 일과 제안이다. 오늘 시장조사·실제 개선/실험 초안은 artifacts/team-day-plan-20261201/work/plan.md에 원격 저장됐으며 당일 승인 후 시작한다.
 
 - 승인 복구: native Slack callback 원본 `22e83659-2d8c-4c77-b11b-f92f1fa9dd98` 확인, 선택 시각 `2026-11-30T10:01:19.162+09:00`; r1 최초 유효 선택. 당시 낮 범위 승인 기록은 보존하며, 이후 직접 정정으로 야간을 이어간다. dispatcher_excluded 유지.
 

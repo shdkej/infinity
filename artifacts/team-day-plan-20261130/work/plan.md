@@ -362,3 +362,13 @@
 - **Windows와 제품 완료 분리:** 옛 run a4887cd6b67c675adcbe494d 결과 미회수는 해결됐다고 하지 않는다. 동등한 Linux 실브라우저 검증이 가능한 제품 작업을 이 미회수 때문에 계속 active로 두지 않는다. 새 버전 검증과 과거 실행 재시도는 구분하며 종료된 옛 실행을 중복 시작하지 않는다.
 - **오늘 시장조사:** 기존09시 예약은 네 역할의 고정 웹/SNS·새 출처·전일/전주 비교·가설/실험/오후 Goal 계약을 포함하고 활성 상태다. SAM이 오늘 제안 초안을 준비한다. 현재 요청은 기존 수정의 실행과 오늘 제안 준비를 허용하며 새 하루 전체를 자동 승인한 것으로 해석하지 않는다.
 - **원장 위치 보정:** 기존 status=active 항목이 lanes.waiting에 남아 있던 불일치를 바로잡아 같은 ID를 lanes.active로 이동했다. 다른 항목/승인/예약은 변경하지 않았다.
+
+
+### 2026-12-01 06:54 KST — 링크 복구 배포·완료 상태·오늘 제안 연결 검수
+
+- **제품 결과:** 안전한 HTTP(S) 원문 주소는 메타 누락과 무관하게 열리고, 타임라인의 반복 누락 안내는 한 줄로 합쳤다. 공개 과거 자료 2건의 실제 제목·관측시각을 보완했다. 구현 `2252b03d0d7ae1880d7c194cff2b57a7b1997d2b`, QA 기록 `aea3b318961d974bb0e7e8530c4870e5ab8d5448`은 Space origin/main 반영·대상 경로 clean·로컬/원격 SHA 일치를 확인했다.
+- **실제 검증:** npm test/check·diff 검사 통과. [배포 46520623970](https://github.com/shdkej/space/actions/runs/46520623970) 성공 후 06:50 KST live Chromium에서 정책 10건·53개 자산·기존 동의 계약·모바일 경로를 확인했다. root는 운영 HTML/app/data HTTP200·소스 바이트 일치와 새 375px 링크/누락 안내 캡처 2장을 별도로 확인했다. 증거는 Space `infra-aws-static-sites/sites/policycock/qa/deployment.json`, `qa/live-verification.json` 및 로컬 `live-assets-verified.json`이다.
+- **완료 상태:** 고딘은 native complete를 재확인했다. 피오는 위 실제 배포·검증 증거로 같은 Goal을 complete로 닫았다. 종료 확인 영수증: `/home/ubuntu/.local/state/openclaw/backups/policycock-link-recovery-20261201/pio-complete-receipt.json`. 기존 08:00 종료 제어와 08:10 SAM 통합 검수는 유지하며 완료된 제품 작업을 재시작하지 않는다.
+- **남은 한계:** Windows의 예전 run 결과 미회수는 계속 별도 기록이다. 제품의 동등한 Linux 검증 완료를 막지 않으며 정책의 현재 효력·신청 가능성·고객 효과를 이번 기술 검증으로 확정하지 않는다.
+- **오늘 일과:** SAM의 `artifacts/team-day-plan-20261201/work/plan.md` 초안(`86b74505`)을 원격 검증했다. 네 역할의 실제 시장·SNS 원문, 고정/신규 출처, 전일/전주 비교, 가설, 오후 실제 개선·실험, 야간 Goal 기획을 포함한다. 지니 지연은 다른 역할의 독립 공개 조사를 막지 않는다. 초안은 미발송·미승인이며 기존 09시 버튼 승인 후 실행한다.
+- **예약·정본 연결:** 기존 09시 cron 활성·다음 실행 12/1 09:00 KST 및 AGENT DAILY 정본 읽기를 native cron.list로 재확인했다. AGENT DAILY §실행 절차의 당일 준비 초안 재사용·중복 발송 방지 문구는 KL `a2e7d70093b6653fb4504a68c4b940d7d86d87d7`으로 반영했다. 실제 09시 발송·승인은 아직 미래이며 완료로 표시하지 않는다.
