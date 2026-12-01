@@ -1,0 +1,25 @@
+{
+  "id": "teamday-genie",
+  "id_type": "local_output_identifier_not_infinity_task_id",
+  "owner": "maestro-genie",
+  "day": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "observation_period": {"start": "2026-12-01T09:43:18+09:00", "end": "2026-12-01T09:48:53+09:00"},
+  "approval_scope": "public K-Startup and Bizinfo search, detail and agency-source UI journey; no login/application/post/account actions",
+  "evidence": {
+    "summary": "source-navigation-evidence.md",
+    "summary_sha256": "efd0cb459cfcb01217b73a153605aabf186781ef2eed5068e3c81d466b58b977",
+    "screenshots": ["kstartup-search.png", "kstartup-detail.png", "kstartup-agency.png", "bizinfo-search.png", "bizinfo-detail.png", "bizinfo-agency.png", "bizinfo-agency-direct.png"],
+    "browser_space_id": 1,
+    "browser_space_finished_at": "2026-12-01T09:48:53+09:00",
+    "delegations": {"independent": "deleg_972fc113", "cross_review": "deleg_805ee9bc"}
+  },
+  "results": {
+    "kstartup": "search-detail-agency-rendered; explicit-list-return-with-filter; scroll-not-restored",
+    "bizinfo": "search-detail-rendered; source-link-failed; separate-official-mobile-page-rendered; explicit-list-return-with-filter; scroll-not-restored"
+  },
+  "protection": "read_only_public_browsing; no credentials; no customer contact; screenshots local only",
+  "review_status": "pending_SAM_review",
+  "remote_preservation": "not_verified",
+  "next_action": "SAM review; independently retest Bizinfo agency short link if material; do not generalize customer outcomes"
+}

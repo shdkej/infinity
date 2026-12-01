@@ -65,6 +65,13 @@
 - 이 확인은 별도 Windows 원격 요청의 실행 `hermes:9e0bb9eab0f540f4a0088835`에서 생성·보존된 결과라는 뜻이 아니다. Windows 실행과 특정 결과물 사이의 정확한 연결 및 보존 영수증은 여전히 미확인 외부 의존성이다. 앞선 Windows 실행 상태·사용자 수신 확인과도 합치지 않는다.
 - **C/A:** 두 근거 출처를 분리해 기록한다. Windows 요청은 재전송·재실행하지 않고, 기존 요청의 정확한 실행/결과 연결을 받을 때까지 별도 미확인으로 유지한다. WSL 화면 확인은 Windows 산출물 검증으로 소급 귀속하지 않는다.
 
+### 공개 화면 근거 연결 — WSL 지니 관측 (12/1 09:43:18–09:48:53 KST)
+
+- 원본 보존: [화면 탐색 기록](genie-public-navigation/source-navigation-evidence.md) 및 같은 폴더의 [K-Startup 검색](genie-public-navigation/kstartup-search.png)·[상세](genie-public-navigation/kstartup-detail.png)·[기관 원문](genie-public-navigation/kstartup-agency.png), [기업마당 검색](genie-public-navigation/bizinfo-search.png)·[상세](genie-public-navigation/bizinfo-detail.png)·[출처 실패 화면](genie-public-navigation/bizinfo-agency.png)·[별도 기관 모바일 원문](genie-public-navigation/bizinfo-agency-direct.png). 기존 로컬 `/home/sam/workspace/outputs/managed/2026-12-01/teamday-genie/`에서 복사했으며 원본은 유지한다. 원래의 [로컬 receipt 스냅샷](genie-public-navigation/.managed-output.json)은 `pending_SAM_review`, 원격 보존 `not_verified`였던 당시 상태이지 이 반영의 완료 영수증이 아니다. Markdown SHA-256 `efd0cb459cfcb01217b73a153605aabf186781ef2eed5068e3c81d466b58b977`; 캡처별 해시는 기록과 원격 Git blob으로 별도 대조한다.
+- 화면 경로: K-Startup 모집중·`예비창업`·공공기관 분류 → 공고 `pbancSn=178445` 상세 → 국가녹색기술연구소 원문 `articleNo=4542` **새 탭 본문 렌더 성공**. 포털 등록 7/9, 포털 본문 7/7, 기관 원문 작성 4/23은 서로 다른 날짜다. 기업마당 최신·창업·`청년창업농` → `PBLN_000000000128186` 상세까지 확인. `출처 바로가기` 단축 링크 `http://a.to/26BlFZ1`은 브라우저 오류 화면으로 끝났고 HTTP 302 후 합천군 데스크톱 페이지는 401; **포털→기관 원문 렌더 실패**. 같은 공고번호 45005의 합천군 모바일 원문은 *별도 직접 경로*로만 확인했다. 두 목록의 `목록` 복귀에서 검색어·대상 행은 유지, 스크롤은 맨 위로 초기화됐다. 화면별 전체 URL·검색/필터·시각은 위 기록을 따른다.
+- 판정·한계: 이 한 화면 경로의 첫 기준선으로 접수. 전일/전주 동일 조건 변화, 실제 고객 불편, 첨부 내용, 접수 가능 여부는 미검증. Windows 원격 실행 `hermes:9e0bb9eab0f540f4a0088835`의 ID/보존 영수증과 **이 WSL task space 1의 결과 사이 연결은 확인되지 않았으며**, 이전의 사용자 수신 확인과도 별도다. SAM 검수와 Knowledge Lab 원격 보존도 각각 독립 영수증 전에는 완료로 보지 않는다. 재조사·Windows 재전송·고객 접촉은 하지 않았다.
+- 역할 검토: 이번 보존/연결의 독립 4역할 `deleg_8e5ed17e`(Planner: 최소 인덱스, Developer: 원본 해시/원격 검증, Marketer: 사실·추론 분리, Operator: 보존·검수 분리), 교차 검토 `deleg_bb664133`(4역할 완료). 채택: 기존 plan·Active 상세·Intent 카드 연결과 원본 캡처 보존. 고객 방향 판단과 새 UI 검증 제안은 이 기록 작업 범위 밖이라 보류.
+
 ### Dispatcher Red 최종 반영 (12/1)
 
 - 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
