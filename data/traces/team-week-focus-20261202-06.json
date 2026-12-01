@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "intent_id": "team-week-focus-20261202-06",
+  "status": "active",
+  "trace_completeness": "complete",
+  "request": {
+    "raw": {
+      "status": "recorded",
+      "value": "이번주는 목표를 내가 줄게. 내일부터 일요일까지 이거에 집중해줘. 지니는 _archivenoh 쓰레드 조회수 1만 찍기. 고딘은 마케팅의 10년 역사의 흐름을 현재까지 시장조사해보기. 결과물은 과거의 기록을 바탕으로 현시대의 베스트프랙티스 만들기. 반드시 일요일에 이게 만들어져야한다. 피오는 전 날 생긴 신규앱들 중 정성이 들어간 앱 10개 찾기. 샘은 이 목표들이 잘 진행되도록 감독해주고 안된다해도 안될 이유가 없는 목표들이라 되게끔 이끌어줘. 소극적이거나 회피적이거나 방어적으로 하면 안되고 적극적이고 진취적으로 불확실하더라도 진행."
+    },
+    "normalized_query": {
+      "status": "recorded",
+      "value": "12/2–6 주간 목표 감독, 일별 근거·실행 계획 및 결과 회수"
+    },
+    "user_intent": {
+      "status": "recorded",
+      "value": "사용자가 지정한 목표를 12/2부터 일요일까지 적극적으로 실행하도록 감독하고 일요일까지 결과를 만든다."
+    },
+    "desired_outcome": {
+      "status": "recorded",
+      "value": "Threads 조회 증가분을 정확히 측정하고, 10년 마케팅 역사 기반 플레이북과 날짜 검증된 신규 앱 50개 탐색을 일별 근거와 함께 통합한다."
+    },
+    "out_of_scope": {
+      "status": "recorded",
+      "value": "새 비용·광고·대량DM·다른계정·권한확대·유료자료·고객접촉·미승인배포. 기존 중지 Threads 실험 재개 금지. 12/2 09:00 전 목표 조사는 금지(지니 계정 확인/사전 준비만 허용)."
+    },
+    "success_evidence": {
+      "status": "recorded",
+      "value": "날짜별 계획에 담당자 수신·실행·산출물·다음행동, 게시물별 최초 조회 기준값과 비중복 조회 증가분, 일요일 18:00 고딘 최종본, 앱 후보 공식 날짜·실제 흐름 근거, 23:55 주간 통합 및 23:59 실행 종료 기록."
+    }
+  },
+  "events": [
+    {
+      "type": "intake",
+      "at": "2026-12-01T06:30:51Z",
+      "context_pack": "intents/context/team-week-focus-20261202-06.json",
+      "evidence_paths": [
+        "INTENTS.yaml",
+        "artifacts/team-week-focus-20261202-06/work/plan.md",
+        "artifacts/team-week-focus-20261202-06/work/focus.json"
+      ]
+    },
+    {
+      "type": "execution",
+      "at": "2026-12-01T06:43:59Z",
+      "context_pack": "intents/context/team-week-focus-20261202-06.json",
+      "evidence_paths": [
+        "artifacts/team-week-focus-20261202-06/work/plan.md",
+        "artifacts/team-week-focus-20261202-06/work/focus.json",
+        "artifacts/team-week-focus-20261202-06/work/task-plan.md",
+        "artifacts/team-day-plan-20261202/work/plan.md",
+        "artifacts/team-day-plan-20261203/work/plan.md",
+        "artifacts/team-day-plan-20261204/work/plan.md",
+        "artifacts/team-day-plan-20261205/work/plan.md",
+        "artifacts/team-day-plan-20261206/work/plan.md"
+      ],
+      "searches": [
+        "2026-12-02~06 주간 목표의 현재 위임·날짜별 실행·승인 경계",
+        "2026-12-01 direct user instruction and prior stopped Threads state"
+      ],
+      "wiki_pages": [
+        "agent-wiki/content/docs/outputs/Integration/Marketing.mdx",
+        "agent-wiki/content/docs/outputs/Meta/MinimalCollection/index.mdx",
+        "agent-wiki/content/docs/outputs/Human/Balance.mdx",
+        "agent-wiki/content/docs/outputs/Idea/Travel.mdx",
+        "agent-wiki/content/docs/outputs/Health/Physical.mdx"
+      ],
+      "operational_log_sections": [
+        "logs/agent-wiki-query.md"
+      ],
+      "note": "직접 사용자 지시로 주간 목표를 접수했으며 Slack 버튼 이벤트로 기록하지 않았다. 5개 날짜별 plan_id를 별도 생성하고 root 제공 native schedule after-records를 focus에 연결했다. 일별 목표 실행은 아직 시작하지 않음."
+    }
+  ],
+  "artifacts": [],
+  "verifications": [],
+  "next_decision": {
+    "status": "in_progress",
+    "value": "기존 CMO/PO main과 Windows 지니에 준비 인계 후 실제 수신 확인"
+  }
+}

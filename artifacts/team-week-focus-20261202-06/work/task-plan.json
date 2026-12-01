@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {"id":"T1","title":"12/2 역할별 결과 회수와 다음 업무 연결","status":"pending","started_at":null,"completed_at":null,"depends_on":[],"evidence":"artifacts/team-day-plan-20261202/work/plan.md","max_minutes":30},
+    {"id":"T2","title":"12/3 역할별 결과 회수와 다음 업무 연결","status":"pending","started_at":null,"completed_at":null,"depends_on":["T1"],"evidence":"artifacts/team-day-plan-20261203/work/plan.md","max_minutes":30},
+    {"id":"T3","title":"12/4 역할별 결과 회수와 다음 업무 연결","status":"pending","started_at":null,"completed_at":null,"depends_on":["T2"],"evidence":"artifacts/team-day-plan-20261204/work/plan.md","max_minutes":30},
+    {"id":"T4","title":"12/5 역할별 결과 회수와 다음 업무 연결","status":"pending","started_at":null,"completed_at":null,"depends_on":["T3"],"evidence":"artifacts/team-day-plan-20261205/work/plan.md","max_minutes":30},
+    {"id":"T5","title":"12/6 역할별 결과 회수와 다음 업무 연결","status":"pending","started_at":null,"completed_at":null,"depends_on":["T4"],"evidence":"artifacts/team-day-plan-20261206/work/plan.md","max_minutes":30},
+    {"id":"T6","title":"12/6 18:00 고딘 최종본·원문·체크리스트 검수","status":"pending","started_at":null,"completed_at":null,"depends_on":["T5"],"evidence":"고딘 최종본 경로를 실제 회수 후 기록","max_minutes":30},
+    {"id":"T7","title":"23:55 주간 통합 및 23:59 종료 확인","status":"pending","started_at":null,"completed_at":null,"depends_on":["T5","T6"],"evidence":"artifacts/team-week-focus-20261202-06/work/focus.json","max_minutes":30}
+  ],
+  "deviations": [],
+  "cycle_policy": {"mode":"repeat","cycle_minutes":1440,"next_cycle_trigger":"매일 당일 결과와 격차를 회수하고 기존 담당자의 다음 행동을 연결","final_deadline":"2026-12-06T23:55:00+09:00","dedupe_key":"team-week-focus-20261202-06:date:role:artifact","minimum_cycles":5}
+}

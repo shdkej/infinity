@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "team-week-focus-20261202-06",
+  "status": "active",
+  "timezone": "Asia/Seoul",
+  "period": {"start": "2026-12-02", "end": "2026-12-06", "inclusive": true},
+  "approval_source": {
+    "kind": "direct_codex_user_instruction",
+    "source_note": "2026-12-01 사용자 직접 지시. Slack 버튼 이벤트가 아님.",
+    "instruction_summary": "12/2부터 일요일까지 세 역할 목표에 집중하고 적극적으로 추진한다."
+  },
+  "priority_switch_at": "2026-12-02T09:00:00+09:00",
+  "today": "12/1 기존 업무와 22:00–12/2 08:00 예약 유지. 준비·인계·수신 확인만 한다.",
+  "goals": [
+    {
+      "owner": "Windows Genie",
+      "goal": "_archivenoh Threads 기간 조회수 증가분 합계 10000 목표",
+      "account": "_archivenoh",
+      "metric": "기간 게시물별 최초 실제 관측 조회 기준값 이후 증가분만 고유 게시물 단위로 합산. 조회와 도달 구분, 누적 스냅샷 중복합산 금지, 기준값 없는 과거 조회수 추정 금지.",
+      "daily_output": "하루 3회 PDCA: 계획·게시·맥락에 맞는 공개 답글·후속 측정·다음 수정. URL/시각/최초 관측 기준값/증거 보관.",
+      "today_limit": "오늘 계정 확인과 사전 준비만 허용. 목표 실행은 12/2 09:00부터.",
+      "boundary": "새 비용·광고·대량DM·다른 계정·권한확대 금지. 계정 불일치 시 공개 행동만 보류."
+    },
+    {
+      "owner": "고딘 CMO",
+      "goal": "2016년부터 현재까지 마케팅 역사로 현시대 베스트프랙티스 플레이북 완성",
+      "daily_outputs": ["12/2 2016–19 당시 기록·사례·반례", "12/3 2020–22 당시 기록·사례·반례", "12/4 2023–현재 당시 기록·사례·반례", "12/5 현재 적용 조건을 연결한 초안", "12/6 18:00 최종본·원문 출처·실행 체크리스트"],
+      "required_fields": ["현재 적용 조건", "실행 절차", "측정 지표", "실패 조건"],
+      "boundary": "무료 공개 조사와 내부 작성만. 고객 접촉·게시·광고·새 비용 금지."
+    },
+    {
+      "owner": "피오 PO",
+      "goal": "전날(KST) 최초 공개/사용 가능했던 정성 있는 신규 앱 10개씩, 12/1–5 총 50개 목표",
+      "daily_dates": ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"],
+      "required_fields": ["공식 출시일", "원래 시간대", "고객 문제", "실제 확인 흐름", "완성도", "단점", "선정 이유"],
+      "exclusions": ["단순 업데이트", "오래된 앱 재홍보", "날짜 미확인", "중복"],
+      "boundary": "후보 부족 시 새 출처·인접 분야 탐색. 수량 조작 금지. gemini-deep-research 실제 시험과 스킬 열람을 구분."
+    }
+  ],
+  "daily_outputs": [
+    {"date":"2026-12-02","godin":"2016–19 조사","pio":"12/1 앱 10개","genie":"계정 확인·기준값·3회 루프"},
+    {"date":"2026-12-03","godin":"2020–22 조사","pio":"12/2 앱 10개","genie":"게시·대화·측정·다음 수정"},
+    {"date":"2026-12-04","godin":"2023–현재 조사","pio":"12/3 앱 10개","genie":"게시·대화·측정·다음 수정"},
+    {"date":"2026-12-05","godin":"플레이북 초안","pio":"12/4 앱 10개","genie":"게시·대화·측정·다음 수정"},
+    {"date":"2026-12-06","godin":"18:00 최종본","pio":"12/5 앱 10개·전체 검수","genie":"증가분 집계·23:59 전 종료"}
+  ],
+  "deadlines": {"godin_final":"2026-12-06T18:00:00+09:00","weekly_closeout":"2026-12-06T23:55:00+09:00","all_new_execution_stop":"2026-12-06T23:59:00+09:00"},
+  "root_owned_schedule_receipts": [
+    {"id":"fb289d5c-265b-4d62-b8b4-642e2cd87292","at":"2026-12-02T08:40:00+09:00","purpose":"주간 준비"},
+    {"id":"21e84b11-645f-47db-8602-eac4dfbcab78","at":"매일 09:00 KST, 12/2–6 한정 분기","purpose":"기존 제안 예약 갱신·같은 범위 재승인 없음"},
+    {"id":"fffaa4bf-4e16-4395-b33f-018e1f10c137","at":"2026-12-06T16:00:00+09:00","purpose":"고딘 플레이북 준비 점검"},
+    {"id":"c123defc-7904-4d70-baf7-497aae9c445b","at":"2026-12-06T18:00:00+09:00","purpose":"고딘 최종 납품"},
+    {"id":"9515134f-223a-40ce-89f7-8fa3a27014c7","at":"2026-12-06T23:55:00+09:00","purpose":"주간 결과 회수"}
+  ],
+  "date_plans": [
+    {"date":"2026-12-02","plan_id":"team-day-plan-20261202","path":"artifacts/team-day-plan-20261202/work/plan.md"},
+    {"date":"2026-12-03","plan_id":"team-day-plan-20261203","path":"artifacts/team-day-plan-20261203/work/plan.md"},
+    {"date":"2026-12-04","plan_id":"team-day-plan-20261204","path":"artifacts/team-day-plan-20261204/work/plan.md"},
+    {"date":"2026-12-05","plan_id":"team-day-plan-20261205","path":"artifacts/team-day-plan-20261205/work/plan.md"},
+    {"date":"2026-12-06","plan_id":"team-day-plan-20261206","path":"artifacts/team-day-plan-20261206/work/plan.md"}
+  ],
+  "latest_stop_state": {"previous_intent":"threads-conversation-20261128-01","state":"stopped_by_user","auto_resume":false,"note":"기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."},
+  "lifecycle_guards": {"after_2026-12-06T23:59:00+09:00":"결과 회수만; 승인/enabled 재활성화 및 새 실행 금지","late_09_after_18":"새 낮 업무 시작 금지","closed_or_user_stopped":"승인/enabled 재활성화 금지"},
+  "handoffs": {"marketing":"pending receipt","genie_po":"pending receipt","windows_genie":"pending receipt"},
+  "next_action": "기존 세션에 내일부터 시작할 준비를 인계하고 실제 수신 상태를 기록한다."
+}
