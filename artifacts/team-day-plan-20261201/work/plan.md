@@ -97,6 +97,14 @@
 - **비교:** KST 기준 전일 같은 시각까지의 관측과 전주 같은 요일·시각을 비교한다. 데이터의 기간·분모·정의가 다르면 나란히 합산하지 않는다. 과거 스냅샷이 없으면 미측정/첫 기준선으로 둔다.
 - **예상 산출물:** `outputs/managed/2026-12-01/teamday-sam/market-change-and-priority.md` — 확인된 변화·미변화·측정 공백, 고객/사업 영향, 반례, 역할별 가설과 오늘 선택·보류 추천.
 
+### 09:54 KST 상태 보정·후속 확인
+
+- 원장 `daily_plan.thread_id`를 원본 Slack 스레드 `1796083410.407019`로 명시했고, `approval-values.json`·원장·계획의 낮 종료를 모두 18:00 KST로 유지했다. 밤 실행 창은 낮과 분리해 22:00–12/2 08:00, 검수는 08:10 KST로 기록했다.
+- 피오 초기 산출물 `workspace-genie/outputs/managed/2026-12-01/teamday-po/alternatives-feature-price-flow.md`에서 실제 gemini-deep-research 호출, K-Startup 공개 메인·공고목록, 기업마당 TIPS 상세→중기부 기관 원문 흐름을 확인했다. 가격은 공개 페이지에서 미확인으로 남겼고, 등록 공고 요약만으로 현재 접수 가능 여부를 단정하지 않았다. JSON 내보내기에 기존 `sourceLabel`·`observedAtKst`·`evidenceStatus` 값을 보존하는 좁은 개선 후보를 제시했다. **실제 제품 개선·테스트는 아직 완료되지 않았으며**, 피오의 clean worktree 내 변경/검증 요청은 accepted/queued 상태다.
+- heartbeat probe를 09:54:30 KST에 다시 실행해 `fire=true`, 오늘 plan·원문 `thread_id` 인식과 `issues=[]`를 확인했다. 기존 heartbeat cron 설정은 다른 실행 주체가 갱신 중이므로 여기서는 수정하지 않았다. probe의 signal은 고딘 run 완료, 피오 run 진행, Windows remote run 종료를 표시한다.
+- Windows 지니의 실제 요청은 Slack 전송 receipt `1796085664.471019`로 확인돼 있다. remote run은 09:41:06–09:52 KST working→ended로 관측됐으나 검색→상세→기관 원문 화면 캡처/회신은 아직 미회수다. 동일 요청 재전송/재실행은 하지 않는다. Slack thread read API는 현재 provider/account context가 없어 실패해 새 중단 요청 또는 후속 메시지 유무는 직접 확인하지 못했다.
+- 다음 확인: 10:15 KST 피오 개선/테스트 영수증과 Windows 결과 회수 여부를 확인하고 원장에 덧붙인다. 고객 접촉·게시·유료비용·배포는 계속 제외한다.
+
 ## 공동 조사·기록 원칙
 
 - 같은 공고·제품·게시물 원문은 한 번만 수집한다. 지니가 화면 경로를 기록하고, 고딘·피오는 동일 원문을 반복 브라우징하지 않고 각자의 고객·제품 판단을 붙인다. 각 역할은 자신만의 독립 질문에 필요한 출처만 추가로 읽는다.
