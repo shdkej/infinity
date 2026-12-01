@@ -72,6 +72,13 @@
 - 판정·한계: 이 한 화면 경로의 첫 기준선으로 접수. 전일/전주 동일 조건 변화, 실제 고객 불편, 첨부 내용, 접수 가능 여부는 미검증. Windows 원격 실행 `hermes:9e0bb9eab0f540f4a0088835`의 ID/보존 영수증과 **이 WSL task space 1의 결과 사이 연결은 확인되지 않았으며**, 이전의 사용자 수신 확인과도 별도다. SAM 검수와 Knowledge Lab 원격 보존도 각각 독립 영수증 전에는 완료로 보지 않는다. 재조사·Windows 재전송·고객 접촉은 하지 않았다.
 - 역할 검토: 이번 보존/연결의 독립 4역할 `deleg_8e5ed17e`(Planner: 최소 인덱스, Developer: 원본 해시/원격 검증, Marketer: 사실·추론 분리, Operator: 보존·검수 분리), 교차 검토 `deleg_bb664133`(4역할 완료). 채택: 기존 plan·Active 상세·Intent 카드 연결과 원본 캡처 보존. 고객 방향 판단과 새 UI 검증 제안은 이 기록 작업 범위 밖이라 보류.
 
+### 11:24 KST SAM의 WSL 근거 독립 검수·다음 단계
+
+- **실제 결과 확인:** Infinity `origin/main`은 `76720934591a537f169af3ce00b667d9dcfefedc`이며, 해당 커밋 구간에 12개 경로(`INTENTS.yaml`, Active 상세, 계획, WSL 결과 기록·메타데이터, 7개 캡처)가 반영된 것을 확인했다. SAM 실행의 현재 파일별 Git blob ID를 이 커밋의 tree와 대조해 12/12 일치했고, `source-navigation-evidence.md` SHA-256은 `efd0cb459cfcb01217b73a153605aabf186781ef2eed5068e3c81d466b58b977`, 7개 화면 파일은 모두 PNG로 판별됐다. 이 검증은 원격 `main`에 담긴 바이트를 확인한 것이며 원본 `/home/sam/workspace`와 직접 비교한 것은 아니다.
+- **기획 기준 대비 C/A:** 공개 검색→상세→기관 원문→목록 복귀 범위에 대해 기록은 K-Startup 기관 원문 렌더 성공, 기업마당 출처 바로가기 실패, 합천군 모바일 페이지는 별도 경로 확인으로 구분했다. 화면 재실행은 필요하지 않다. 실제 사용자 불편·접수 가능성·전일/전주 변화는 여전히 미검증이다. WSL 증거는 기존 plan/Intent/Active 기록에서 독립 근거로 유지하고 별도 Windows run `hermes:9e0bb9eab0f540f4a0088835`에 귀속하지 않는다.
+- **KL 보존 상태:** `.managed-output.json`은 당시 `review_status: pending_SAM_review`, `remote_preservation: not_verified`로 남아 있다. 접근 가능한 `source/openclaw-system/data/agent-daily-results/2026-12-01.md`에서는 이 WSL 결과의 KL 검수·보존 영수증을 찾지 못했다. Infinity 원격 반영을 KL 보존 영수증이나 원본↔원격 바이트 비교로 간주하지 않는다.
+- **다음 P/D:** 원본 경로 직접 접근이 불가능해 재현하지 못한 원본↔원격 12개 비교의 기존 hash manifest/명령 출력과, 이미 있거나 기존 안전 절차로 만들 수 있는 KL 원격 검수·보존 receipt를 원래 스레드의 Genie에게 요청했다(전송 receipt `1796091833.233559`). Gateway node 파일 접근은 소유자 권한으로 차단됐으며 우회하지 않았다. 새 화면 조사·Windows 재요청은 금지. 회신 전 상태는 `pending_source_hash_manifest_and_KL_receipt`; 회신을 받으면 근거와 실제 원격 SHA를 재확인해 이 원장에 C/A를 갱신한다.
+
 ### Dispatcher Red 최종 반영 (12/1)
 
 - 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
