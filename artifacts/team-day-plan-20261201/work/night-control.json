@@ -21,7 +21,9 @@
   "goal_planning_window": {
     "start_at": "2026-12-01T16:00:00+09:00",
     "end_at": "2026-12-01T18:00:00+09:00",
-    "goal_status": "afternoon_planning_required_no_go_withdrawn_by_user",
+    "goal_status": "contracts_prepared_pending_2200_controller_start",
+    "prepared_at": "2026-12-01T11:10:52Z",
+    "latest_stop_check": "direct Slack read unavailable; accessible thread transcript has no later user stop recorded; do not claim live Slack verification",
     "planning_instruction": "Use evidence gathered today to define marketing.json and genie.json with objective, success_criteria, scope, evidence; continue previously approved night work through existing owners and control path."
   },
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
@@ -41,7 +43,8 @@
         "plan.md",
         "approval-values.json",
         "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/customer-problem-and-alternatives.md",
-        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/receipt.md"
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/receipt.md",
+        "/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/.managed-output.json"
       ]
     },
     {
@@ -53,7 +56,8 @@
         "plan.md",
         "approval-values.json",
         "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-12-01/teamday-po/alternatives-feature-price-flow.md",
-        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-12-01/teamday-po/.managed-output.json"
+        "/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-12-01/teamday-po/.managed-output.json",
+        "/home/ubuntu/workspace/worktrees/teamday-po-20261201/infra-aws-static-sites/sites/policycock/dist/app.js"
       ]
     }
   ],
@@ -85,7 +89,7 @@
     "decision_time_kst": "2026-12-01 13:06 (historical decision; superseded)",
     "reason": "User clarified that evidence gaps narrow the next research question; they do not cancel afternoon planning or the already approved night window."
   },
-  "night_execution_status": "approved_pending_afternoon_goal_definition",
+  "night_execution_status": "approved_contracts_ready_pending_2200_controller_start",
   "scheduled_jobs": [
     {
       "id": "bcf28a02-a3e5-4ccf-b599-3b10b6fcdf3f",

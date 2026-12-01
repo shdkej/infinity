@@ -1,0 +1,22 @@
+{
+  "objective": "오늘 확인된 공개 근거와 실제 경험·반례만으로 정책 발견, 정보 확인, 신청 절차 가운데 다음 검증 우선순위를 정한다. 잠정 후보는 신청·보완·상태 안내를 해당 사업의 공식 포털·기관 경로에서 확인해야 하는 문제이며, 이를 반복 고객 문제나 검증된 수요로 단정하지 않는다. 기존 탐색·저장 범위의 제품 약속을 지키면서 채택·보류 및 향후 제품개선 판정 기준을 남긴다.",
+  "success_criteria": [
+    "기존 CMO 자료의 고객 자기보고, 익명 현장 인용, 제작자 주장, 공식 FAQ, 긍정 반례를 증거 수준에 따라 분리하고 공개 원문 3건의 주장·한계를 정확히 대조한다.",
+    "정책 발견·정보 확인·신청 절차 중 우선 검증 후보 하나를 선택하거나 HOLD를 명시한다. 현재 근거의 한계 때문에 창업지원 고객의 반복 문제나 제품 수요는 미검증으로 유지한다.",
+    "채택·기각 기준은 반복된 실제 사용자 행동과 현재 대안의 구체 사례를 요구한다. 단일 회고·제작자 설명·일반 생활정책 설문만으로 시장 수요를 확정하지 않는다.",
+    "향후 제품 개선 기준은 탐색·저장과 사업별 신청·보완 경로를 분리하고, 해당 사업의 공식 원문 목적지가 확인된 경우에만 연결하며, 자동 자격판정·실시간 상태 추적·마감 알림을 약속하지 않는 것이다.",
+    "기존 managed 보고서·receipt·metadata를 함께 갱신하고, 실제 revision·해시·완료시각과 C/A를 기록한다. 완료 직후 종료하며 늦어도 2026-12-02 08:00 KST까지 결과를 남긴다."
+  ],
+  "scope": [
+    "기존 고딘 main session의 기존 `teamday-cmo` 산출물만 읽고 같은 `outputs/managed/2026-12-01/teamday-cmo/` 폴더의 `customer-problem-and-alternatives.md`, `receipt.md`, `.managed-output.json`을 갱신한다. 보고서 신규 폴더나 중복 Intent는 만들지 않는다.",
+    "22:00 KST 전에는 계약 준비만 한다. 실제 Goal은 기존 night-control.json이 2026-12-01 22:00 KST에 같은 `agent:marketing:main` 세션을 시작할 때만 수행하고 12/2 08:00 KST 상한 또는 목표 조기완료 시 종료한다. 독립 Goal·세션·cron은 만들지 않는다.",
+    "외부 조회·추가 조사·고객 접촉/모집·DM·게시·광고·지출·API·계정·권한 변경, 카피 제작·공개, 제품 코드/UI 수정·배포는 제외한다. 이번 작업은 이미 수집된 근거의 우선순위 판단과 개선 판정 기준을 정하는 내부 의사결정 산출물이다.",
+    "입력 파일·보고서 hash가 확인되지 않거나 근거가 결론을 지지하지 않으면 HOLD를 기록한다. 수요·효과·대표성은 추정하지 않는다."
+  ],
+  "evidence": [
+    "입력 보고서: `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/customer-problem-and-alternatives.md` (현재 SHA-256 `484e213bbe44a228ab5c5a2c652a2178ac7be0a9066e763e7ada9df4682214f9`).",
+    "기존 receipt: `/home/ubuntu/.openclaw/workspace-marketing/outputs/managed/2026-12-01/teamday-cmo/receipt.md` (현재 SHA-256 `64609d9e242f3c4d8546d629d3c4accf453e285cb48bafa863db52694dd5e00b`); 실행 직전 `.managed-output.json`의 revision·artifact_hashes와 파일 본문을 다시 대조한다.",
+    "기록은 기존 CMO managed 보고서에 C/A 결정으로 남기고 같은 폴더의 receipt와 metadata artifact_hashes를 실제 결과에 맞춘다. 39/146은 비대표성 자발참여 설문의 Q6→Q8 분기 자기보고로만 다룬다.",
+    "SAM 검수·Knowledge Lab 취합은 기존 원장과 12/2 08:10 KST 검수 경로에서만 수행한다. 사용자가 확인하지 않은 결과는 검수 완료나 보존 영수증으로 기록하지 않는다."
+  ]
+}

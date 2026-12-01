@@ -195,7 +195,7 @@
 - 12/2 08:00 night-stop — `4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02`; 기존 `team_day_control.py stop --manifest .../night-control.json --apply` 실행. 08:10 morning-review — `570cba22-2516-45ad-a9aa-28ccd07dbf99`; 종료 확인과 결과 검수. 기획 감독 예약의 08:00 상한 뒤에는 과거 결과 회수만 가능하다.
 - 전체 `argv`, 업무 목적과 각 확인 시각은 `night-control.json`의 `scheduled_jobs` 및 `support_path`에 기록했다. INTENTS는 이 같은 파일을 공식 예약 근거로 연결한다. 원문 비밀 필드는 가져오지 않았다.
 
-### 피오의 제품 확인 및 Git 반영 경계 (14:59–15:03 KST)
+### 피오의 제품 확인 및 Git 반영 경계 — 초기 판정 (14:59–15:03 KST; 15:15 사용자 승인·15:31 배포로 대체됨)
 
 - 기존 격리 작업본의 네 파일 변경을 확인했다. JSON 내보내기에서 출처명·관측시각·근거 상태를 보존한다. 피오 기록의 `npm run check`, Chrome 브라우저 테스트, `git diff --check`는 PASS이며 이번 회신에서 동일 테스트를 반복하지 않았다.
 - 지니가 남긴 원문 이동 실패·날짜 차이는 K-Startup/기업마당 사이트 경로 관찰이다. Policycock의 저장 내보내기·현재성 고지에서 같은 제품 결함이라는 증거는 찾지 못했다. 따라서 추가 제품 변경은 하지 않았다.
@@ -225,3 +225,13 @@
 - 보호 규칙·rulesets 조회 결과 없음. 변경은 승인된 격리 worktree에서 commit `0f721f4383815d982f0ffe64c6a189c7728d5f9c`으로 `shdkej/space` `main`에 push했고, `origin/main`과 해당 HEAD가 일치한다. GitHub Actions run [46590227490](https://github.com/shdkej/space/actions/runs/46590227490)은 `success`; policycock dist S3 동기화와 CloudFront 무효화가 완료됐다.
 - 라이브 `https://policy.minimalcollector.com/`에서 초기 화면·정책 상세를 확인했다. 분석 동의는 거부한 상태로 테스트했으며, 상세 화면은 출처명·관측 시각과 “최신성·현재 효력·신청 가능성은 확인되지 않았다”는 경계를 표시했다. 관심 정책 저장 후 export 버튼이 활성화되는 것도 확인했다. 배포된 `/app.js` SHA-256 `eb753848ea5fdfaa024edc7c378444d25b3edc36208eb1a6d6363b87e51ef015`가 commit 파일과 일치한다. 브라우저 자동화 도구가 다운로드 버튼 클릭/Blob 본문 직접 회수 중 오류를 내어 라이브 다운로드 결과 파일 자체는 직접 검사하지 못했으나, 동일 배포 파일의 해시 일치와 해당 기능의 통과한 브라우저 테스트를 확인했다.
 - C/A: 변경 범위와 의도한 배포는 완료·검증됨. 고객 수요·이해도 효과는 미검증이며 추가 고객 실험은 하지 않았다. 기존 16:00 review에서 CMO의 3개 추가 원문과 이번 개선을 함께 판단한다. 밤 Goal은 기존 승인 계획의 목표·입력·완료/중단·검수 조건을 실제 증거로 구체화하되, 근거가 부족하면 억지로 만들지 않는다. Windows Genie 별도 실행은 실제 execution ID와 보존 결과/receipt가 연결될 때까지 미검증·대기로 유지하고 WSL 증거와 혼합하지 않는다. 전체 일과 종료로 간주하지 않는다.
+
+### 12/1 야간 계약 복구 — 준비 완료, controller 착수 전 (20:01–20:13 KST)
+
+- 기존 manifest target session ID가 현재 main sessions와 일치함을 재확인했다: Marketing `agent:marketing:main` / `e391eccb-093c-40f4-b03d-39fab21ea26d`, Genie `agent:genie:main` / `f731b339-91bc-40e3-bbf3-53b81fdebd38`. 기존 두 세션에만 기획을 전달했고 두 답변을 받았다: Marketing run `329ba84c-1f95-4479-b8ef-91ff9a6c9d5a` (20:04:37 KST), Genie run `c7aa3c27-b6c8-4dc2-90dd-79b8dcd88f2d` (20:04:16 KST). 독립 Goal·세션·cron을 만들지 않았다.
+- 고딘은 출처/시점 혼란을 검증된 핵심 문제로 채택하지 않고, 신청·보완·상태와 공식 기관 경로의 분리를 첫 검증 후보로 삼되 고객 문제·수요는 미검증으로 두자는 초안을 냈다. 피오는 라이브 저장→JSON 다운로드→파일 재열기에서 세 필드를 검사하고, 수정·추가 공개 배포는 범위를 제한하자는 초안을 냈다. 두 초안을 오늘의 공개 근거·반례와 기존 승인 범위에 맞춰 통합했다.
+- `night-goals/marketing.json`, `night-goals/genie.json`을 준비했다. 각각 동일 세션 목표, 기존 managed 산출물, 완료증거, 실패 대안, 22:00 KST 시작·12/2 08:00 KST 종료를 명시한다. Marketing 입력 report/receipt 현재 SHA는 각각 `484e213bbe44a228ab5c5a2c652a2178ac7be0a9066e763e7ada9df4682214f9`, `64609d9e242f3c4d8546d629d3c4accf453e285cb48bafa863db52694dd5e00b`; Genie 입력 보고서 SHA는 `fcaffeb9e263c56fed1952014727f217efd1879b849ca955da47255bf6e72da2`. stale output metadata의 과거 local-only 문구는 이번 배포 사실로 사용하지 않는다.
+- 두 목표 JSON은 필수 네 필드와 허용 형식을 통과했다. controller의 `goal_message()`로 실제 생성문을 검증했고 모든 source path가 존재한다: Marketing 4,491 bytes / SHA-256 `0f809d4aff3806955824e935eba0eaab620edaca35a15e4eee51c966de739e6e`; Genie 5,414 bytes / SHA-256 `a1edfba65b1ffbc621989ee7c54a314337c963302ff454b4f01951afc4b5f291`. 추가 입력으로 CMO `.managed-output.json`과 Policycock 배포 `dist/app.js` 경로를 연결했다.
+- controller `status`는 read-only로 확인했다: Marketing 기존 Goal `complete`, Genie Goal 없음, 둘 다 active run 없음, 이 manifest의 start receipt 없음. 이는 준비 상태만 증명하며 야간 착수 영수증이 아니다. 실제 Goal 시작은 현재 확인되지 않았고, 22:00 KST 기존 controller 경로에 맡긴다. 종료 상한 12/2 08:00, 검수 08:10 KST를 유지한다. 12/2 09:00부터 시작하는 별도 주간 목표는 이 밤 계획으로 당기지 않는다.
+- goal_planning_window는 정시 16:00–18:00이 지난 뒤 복구됐으므로 지연 준비다. 원문 Slack의 직접 read는 현재 provider/account context가 필요하다는 오류로 실패했다. 접근 가능한 thread session history에는 16:29 KST 이후 user stop 기록이 없지만, 최신 Slack stop/종결 표식을 직접 검증한 것은 아니다. 이 한계를 숨기지 않으며 지금 Goal을 시작하지 않았다. controller가 시작하기 전에 이 미확인 경계를 사용자에게 원문 스레드로 알린다.
+- **다음 행동:** 현 상태는 두 계약·파일·메시지 검증 완료 / 실제 착수 미확인이다. 기존 start/stop 예약·명령은 바꾸지 않는다. Windows Genie는 정확한 Windows run ID와 보존 산출물/receipt가 연결되기 전까지 대기 상태로 남기며 WSL 증거와 합치지 않는다.

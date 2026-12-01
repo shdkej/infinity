@@ -561,7 +561,7 @@ lanes:
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    next_action: "13:06 no-go를 사용자 정정으로 철회했다. 고딘은 신청 절차/기관 경로와 출처·시점 문제를 구분할 공개 근거 3건을 추가 확인했고 내부 카피·링크 기준을 제안했다. 피오는 내보내기 변경·기존 테스트 결과를 확인했으며 조사 화면에서 제품 자체 결함은 찾지 못했다. 공개 저장소 main push 자동배포와 별도 브랜치의 공개 게시 경계를 기록했다. root가 만든 일회성 7개 예약을 night-control.json에 연결했고 native 재조회 검증이 끝났다. 16:00–18:00 당일 근거로 두 night-goal을 구체화하고 기존 제어 경로에 잇는다. cron은 편집하지 않고 Windows 지니의 PASS 화면 자료도 재수집하지 않는다."
+    next_action: "13:06 no-go 철회 및 15:15 사용자의 main 배포 승인을 반영했다. Policycock JSON export main commit 0f721f4383815d982f0ffe64c6a189c7728d5f9c와 배포 run 46590227490은 성공했고 plan.md에 라이브 검증을 기록했다. 20:04 KST 기존 Marketing/Genie main 세션 두 곳에서 야간 기획 회신을 받아 `work/night-goals/{marketing,genie}.json` 계약을 준비했다. 입력 경로와 두 controller goal_message를 검증했고 현재 run/receipt는 없다. 실제 Goal은 시작하지 않았다. 기존 22:00 KST controller 시작·12/2 08:00 종료·08:10 검수 경계를 유지하며, 최신 Slack stop 표식은 직접 읽지 못해 미확인으로 기록했다. 12/2 주간 목표는 09:00 KST부터 시작한다. Windows Genie 별도 run은 정확한 execution ID와 보존 receipt 전까지 미검증 대기이며 WSL 근거와 섞지 않는다."
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
@@ -593,8 +593,8 @@ lanes:
       scheduled_jobs_artifact: artifacts/team-day-plan-20261201/work/night-control.json
       scheduled_job_count: 7
       scheduling_status: one_time_jobs_created_and_native_reread_verified_no_recurring_cron_changed
-      cmo_artifact_sha256: 3dde9016d639d49bf95b8305ca5cf626c8e48d4e2d0a634b4e3421c67fd5a2e3
-      cmo_receipt_sha256: af61c4c36f03ac800530b2dcfe39726006e6e45d6084a385c1631f5baaccfccd
+      cmo_artifact_sha256: 484e213bbe44a228ab5c5a2c652a2178ac7be0a9066e763e7ada9df4682214f9
+      cmo_receipt_sha256: 64609d9e242f3c4d8546d629d3c4accf453e285cb48bafa863db52694dd5e00b
       cmo_heartbeat_termination: user_confirmed_normal_09:45_KST
       cmo_user_report_receipt: 1796088066.670679
       cmo_run_phase_clear: unconfirmed_registry_unavailable
@@ -621,6 +621,35 @@ lanes:
       windows_direct_reply_review: pending_provider_account_read_access
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
       source_evidence: /home/ubuntu/.local/state/openclaw/backups/teamday-approval-recovery-20261201/native-approval-event.json
+      goal_planning_window:
+        scheduled_start_at: '2026-12-01T16:00:00+09:00'
+        scheduled_end_at: '2026-12-01T18:00:00+09:00'
+        status: contracts_prepared_late_pending_2200_controller_start
+        prepared_at: '2026-12-01T20:10:52+09:00'
+        coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+        targets:
+          marketing:
+            session_key: agent:marketing:main
+            session_id: e391eccb-093c-40f4-b03d-39fab21ea26d
+            run_id: 329ba84c-1f95-4479-b8ef-91ff9a6c9d5a
+            reply_received_at: '2026-12-01T20:04:37+09:00'
+            goal_file: artifacts/team-day-plan-20261201/work/night-goals/marketing.json
+            goal_message_sha256: 0f809d4aff3806955824e935eba0eaab620edaca35a15e4eee51c966de739e6e
+            source_paths_verified: true
+          genie:
+            session_key: agent:genie:main
+            session_id: f731b339-91bc-40e3-bbf3-53b81fdebd38
+            run_id: c7aa3c27-b6c8-4dc2-90dd-79b8dcd88f2d
+            reply_received_at: '2026-12-01T20:04:16+09:00'
+            goal_file: artifacts/team-day-plan-20261201/work/night-goals/genie.json
+            goal_message_sha256: a1edfba65b1ffbc621989ee7c54a314337c963302ff454b4f01951afc4b5f291
+            source_paths_verified: true
+        latest_stop_check: direct Slack read unavailable; visible local thread history contains no later user stop, but live marker remains unverified
+        controller_status_at: '2026-12-01T20:13:07+09:00'
+        controller_started: false
+        active_runs: false
+        start_receipts_present: false
+      night_execution_status: approved_contracts_ready_pending_2200_controller_start
       dispatcher_excluded: true
   latest_cycle:
     cycle_id: backlog-triage-2026-10-29-role-watchers-r32
