@@ -244,3 +244,10 @@
 - 위 초기 계약 메시지 해시는 변경 전 기록이다. 최종 goal_message SHA-256은 Marketing `e22b91b2a894c80f77a49996ec1557008926f9cbced81d6501891789945ea705`, Genie `a5d4c4164590595f1a35b35b32a209f290eef8ba0a72b6b4bdb1dc9d42618947`이며 필수 형식·모든 입력 파일을 다시 확인했다.
 - 현재 기존 세션을 읽기만 하는 22시 시작 리허설(apply=false, RPC는 sessions.describe만 허용)에서 두 대상 모두 planned였다. 실제 Goal은 시작하지 않았으며 22시 시작·08시 종료·08:10 검수는 유지한다.
 - 계약 보완 후 최종 3줄 상태를 원문 스레드에 다시 전달했다. Receipt `1796124051.849139` (2026-12-01 20:20:51 KST); 최종 원장 commit은 `cef4c8b701638270a076761cf96cfe93fd3903ca`이다.
+
+### 야간 계약 수정 반영 — 21:23 KST, 실제 실행 전
+
+- 사용자 수정 기준을 기존 담당자에게 다시 보내고 실제 회신을 확인했다. Marketing run `41d24d69-dab5-482c-94d9-02daf0648309`은 무료 공개 원문·실제 경험·반례 추가 조사, 세 문제 중 우선순위 선택, 근거 부족 시 질문/출처 전환, HOLD 선결론 금지를 수용했다. 이로써 기존 근거만으로 HOLD하고 추가 공개 조사를 금지한 이전 초안은 폐기한다.
+- Genie run `5f2cba0a-ee5a-4e96-95c6-7e5d7d247e8a`은 첫 다운로드 실패 뒤 허용된 기존 Chrome/Playwright 등으로 원인을 좁히고 대체 다운로드·파일 열기 경로를 확인하며, 끝내 미해결인 항목만 근거와 함께 BLOCKED로 남기는 데 동의했다. 동일 export 기능에서 재현된 결함만 최소 수정·로컬 검증하며 추가 공개 배포·비용·권한 확대는 제외한다.
+- `night-goals/marketing.json`과 `night-goals/genie.json`은 controller 스키마에 맞게 `objective`, `success_criteria`, `scope`, `evidence` 각 필드를 비어 있지 않은 문자열 또는 문자열 목록으로 정리했다. `scripts/team_day_control.py`의 실제 `goal_message()` 검증에서 두 메시지가 생성되고 각 manifest source path 5개가 모두 존재했다. 최종 메시지 길이/SHA-256: Marketing 2,662자 / `9787dbf380cb4171b93800af7dc4c23cabb30567f9888bae1f3d7647e321b972`; Genie 3,448자 / `6a2e8d6d466b0b8315fd0c026d419511db869d4a62022f59b8ec3558e775c829`. JSON SHA-256: Marketing `8c19a73fe6f0d3114812289fae6c016ea95a082be2b7d8bc5b13d2a4de2db3ce`; Genie `5aea38aa9ae2867962afbc30d59c497fe020d7c78c4b1e57dca7b7a3e0374de7`.
+- 기존 plan과 INTENTS의 다음 행동·준비 상태를 위 결과에 맞춰 갱신한다. 12/1 22:00 KST 전까지 계약 준비만이며 실제 Goal/run 시작은 확인되지 않았다. cron·모델·권한·스킬·세션은 변경하지 않는다. 기존 22:00 controller 실행, 12/2 08:00 종료, 08:10 SAM 검수는 유지한다. 별도 주간 목표는 12/2 09:00부터다. 이 기록은 야간 본실행이나 완료 검증을 뜻하지 않는다.
