@@ -87,3 +87,11 @@ root 소유 예약은 아래 실제 native 영수증과 연결했습니다. SAM�
 - 12/6 23:59 stop `3c27144c-e2ca-4912-aa8f-09d3f4542cfc`는 root의 private native after-record와 payload에서 Sunday manifest를 대조했습니다. 12/2–5 start/stop은 SAM이 일회성 예약으로 만들고 각각 `get` 재조회했습니다. root의 기존 09시 분기와 08:40·일요일 checkpoint는 건드리지 않았습니다.
 - Windows 지니의 12/6 23:59 원격 종료는 별도의 `guarded_task.py --end-at` 경로입니다. 동일한 원문 #desk 스레드에 종료 시각·회신 receipt 요청을 전달했습니다(메시지 `1796108500.422729`). Slack read가 `requires current provider and account context`를 반환해 본문 확인만 미완료입니다. 지니의 미응답이나 업무 실패로 분류하지 않고 준비는 계속합니다.
 - 다음 날짜의 Goal 재개가 필요하면 전날의 실제 Goal ID와 controller receipt만 사용해 `resume_goal_id`·`resume_receipt_file`을 연결합니다. 현재 없는 실행 영수증은 만들지 않습니다.
+
+## 운영 연결 최종 확인
+
+- 기간 승인 원문은 `focus.json`의 `approval_source.verbatim_user_instruction`에 그대로 보존했다. 옛 Threads 중지는 `previous_experiment_stop`, 이번 주의 최신 중지는 `latest_stop_state`로 구분한다.
+- 미래 5개 날짜 계획은 승인된 Waiting/agent이며, 기존 09시 SAM 분기가 실제 당일 시간창에만 Active로 옮긴다. 각 행의 dispatcher 제외·낮 09~18시·기존 coordinator·실제 보고 스레드를 명시했다.
+- 다섯 날짜의 밤 시작/종료는 동일 controller의 command 예약이다. 일요일 종료는 23:59이며 같은 예약 ID를 재사용한다. 모델이 시각마다 명령을 다시 판단하는 경로를 사용하지 않는다. 기존 계정·owner·권한은 유지한다.
+- controller의 같은 Goal 재개·유실 응답·다음날 소유권 계승은 44개 시험과 독립 검토를 통과해 원격 반영됐다. 실제 미래 실행은 아직 검증 대상이다.
+- 지니 준비 회신은 SAM 기록으로 확인했다. 브라우저 bootstrap 연결 실패로 계정 화면은 아직 못 열었으므로 공개 행동 전에 기존 허용 경로의 연결 복구·실제 계정 확인을 이어간다. 고딘·피오의 독립 업무는 계속한다.

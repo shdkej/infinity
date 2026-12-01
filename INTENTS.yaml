@@ -273,6 +273,7 @@ lanes:
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
+    dispatcher_excluded: true
     created_at: '2026-12-01T07:00:00Z'
     source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
     detail: intents/active/team-week-focus-20261202-06.md
@@ -280,7 +281,7 @@ lanes:
     next_action: 날짜별 시작 시 최신 승인·중지 상태를 확인하고 existing owner/session에 연결; end_at까지 실제 종료 증거를 기록한다.
     user_intent: 주간 직접 승인의 범위 안에서 2026-12-02 담당 실행과 날짜별 종료를 연결한다.
     desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·고객접촉·미승인 배포·기존 중지 Threads 실행 재개
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
     success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
     daily_plan:
       plan_id: team-day-plan-20261202
@@ -288,8 +289,11 @@ lanes:
       approval_status: approved_day_and_night
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
-      start_at: '2026-12-02T09:00:00+09:00'
-      end_at: '2026-12-02T23:59:00+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-02T09:00:00+09:00'
+      day_end_at: '2026-12-02T18:00:00+09:00'
       night_start_at: '2026-12-02T22:00:00+09:00'
       night_end_at: '2026-12-03T08:00:00+09:00'
       approval_source_thread_id: null
@@ -299,7 +303,6 @@ lanes:
       night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
       night_stop_job_id: dcb4fbb7-c569-484e-96d8-d63dcea4fa0b
       night_schedule_state: native_receipts_verified
-      dispatcher_excluded: true
 
   - id: team-day-plan-20261203
     title: 2026-12-03 날짜별 주간 실행 및 밤 제어
@@ -313,6 +316,7 @@ lanes:
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
+    dispatcher_excluded: true
     created_at: '2026-12-01T07:00:00Z'
     source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
     detail: intents/active/team-week-focus-20261202-06.md
@@ -320,7 +324,7 @@ lanes:
     next_action: 날짜별 시작 시 최신 승인·중지 상태를 확인하고 existing owner/session에 연결; end_at까지 실제 종료 증거를 기록한다.
     user_intent: 주간 직접 승인의 범위 안에서 2026-12-03 담당 실행과 날짜별 종료를 연결한다.
     desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·고객접촉·미승인 배포·기존 중지 Threads 실행 재개
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
     success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
     daily_plan:
       plan_id: team-day-plan-20261203
@@ -328,8 +332,11 @@ lanes:
       approval_status: approved_day_and_night
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
-      start_at: '2026-12-03T09:00:00+09:00'
-      end_at: '2026-12-03T23:59:00+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-03T09:00:00+09:00'
+      day_end_at: '2026-12-03T18:00:00+09:00'
       night_start_at: '2026-12-03T22:00:00+09:00'
       night_end_at: '2026-12-04T08:00:00+09:00'
       approval_source_thread_id: null
@@ -339,7 +346,6 @@ lanes:
       night_start_job_id: 2fb23c1e-ea3c-4855-bfaf-bc6fd9368787
       night_stop_job_id: b539f67c-f82f-4154-b072-bf627fc7d5ba
       night_schedule_state: native_receipts_verified
-      dispatcher_excluded: true
 
   - id: team-day-plan-20261204
     title: 2026-12-04 날짜별 주간 실행 및 밤 제어
@@ -353,6 +359,7 @@ lanes:
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
+    dispatcher_excluded: true
     created_at: '2026-12-01T07:00:00Z'
     source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
     detail: intents/active/team-week-focus-20261202-06.md
@@ -360,7 +367,7 @@ lanes:
     next_action: 날짜별 시작 시 최신 승인·중지 상태를 확인하고 existing owner/session에 연결; end_at까지 실제 종료 증거를 기록한다.
     user_intent: 주간 직접 승인의 범위 안에서 2026-12-04 담당 실행과 날짜별 종료를 연결한다.
     desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·고객접촉·미승인 배포·기존 중지 Threads 실행 재개
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
     success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
     daily_plan:
       plan_id: team-day-plan-20261204
@@ -368,8 +375,11 @@ lanes:
       approval_status: approved_day_and_night
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
-      start_at: '2026-12-04T09:00:00+09:00'
-      end_at: '2026-12-04T23:59:00+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-04T09:00:00+09:00'
+      day_end_at: '2026-12-04T18:00:00+09:00'
       night_start_at: '2026-12-04T22:00:00+09:00'
       night_end_at: '2026-12-05T08:00:00+09:00'
       approval_source_thread_id: null
@@ -379,7 +389,6 @@ lanes:
       night_start_job_id: 86f3fa81-acc7-45ac-900b-055a0015fa3c
       night_stop_job_id: 1a9afb01-1fa5-4c2f-9152-6c3a707f1224
       night_schedule_state: native_receipts_verified
-      dispatcher_excluded: true
 
   - id: team-day-plan-20261205
     title: 2026-12-05 날짜별 주간 실행 및 밤 제어
@@ -393,6 +402,7 @@ lanes:
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
+    dispatcher_excluded: true
     created_at: '2026-12-01T07:00:00Z'
     source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
     detail: intents/active/team-week-focus-20261202-06.md
@@ -400,7 +410,7 @@ lanes:
     next_action: 날짜별 시작 시 최신 승인·중지 상태를 확인하고 existing owner/session에 연결; end_at까지 실제 종료 증거를 기록한다.
     user_intent: 주간 직접 승인의 범위 안에서 2026-12-05 담당 실행과 날짜별 종료를 연결한다.
     desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·고객접촉·미승인 배포·기존 중지 Threads 실행 재개
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
     success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
     daily_plan:
       plan_id: team-day-plan-20261205
@@ -408,8 +418,11 @@ lanes:
       approval_status: approved_day_and_night
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
-      start_at: '2026-12-05T09:00:00+09:00'
-      end_at: '2026-12-05T23:59:00+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-05T09:00:00+09:00'
+      day_end_at: '2026-12-05T18:00:00+09:00'
       night_start_at: '2026-12-05T22:00:00+09:00'
       night_end_at: '2026-12-06T08:00:00+09:00'
       approval_source_thread_id: null
@@ -419,7 +432,6 @@ lanes:
       night_start_job_id: 8764de9a-e9c9-480d-8cc8-139914ae869e
       night_stop_job_id: 11936f12-2d49-4a03-a759-a5a86f3f0ce6
       night_schedule_state: native_receipts_verified
-      dispatcher_excluded: true
 
   - id: team-day-plan-20261206
     title: 2026-12-06 날짜별 주간 실행 및 밤 제어
@@ -433,6 +445,7 @@ lanes:
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
+    dispatcher_excluded: true
     created_at: '2026-12-01T07:00:00Z'
     source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
     detail: intents/active/team-week-focus-20261202-06.md
@@ -440,7 +453,7 @@ lanes:
     next_action: 날짜별 시작 시 최신 승인·중지 상태를 확인하고 existing owner/session에 연결; end_at까지 실제 종료 증거를 기록한다.
     user_intent: 주간 직접 승인의 범위 안에서 2026-12-06 담당 실행과 날짜별 종료를 연결한다.
     desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·고객접촉·미승인 배포·기존 중지 Threads 실행 재개
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
     success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
     daily_plan:
       plan_id: team-day-plan-20261206
@@ -448,8 +461,11 @@ lanes:
       approval_status: approved_day_and_night
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
-      start_at: '2026-12-06T09:00:00+09:00'
-      end_at: '2026-12-06T23:59:00+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-06T09:00:00+09:00'
+      day_end_at: '2026-12-06T18:00:00+09:00'
       night_start_at: '2026-12-06T22:00:00+09:00'
       night_end_at: '2026-12-06T23:59:00+09:00'
       approval_source_thread_id: null
@@ -459,7 +475,6 @@ lanes:
       night_start_job_id: f73626b4-6cab-4c83-a543-be73aa45d8a7
       night_stop_job_id: 3c27144c-e2ca-4912-aa8f-09d3f4542cfc
       night_schedule_state: native_receipts_verified
-      dispatcher_excluded: true
   active:
   - id: team-week-focus-20261202-06
     title: 12/2–6 주간 목표를 실행하고 매일 결과를 연결한다

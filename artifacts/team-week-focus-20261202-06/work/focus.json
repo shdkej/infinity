@@ -11,7 +11,9 @@
   "approval_source": {
     "kind": "direct_codex_user_instruction",
     "source_note": "2026-12-01 사용자 직접 지시. Slack 버튼 이벤트가 아님.",
-    "instruction_summary": "12/2부터 일요일까지 세 역할 목표에 집중하고 적극적으로 추진한다."
+    "instruction_summary": "12/2부터 일요일까지 세 역할 목표에 집중하고 적극적으로 추진한다.",
+    "verbatim_user_instruction": "이번주는 목표를 내가 줄게. 내일부터 일요일까지 이거에 집중해줘. 지니는 _archivenoh 쓰레드 조회수 1만 찍기. 고딘은 마케팅의 10년 역사의 흐름을 현재까지 시장조사해보기. 결과물은 과거의 기록을 바탕으로 현시대의 베스트프랙티스 만들기. 반드시 일요일에 이게 만들어져야한다. 피오는 전 날 생긴 신규앱들 중 정성이 들어간 앱 10개 찾기. 샘은 이 목표들이 잘 진행되도록 감독해주고 안된다해도 안될 이유가 없는 목표들이라 되게끔 이끌어줘. 소극적이거나 회피적이거나 방어적으로 하면 안되고 적극적이고 진취적으로 불확실하더라도 진행.",
+    "source_channel": "current Codex user conversation, 2026-12-01; no native Slack callback claimed"
   },
   "priority_switch_at": "2026-12-02T09:00:00+09:00",
   "daily_intent_activation": {
@@ -148,6 +150,11 @@
       "id": "9515134f-223a-40ce-89f7-8fa3a27014c7",
       "at": "2026-12-06T23:55:00+09:00",
       "purpose": "주간 결과 회수"
+    },
+    {
+      "id": "3c27144c-e2ca-4912-aa8f-09d3f4542cfc",
+      "at": "2026-12-06T23:59:00+09:00",
+      "purpose": "일요일 기존 Goal 종료 command"
     }
   ],
   "date_plans": [
@@ -177,12 +184,6 @@
       "path": "artifacts/team-day-plan-20261206/work/plan.md"
     }
   ],
-  "latest_stop_state": {
-    "previous_intent": "threads-conversation-20261128-01",
-    "state": "stopped_by_user",
-    "auto_resume": false,
-    "note": "기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."
-  },
   "lifecycle_guards": {
     "after_2026-12-06T23:59:00+09:00": "결과 회수만; 승인/enabled 재활성화 및 새 실행 금지",
     "late_09_after_18": "새 낮 업무 시작 금지",
@@ -212,15 +213,17 @@
       "thread_id": "1796083410.407019",
       "message_id": "1796108500.422729",
       "status": "sent",
-      "receiver_ack": "not_confirmed_by_read_path",
-      "reply_lookup": "Delegated Slack read returned requires current provider and account context; reply remains unconfirmed, not classified as nonresponse; preparation continues.",
+      "receiver_ack": "confirmed_via_SAM_recorded_preparation_report",
+      "reply_lookup": "Initial delegated Slack read failed due to provider/account context; later preparation acknowledgment was confirmed through SAM-recorded report (see ack_evidence). Remote stop acknowledgment remains separately unverified.",
       "termination_control": "existing Windows guarded_task.py --end-at; must be verified separately from server stop",
       "expected_remote_end_at": "2026-12-06T23:59:00+09:00",
       "send_receipt": {
         "message_id": "1796108500.422729",
         "delivery_status": "sent",
         "thread_id": "1796083410.407019"
-      }
+      },
+      "ack_evidence": "548067ae5e6b79bd4c9b8675663aa5be163c3112:work/plan.md#지니-121-준비-확인-1553-kst",
+      "account_verification": "not verified: Ego bootstrap connection failed; not evidence of account mismatch"
     },
     "weekly_thread_message_receipts": [
       "1796107536.927319",
@@ -228,7 +231,7 @@
       "1796107649.481009"
     ]
   },
-  "next_action": "12/2 08:40 준비 예약에서 실제 최신 상태를 확인하고, 날짜별 controller 시작·종료 예약은 갱신 중인 controller 계약을 확인한 뒤 각 plan_id로 연결한다. 09:00 이후 실행을 시작한다.",
+  "next_action": "기존 준비/09시 예약이 날짜별 승인 Waiting을 해당 날짜09~18시 안에서 Active로 전환하고 담당자에게 인계한다. native 시작/종료 command는 연결됐으며 오후 Goal 보완·착수 확인은 기존 SAM/heartbeat가 감독한다. 지니 브라우저 연결은 공개 행동 전에 복구·계정 확인한다.",
   "daily_control_manifests": [
     {
       "date": "2026-12-02",
@@ -349,5 +352,44 @@
       "night_stop_at": "2026-12-06T23:59:00+09:00",
       "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
     }
-  ]
+  ],
+  "enabled": true,
+  "coordinator": {
+    "agent_id": "main",
+    "session_key": "agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019",
+    "session_id": "67388fb6-7a5d-43d3-b4ff-1c208648df71",
+    "execution_thread_id": "1796083410.407019",
+    "report_thread_id": "1796107649.481009",
+    "daily_routing": "09:00 native daily proposal may bind its verified source thread before dispatch; reuse existing worker main sessions"
+  },
+  "previous_experiment_stop": {
+    "previous_intent": "threads-conversation-20261128-01",
+    "state": "stopped_by_user",
+    "auto_resume": false,
+    "note": "기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."
+  },
+  "latest_stop_state": {
+    "scope": "team-week-focus-20261202-06",
+    "state": "not_stopped",
+    "source": "current direct Codex user period instruction; later user stop overrides this state"
+  },
+  "controller_verification": {
+    "commit": "e5acfd4e05fab5210cd040b99e71109654cacc2a",
+    "focused_tests_passed": 44,
+    "independent_review": "PASS",
+    "scope": "code, mock, installed native schema; future live resumes not yet observed"
+  },
+  "preflight_followup": {
+    "owner": "SAM -> existing Windows Genie",
+    "task": "Repair the existing permitted Ego/browser connection and verify _archivenoh before public actions; preserve account, permissions and other active sessions",
+    "status": "handoff_due",
+    "evidence": "SAM-recorded 12/1 15:53 preparation report",
+    "next_check": "2026-12-02T08:40:00+09:00",
+    "independent_work": "Godin and Pio proceed independently"
+  },
+  "night_schedule_verification": {
+    "result": "10 one-time direct command start/stop jobs verified against native registry",
+    "evidence": "/home/ubuntu/.local/state/openclaw/backups/team-week-focus-20261202-06/night-schedule-verification.json",
+    "scope": "scheduled configuration; actual future execution and Windows remote stop not yet observed"
+  }
 }
