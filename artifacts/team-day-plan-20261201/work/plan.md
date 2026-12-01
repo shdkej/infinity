@@ -46,6 +46,12 @@
 - **첫 10분 확인 및 다음 점검:** 복구 착수 이후 첫 정책 원문은 09:38:56 KST(중기부 11/30 자료), 첫 PO 실행은 09:37:56 KST였다. 이는 계획된 09:30 조사구간 시작과 구분한다. 다음 점검은 10:15 KST에 Pio 산출물·테스트 및 Windows 답변의 직접 검수 경로를 확인한다. Windows 응답 재요청은 하지 않는다.
 - **야간 제어 경로:** `night-control.json`은 승인된 22:00–12/2 08:00 창과 08:10 검수를 별도 필드로 연결하고, 18:00 낮 마감 및 16:00–18:00 Goal 기획 창과 일치한다. 기존 owner-authorized 15분 heartbeat/session goal-controller 경로를 재사용하며 별도 cron을 편집·추가하지 않는다. 이 턴에서는 owner-only automation 설정·delivery를 직접 재조회할 권한이 없어 새 예약/receipt를 주장하지 않는다. 밤 Goal 구체화는 아직 pending인 오후 작업이며 낮 조사 차단이 아니다.
 
+### Dispatcher Red 최종 반영 (12/1)
+
+- 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
+- `no_deadline_exploratory_intent_remains_resumable_without_replenishment`의 기대값은 현재 HEAD의 기존 resume 동작에 맞춘 것으로 Red 확인을 받아 유지했다. 그 결과에 맞지 않는 기존 오류와 이번 excluded-parent 회귀는 구분한다.
+- 검증: `python3 scripts/test_prepare_dispatch_cycle.py` — 31 tests PASS. scoped 원격 검증에서 `scripts/prepare_dispatch_cycle.py`, `scripts/test_prepare_dispatch_cycle.py`, `README.md`가 origin/main SHA `e34463a724e7de85a2004c0a8f3aeec92cb9be9b`에 포함됨을 확인했다. 운영 probe/cron 재조사는 반복하지 않았다.
+
 
 - 09:30–11:00 KST는 계획된 조사 구간이며 실제 첫 조사는 09:37:56 KST 피오 native run에서 시작했다. 고딘 당일 고객 원문 조사는 09:45:17 KST follow-up으로 시작했다. 두 시각을 계획 구간의 시작과 실제 착수로 구분한다. Windows 지니 회신은 사용자 확인으로 접수됐고 재요청하지 않는다.
 - 고딘·피오 native 인계, Windows 지니 요청, SAM 원문 조사 및 확인 결과를 아래에 누적한다.
