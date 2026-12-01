@@ -62,12 +62,13 @@ def read_json(path):
     return value
 
 
-def atomic_save(path, value):
+def atomic_save(path, value, *, pretty=False):
     fd, temporary = tempfile.mkstemp(prefix=".receipt-", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
             os.fchmod(stream.fileno(), 0o600)
-            json.dump(value, stream, ensure_ascii=False, sort_keys=True)
+            json.dump(value, stream, ensure_ascii=False, sort_keys=not pretty,
+                      indent=2 if pretty else None)
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
@@ -118,18 +119,63 @@ def parent_ready(repo_root, plan_id):
             continue
         indent = len(match[1])
         fields = {}
+        daily_plan = False
+        plan_count = 0
         for child in lines[i + 1:]:
-            if child.strip() and len(child) - len(child.lstrip()) <= indent:
+            depth = len(child) - len(child.lstrip())
+            if child.strip() and depth <= indent:
                 break
-            scalar = re.fullmatch(r"\s+(status|approval_status):\s*['\"]?([a-z_]+)['\"]?\s*", child)
-            if scalar:
-                fields.setdefault(scalar[1], []).append(scalar[2])
+            if not child.strip():
+                continue
+            if depth == indent + 2:
+                daily_plan = child.strip() == "daily_plan:"
+                plan_count += int(daily_plan)
+            key = "status" if depth == indent + 2 else "approval_status" if daily_plan and depth == indent + 4 else None
+            if key and child.lstrip().startswith(key + ":"):
+                scalar = re.fullmatch(key + r":\s*['\"]?([a-z_]+)['\"]?\s*", child.lstrip())
+                fields.setdefault(key, []).append(scalar[1] if scalar else None)
+        if plan_count != 1:
+            return False
         records.append(fields)
     if len(records) != 1 or records[0].get("status") != ["active"]:
         return False
     approvals = records[0].get("approval_status", [])
     return len(approvals) == 1 and approvals[0] in {
         "approved", "approved_night", "approved_day_and_night"}
+
+
+def check_start_contract(manifest, target, base, repo, now):
+    """Read current approval scope and reviewed Goal bytes before admission."""
+    focus_path = manifest.get("weekly_focus")
+    if not focus_path and manifest.get("weekly_focus_required") is True:
+        raise ControlError("weekly_focus_required")
+    if focus_path:
+        try:
+            path = Path(focus_path)
+            if path.is_absolute() or not (repo / path).resolve().is_relative_to(repo.resolve()):
+                raise ValueError()
+            focus = read_json(repo / path)
+            stop = focus.get("latest_stop_state") or {}
+            deadline = parse_time(focus["deadlines"]["all_new_execution_stop"])
+            if (focus.get("enabled") is not True or focus.get("status") != "active" or
+                    not focus.get("id") or stop.get("scope") != focus["id"] or
+                    stop.get("state") != "not_stopped" or now >= deadline):
+                raise ControlError("weekly_focus_stopped_or_closed")
+        except ControlError:
+            raise
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            raise ControlError("weekly_focus_invalid") from None
+    if manifest.get("require_goal_review") is True:
+        review = target.get("goal_review") or {}
+        try:
+            reviewed = parse_time(review["reviewed_at"])
+            digest = hashlib.sha256((base / target["goal_file"]).read_bytes()).hexdigest()
+            ready = (review.get("status") == "ready" and reviewed <= now and
+                     review.get("goal_sha256") == digest)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, ControlError):
+            ready = False
+        if not ready:
+            raise ControlError("goal_review_not_ready")
 
 
 def content(value):
@@ -313,6 +359,7 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
             return {"status": "blocked", "reason": "parent_not_approved_active"}
         if not parse_time(manifest["start_at"]) <= now < parse_time(manifest["end_at"]):
             return {"status": "pending", "reason": "outside_start_window"}
+        check_start_contract(manifest, target, base, repo_root, now)
         payload = state.get("start_payload")
         method = state.get("start_method", "chat.send")
         if not payload:
@@ -357,6 +404,9 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
             raise ControlError("start_receipt_invalid_method")
         def before_submission():
             start_guard(target)
+            if (method == "chat.send" and manifest.get("require_goal_review") is True and
+                    payload.get("message") != goal_message(target, manifest, base)):
+                raise ControlError("reviewed_goal_request_changed")
             if method == "sessions.goal.update":
                 check_pending_resume(target, manifest, base, describe(rpc, target), payload)
                 start_guard(target)
@@ -425,8 +475,12 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
         return {"status": "pending", "reason": "before_deadline"}
     if not apply:
         return {"status": "planned", "goal_id": goal["id"], "action": "stop"}
-    if goal.get("status") != "paused":
-        payload = state.get("pause_payload")
+    payload = state.get("pause_payload")
+    recover_pause = (goal.get("status") == "paused" and not state.get("pause_receipt") and
+                     payload and payload.get("goalId") == goal.get("id") and
+                     goal.get("pausedAt") and
+                     goal.get("lastStatusNote") == payload.get("note"))
+    if goal.get("status") != "paused" or recover_pause:
         if not payload:
             payload = {**identity(target), "goalId": goal["id"], "action": "pause",
                        "operationId": "teamday-pause-" + hashlib.sha256((manifest["plan_id"] + goal["id"]).encode()).hexdigest(),
@@ -434,7 +488,10 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
                        "note": "User-specified daily work deadline reached: " + manifest["end_at"]}
             state["pause_payload"] = payload
             atomic_save(state_path, state)
-        state["pause_receipt"] = retry_rpc(rpc, "sessions.goal.update", payload)
+        response = retry_rpc(rpc, "sessions.goal.update", payload)
+        if recover_pause and (response.get("goal") or {}).get("pausedAt") != goal["pausedAt"]:
+            raise ControlError("pause_ownership_changed")
+        state["pause_receipt"] = response
         atomic_save(state_path, state)
     session = describe(rpc, target)
     if current_goal(session).get("id") != receipt["goalId"]:
@@ -490,6 +547,7 @@ def run_control(manifest_path, action, *, apply=False, state_dir=None, rpc=call_
                 not parse_time(fresh["start_at"]) <= current < parse_time(fresh["end_at"]) or
                 not parent_ready(repo, plan_id)):
             raise ControlError("start_authorization_changed")
+        check_start_contract(fresh, target, manifest_path.parent, repo, current)
     results = []
     for target in targets:
         row = {"agent_id": target.get("agent_id") if isinstance(target, dict) else None}
@@ -506,19 +564,71 @@ def run_control(manifest_path, action, *, apply=False, state_dir=None, rpc=call_
     return {"plan_id": plan_id, "action": action, "apply": apply, "results": results}
 
 
+def schedule_steps(manifest):
+    """Build the daily timetable while retaining evidence for unchanged steps."""
+    start, end = parse_time(manifest["start_at"]), parse_time(manifest["end_at"])
+    if start >= end:
+        raise ControlError("invalid_window")
+    review = parse_time(manifest["review_at"]) if manifest.get("review_at") else None
+    if review and review < end:
+        raise ControlError("invalid_review_time")
+    def clock(hour, minute=0):
+        return start.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    close = (review or end) + timedelta(minutes=50)
+    slots = [
+        ("morning_plan", clock(9), clock(10), "prepare"),
+        ("market_research", clock(10), clock(13), "work"),
+        ("experiment", clock(13), clock(16), "work"),
+        ("night_plan", clock(16), clock(17, 55), "prepare"),
+        ("readiness", clock(17, 55), start, "prepare"),
+        ("day_close", clock(18), start, "review"),
+        ("night_start", start, end, "work"),
+        ("night_check", start + timedelta(minutes=5), end, "review"),
+        ("night_stop", end, close, "review")]
+    if review:
+        slots.append(("morning_review", review, close, "review"))
+    previous = {}
+    for step in manifest.get("schedule_steps", []):
+        key = (step["id"], step["due_at"])
+        if key in previous:
+            raise ControlError("duplicate_schedule_step")
+        previous[key] = step
+    return [{**previous.get((key, due.isoformat()), {"status": "pending"}),
+             "id": key, "due_at": due.isoformat(), "until": until.isoformat(), "kind": kind}
+            for key, due, until, kind in slots]
+
+
+def prepare_manifest(path, apply=False):
+    original = path.read_bytes()
+    manifest = read_json(path)
+    steps = schedule_steps(manifest)
+    if apply:
+        if path.read_bytes() != original:
+            raise ControlError("manifest_changed")
+        atomic_save(path, {**manifest, "schedule_steps": steps}, pretty=True)
+    return {"plan_id": manifest["plan_id"], "action": "prepare", "apply": apply,
+            "schedule_steps": steps}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("start", "stop", "status"))
+    parser.add_argument("action", choices=("prepare", "start", "stop", "status"))
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--apply", action="store_true", help="apply mutations; default is read-only dry-run")
     args = parser.parse_args()
     try:
-        result = run_control(args.manifest, args.action, apply=args.apply, state_dir=args.state_dir)
+        if args.action == "prepare":
+            result = prepare_manifest(args.manifest, apply=args.apply)
+        else:
+            result = run_control(args.manifest, args.action, apply=args.apply, state_dir=args.state_dir)
     except Exception as exc:
         result = {"action": args.action, "status": "error", "reason": str(exc) if isinstance(exc, ControlError) else "invalid_manifest"}
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
-    return int(result.get("status") == "error" or any(x["status"] in {"error", "unconfirmed", "mismatch"} for x in result.get("results", [])))
+    failed = {"error", "unconfirmed", "mismatch"}
+    if args.apply and args.action == "start":
+        failed.update({"pending", "blocked"})
+    return int(result.get("status") == "error" or any(x["status"] in failed for x in result.get("results", [])))
 
 
 if __name__ == "__main__":

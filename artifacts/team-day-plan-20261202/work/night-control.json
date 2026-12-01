@@ -3,14 +3,14 @@
   "plan_id": "team-day-plan-20261202",
   "enabled": true,
   "approval_source": {
-    "kind": "direct_codex_user_instruction",
-    "date": "2026-12-01",
-    "source_note": "사용자의 직접 Codex 지시. Slack 버튼 이벤트가 아니다.",
-    "scope": "2026-12-02~06 KST 기간 목표, 무료 조사, 지정 계정의 승인된 유기 실행, 같은 범위의 날짜별 밤 창.",
-    "preserves": "새 비용·광고·대량 DM·다른 계정·권한 확대·요청 범위 밖 개별 영업·미승인 배포 금지; 기존 중지된 Threads 실행 재개 금지.",
     "approval_status": "approved_day_and_night",
-    "source_thread_id": null,
-    "coordinator_thread_id": "1796107649.481009"
+    "coordinator_thread_id": "1796107649.481009",
+    "date": "2026-12-01",
+    "kind": "direct_codex_user_instruction",
+    "preserves": "새 비용·광고·대량 DM·다른 계정·권한 확대·요청 범위 밖 개별 영업·미승인 배포 금지; 기존 중지된 Threads 실행 재개 금지.",
+    "scope": "2026-12-02~06 KST 기간 목표, 무료 조사, 지정 계정의 승인된 유기 실행, 같은 범위의 날짜별 밤 창.",
+    "source_note": "사용자의 직접 Codex 지시. Slack 버튼 이벤트가 아니다.",
+    "source_thread_id": null
   },
   "start_at": "2026-12-02T22:00:00+09:00",
   "end_at": "2026-12-03T08:00:00+09:00",
@@ -18,18 +18,22 @@
   "day_close_at": "2026-12-02T18:00:00+09:00",
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
   "coordinator": {
+    "report_thread": "1796107649.481009",
+    "routing_note": "Internal supervision uses the existing parent SAM channel session. slack_thread/report_thread remain the original user report destination; no thread-target permission expansion.",
     "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
     "slack_channel": "C0CE0DV9MM2",
-    "slack_thread": "1796083410.407019",
-    "report_thread": "1796107649.481009",
-    "routing_note": "Internal supervision uses the existing parent SAM channel session. slack_thread/report_thread remain the original user report destination; no thread-target permission expansion."
+    "slack_thread": "1796083410.407019"
   },
   "targets": [
     {
       "agent_id": "marketing",
-      "session_key": "agent:marketing:main",
-      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
       "goal_file": "night-goals/marketing.json",
+      "goal_review": {
+        "reason": "당일 조사·실험 뒤 SAM이 실제 입력과 완료 기준을 검수하고 reviewed_at/goal_sha256을 기록한다.",
+        "status": "draft"
+      },
+      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "session_key": "agent:marketing:main",
       "source_artifacts": [
         "plan.md",
         "../../team-week-focus-20261202-06/work/plan.md",
@@ -39,9 +43,13 @@
     },
     {
       "agent_id": "genie",
-      "session_key": "agent:genie:main",
-      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
       "goal_file": "night-goals/genie.json",
+      "goal_review": {
+        "reason": "당일 조사·실험 뒤 SAM이 실제 입력과 완료 기준을 검수하고 reviewed_at/goal_sha256을 기록한다.",
+        "status": "draft"
+      },
+      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
+      "session_key": "agent:genie:main",
       "source_artifacts": [
         "plan.md",
         "../../team-week-focus-20261202-06/work/plan.md",
@@ -51,41 +59,189 @@
     }
   ],
   "remote_executor": {
-    "name": "Windows Genie",
-    "user_id": "U0CHX8QA7S8",
     "channel": "C0CE0DV9MM2",
-    "thread": "1796083410.407019",
     "control_path": "기존 Windows route_hermes_task.py → guarded_task.py --end-at 경로. 서버 controller 종료는 Windows 작업 종료 증거가 아님.",
     "expected_end_at": "2026-12-03T08:00:00+09:00",
     "handoff_message_id": "1796107577.760219",
-    "reply_status": "lookup_unconfirmed_provider_account_context_error_not_nonresponse"
+    "name": "Windows Genie",
+    "reply_status": "lookup_unconfirmed_provider_account_context_error_not_nonresponse",
+    "thread": "1796083410.407019",
+    "user_id": "U0CHX8QA7S8"
   },
   "scheduled_jobs": [
     {
+      "at": "2026-12-02T22:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
       "id": "ced0bdbf-dc63-4c92-88f6-d51bc338bd31",
       "name": "night-start",
-      "at": "2026-12-02T22:00:00+09:00",
-      "enabled": true,
-      "delete_after_run": true,
       "native_verified": true,
       "verification": "openclaw automation get after create; exact manifest path and command bound"
     },
     {
+      "at": "2026-12-03T08:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
       "id": "dcb4fbb7-c569-484e-96d8-d63dcea4fa0b",
       "name": "night-stop",
-      "at": "2026-12-03T08:00:00+09:00",
-      "enabled": true,
-      "delete_after_run": true,
       "native_verified": true,
       "verification": "openclaw automation get after create"
+    },
+    {
+      "at": "2026-12-02T10:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "7c464fbc-aa00-4c7a-9844-eb816e762443",
+      "name": "market-research",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-02T13:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "3dfcbc23-71cc-4cc5-b1b2-7030cbf22001",
+      "name": "experiment",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-02T16:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "39e3092d-e01d-49f8-8ad9-b8a6b450bd2b",
+      "name": "night-plan",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-02T17:55:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "19018548-97ad-40b9-b157-1d11d6cb9ad5",
+      "name": "readiness",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-02T18:00:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "e42db74f-8f6d-4176-aab6-a2344128c3e8",
+      "name": "day-close",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-02T22:05:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "e1b6a082-13d5-4f33-95e2-a29d9c311b61",
+      "name": "night-check",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
+    },
+    {
+      "at": "2026-12-03T08:10:00+09:00",
+      "delete_after_run": true,
+      "enabled": true,
+      "id": "bfe7a8e8-11bb-454b-b882-96e15479c329",
+      "name": "morning-review",
+      "native_verified": true,
+      "verification": "native cron.get exact stage schedule and existing SAM isolated owner/policy verified"
     }
   ],
   "scheduling_state": "native_schedule_receipts_verified",
   "lifecycle_guards": {
     "after_week_end": "2026-12-06T23:59:00+09:00: results and stop verification only; never reactivate approval/enabled or start new work",
-    "latest_stop_state": "Check the parent focus latest_stop_state for this weekly goal; previous_experiment_stop refers only to the old stopped Threads experiment.",
+    "closed_or_user_stopped": "do not restart",
     "late_09_after_18": "do not start daytime work",
-    "closed_or_user_stopped": "do not restart"
+    "latest_stop_state": "Check the parent focus latest_stop_state for this weekly goal; previous_experiment_stop refers only to the old stopped Threads experiment."
   },
-  "next_day_resume_binding": "For dates after 12/2, before any resume, bind exact resume_goal_id and resume_receipt_file from previous day’s verified private controller receipt. Never invent these fields or resume another/stopped Goal."
+  "next_day_resume_binding": "For dates after 12/2, before any resume, bind exact resume_goal_id and resume_receipt_file from previous day’s verified private controller receipt. Never invent these fields or resume another/stopped Goal.",
+  "require_goal_review": true,
+  "schedule_steps": [
+    {
+      "due_at": "2026-12-02T09:00:00+09:00",
+      "id": "morning_plan",
+      "job_id": "21e84b11-645f-47db-8602-eac4dfbcab78",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-02T10:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T10:00:00+09:00",
+      "id": "market_research",
+      "job_id": "7c464fbc-aa00-4c7a-9844-eb816e762443",
+      "kind": "work",
+      "status": "pending",
+      "until": "2026-12-02T13:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T13:00:00+09:00",
+      "id": "experiment",
+      "job_id": "3dfcbc23-71cc-4cc5-b1b2-7030cbf22001",
+      "kind": "work",
+      "status": "pending",
+      "until": "2026-12-02T16:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T16:00:00+09:00",
+      "id": "night_plan",
+      "job_id": "39e3092d-e01d-49f8-8ad9-b8a6b450bd2b",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-02T17:55:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T17:55:00+09:00",
+      "id": "readiness",
+      "job_id": "19018548-97ad-40b9-b157-1d11d6cb9ad5",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-02T22:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T18:00:00+09:00",
+      "id": "day_close",
+      "job_id": "e42db74f-8f6d-4176-aab6-a2344128c3e8",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-02T22:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T22:00:00+09:00",
+      "id": "night_start",
+      "job_id": "ced0bdbf-dc63-4c92-88f6-d51bc338bd31",
+      "kind": "work",
+      "status": "pending",
+      "until": "2026-12-03T08:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T22:05:00+09:00",
+      "id": "night_check",
+      "job_id": "e1b6a082-13d5-4f33-95e2-a29d9c311b61",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-03T08:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-03T08:00:00+09:00",
+      "id": "night_stop",
+      "job_id": "dcb4fbb7-c569-484e-96d8-d63dcea4fa0b",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-03T09:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-03T08:10:00+09:00",
+      "id": "morning_review",
+      "job_id": "bfe7a8e8-11bb-454b-b882-96e15479c329",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-03T09:00:00+09:00"
+    }
+  ],
+  "weekly_focus": "artifacts/team-week-focus-20261202-06/work/focus.json",
+  "weekly_focus_required": true
 }

@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import copy
+import hashlib
+import io
+import sys
+from contextlib import redirect_stdout
 import json
 import tempfile
 import unittest
@@ -97,12 +101,19 @@ class Gateway:
             if p["sessionId"] != session["sessionId"] or p["goalId"] != session["goal"]["id"]:
                 raise RuntimeError("goal/session changed")
             self.assert_pause(p)
+            if p["operationId"] in self.operations:
+                old, receipt = self.operations[p["operationId"]]
+                if p != old:
+                    raise AssertionError("same pause operation with changed payload")
+                return copy.deepcopy(receipt)
             session["goal"]["status"] = "paused"
-            session["goal"]["pausedAt"] = p["issuedAtMs"]
+            # Native pausedAt is server time, not the client's issuedAtMs.
+            session["goal"]["pausedAt"] = p["issuedAtMs"] + 17
             session["goal"]["lastStatusNote"] = p["note"]
             receipt = {"operationId": p["operationId"], "action": "pause",
                        "status": "updated", "sessionId": session["sessionId"],
                        "goalId": session["goal"]["id"], "goal": copy.deepcopy(session["goal"])}
+            self.operations[p["operationId"]] = (p, receipt)
         elif method == "chat.abort":
             if not p.get("runId"):
                 raise AssertionError("sessionId requires an exact runId")
@@ -763,6 +774,249 @@ class TeamDayControlTests(unittest.TestCase):
         self.run_control("stop", now=END + timedelta(days=2))
         self.assertFalse(gateway.sessions["agent:marketing:main"]["hasActiveRun"])
         self.assertEqual(previous.read_bytes(), original)
+
+
+    def cli_start(self, *, apply=True):
+        # Exercise CLI exit handling with the real controller and fake transport.
+        run = control.run_control
+        argv = ["team_day_control", "start", "--manifest", str(self.manifest)]
+        if apply:
+            argv.append("--apply")
+        def invoke(path, action, **kwargs):
+            return run(path, action, apply=kwargs["apply"], state_dir=self.state,
+                       rpc=self.gateway, now=START, repo_root=self.repo)
+        with patch.object(sys, "argv", argv), patch.object(control, "run_control", side_effect=invoke), redirect_stdout(io.StringIO()):
+            return control.main()
+
+    def test_applied_start_pending_or_blocked_is_a_failed_command(self):
+        (self.repo / "marketing-goal.json").unlink()
+        self.assertEqual(self.cli_start(), 1)
+        self.assertEqual(self.cli_start(apply=False), 0)
+        self.add_target("genie")
+        self.document["enabled"] = False
+        self.save()
+        self.assertEqual(self.cli_start(), 1)
+        self.assertFalse(self.gateway.mutations())
+
+    def test_parent_metadata_status_does_not_change_daily_approval(self):
+        path = self.repo / "INTENTS.yaml"
+        path.write_text(path.read_text() + "    metadata:\n      status: ready\n      approval_status: pending\n")
+        self.assertEqual(self.run_control()["results"][0]["status"], "started")
+
+    def test_parent_requires_one_actual_status_and_daily_approval(self):
+        path = self.repo / "INTENTS.yaml"
+        original = path.read_text()
+        variants = [original.replace("    status: active", "    status: waiting\n    metadata:\n      status: active"),
+                    original.replace("      approval_status: approved_day_and_night", "      approval_status: approved_day_and_night\n      approval_status: rejected"),
+                    original + "    daily_plan:\n      approval_status: approved_day_and_night\n"]
+        for body in variants:
+            with self.subTest(body=body):
+                path.write_text(body)
+                self.assertEqual(self.run_control()["results"][0]["reason"], "parent_not_approved_active")
+        self.assertFalse(self.gateway.mutations())
+
+    def set_weekly_focus(self):
+        self.document["weekly_focus"] = "focus.json"
+        self.document["weekly_focus_required"] = True
+        self.document["approval_source"]["kind"] = "direct_codex_user_instruction"
+        focus = {"id": "week", "status": "active", "enabled": True,
+                 "latest_stop_state": {"scope": "week", "state": "not_stopped"},
+                 "deadlines": {"all_new_execution_stop": END.isoformat()}}
+        (self.repo / "focus.json").write_text(json.dumps(focus))
+        self.save()
+        return focus
+
+    def test_weekly_stop_and_closed_state_prevent_new_work(self):
+        focus = self.set_weekly_focus()
+        variants = [{**focus, "enabled": False}, {**focus, "status": "closed"},
+                    {**focus, "latest_stop_state": {"scope": "week", "state": "stopped_by_user"}},
+                    {**focus, "deadlines": {"all_new_execution_stop": START.isoformat()}}]
+        for value in variants:
+            with self.subTest(value=value):
+                (self.repo / "focus.json").write_text(json.dumps(value))
+                self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
+        self.assertFalse(self.gateway.mutations())
+
+    def test_weekly_manifest_requires_explicit_focus_connection(self):
+        self.document["weekly_focus_required"] = True
+        self.save()
+        self.assertEqual(self.run_control()["results"][0].get("reason"), "weekly_focus_required")
+        self.assertFalse(self.gateway.mutations())
+
+    def test_weekly_stop_during_admission_prevents_submission(self):
+        focus = self.set_weekly_focus()
+        gateway = self.gateway
+        def rpc(method, params):
+            value = gateway(method, params)
+            if method == "sessions.describe":
+                focus["latest_stop_state"]["state"] = "stopped_by_user"
+                (self.repo / "focus.json").write_text(json.dumps(focus))
+            return value
+        self.gateway = rpc
+        self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
+        self.assertFalse(gateway.mutations())
+
+    def review_goal(self):
+        self.document["require_goal_review"] = True
+        self.document["targets"][0]["goal_review"] = {
+            "status": "ready", "reviewed_at": START.isoformat(),
+            "goal_sha256": hashlib.sha256((self.repo / "marketing-goal.json").read_bytes()).hexdigest()}
+        self.save()
+
+    def test_goal_review_requires_ready_current_hash_and_past_timestamp(self):
+        self.review_goal()
+        valid = copy.deepcopy(self.document["targets"][0]["goal_review"])
+        variants = [{}, {**valid, "status": "draft"}, {**valid, "goal_sha256": "0" * 64},
+                    {**valid, "reviewed_at": END.isoformat()}, {**valid, "reviewed_at": "invalid"}]
+        for review in variants:
+            with self.subTest(review=review):
+                self.document["targets"][0]["goal_review"] = review
+                self.save()
+                self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
+        self.assertFalse(self.gateway.mutations())
+        self.document["targets"][0]["goal_review"] = valid
+        self.save()
+        self.assertEqual(self.run_control()["results"][0]["status"], "started")
+
+    def test_reviewed_goal_changed_during_admission_does_not_start(self):
+        self.review_goal()
+        gateway = self.gateway
+        def rpc(method, params):
+            value = gateway(method, params)
+            if method == "sessions.describe":
+                with (self.repo / "marketing-goal.json").open("a") as stream:
+                    stream.write(" ")
+            return value
+        self.gateway = rpc
+        self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
+        self.assertFalse(gateway.mutations())
+
+    def test_stop_ignores_stopped_week_and_unprepared_review(self):
+        focus = self.set_weekly_focus()
+        self.review_goal()
+        self.start()
+        focus["enabled"] = False
+        (self.repo / "focus.json").write_text(json.dumps(focus))
+        self.document["targets"][0]["goal_review"] = {"status": "draft"}
+        self.save()
+        self.assertEqual(self.run_control("stop", now=END)["results"][0]["status"], "stopped")
+        self.assertFalse(self.gateway.sessions["agent:marketing:main"]["hasActiveRun"])
+
+    def test_two_lost_pause_replies_recover_receipt_before_next_day_resume(self):
+        self.start()
+        gateway = self.gateway
+        def lose_replies(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update" and params.get("action") == "pause":
+                raise TimeoutError("pause accepted, reply lost")
+            return result
+        self.gateway = lose_replies
+        self.assertEqual(self.run_control("stop", now=END)["results"][0]["status"], "unconfirmed")
+        self.gateway = gateway
+        self.assertEqual(self.run_control("stop", now=END + timedelta(seconds=5))["results"][0]["status"], "stopped")
+        previous = next(self.state.glob("*.json"))
+        self.document.update(plan_id="team-day-plan-20261201",
+                             start_at=(START + timedelta(days=1)).isoformat(),
+                             end_at=(END + timedelta(days=1)).isoformat())
+        self.document["targets"][0].update(resume_goal_id="goal-marketing", resume_receipt_file=str(previous))
+        self.state = self.repo / "next-day-state"
+        self.write_plan()
+        self.save()
+        self.assertEqual(self.run_control(now=START + timedelta(days=1))["results"][0]["status"], "resumed")
+        pauses = [p for _, p in gateway.mutations("sessions.goal.update") if p["action"] == "pause"]
+        self.assertTrue(all(p == pauses[0] for p in pauses))
+
+
+    def prepare_cli(self, *, apply=False):
+        argv = ["team_day_control", "prepare", "--manifest", str(self.manifest)]
+        if apply:
+            argv.append("--apply")
+        output = io.StringIO()
+        with patch.object(sys, "argv", argv), redirect_stdout(output), patch.object(control, "call_rpc", side_effect=AssertionError("prepare must not call native RPC")):
+            try:
+                code = control.main()
+            except SystemExit as exc:
+                code = exc.code
+        return code, json.loads(output.getvalue()) if output.getvalue().strip() else {}
+
+    def test_prepare_preview_generates_standard_steps_without_writes(self):
+        self.document.update(start_at="2026-12-02T22:00:00+09:00", end_at="2026-12-03T08:00:00+09:00",
+                             review_at="2026-12-03T08:10:00+09:00")
+        self.save()
+        before = self.manifest.read_bytes()
+        code, result = self.prepare_cli()
+        self.assertEqual(code, 0)
+        self.assertEqual(self.manifest.read_bytes(), before)
+        self.assertFalse(self.state.exists())
+        expected = [
+            ("morning_plan", "2026-12-02T09:00:00+09:00", "2026-12-02T10:00:00+09:00", "prepare"),
+            ("market_research", "2026-12-02T10:00:00+09:00", "2026-12-02T13:00:00+09:00", "work"),
+            ("experiment", "2026-12-02T13:00:00+09:00", "2026-12-02T16:00:00+09:00", "work"),
+            ("night_plan", "2026-12-02T16:00:00+09:00", "2026-12-02T17:55:00+09:00", "prepare"),
+            ("readiness", "2026-12-02T17:55:00+09:00", "2026-12-02T22:00:00+09:00", "prepare"),
+            ("day_close", "2026-12-02T18:00:00+09:00", "2026-12-02T22:00:00+09:00", "review"),
+            ("night_start", "2026-12-02T22:00:00+09:00", "2026-12-03T08:00:00+09:00", "work"),
+            ("night_check", "2026-12-02T22:05:00+09:00", "2026-12-03T08:00:00+09:00", "review"),
+            ("night_stop", "2026-12-03T08:00:00+09:00", "2026-12-03T09:00:00+09:00", "review"),
+            ("morning_review", "2026-12-03T08:10:00+09:00", "2026-12-03T09:00:00+09:00", "review")]
+        self.assertEqual([(s["id"], s["due_at"], s["until"], s["kind"]) for s in result["schedule_steps"]], expected)
+        self.assertTrue(all(s["status"] == "pending" for s in result["schedule_steps"]))
+
+    def test_prepare_preserves_only_matching_step_execution_and_never_approves(self):
+        self.document.update(start_at="2026-12-02T22:00:00+09:00", end_at="2026-12-03T08:00:00+09:00",
+                             review_at="2026-12-03T08:10:00+09:00", enabled=False)
+        self.document["schedule_steps"] = [
+            {"id": "market_research", "due_at": "2026-12-02T10:00:00+09:00", "status": "running",
+             "receipt": {"run_id": "existing"}, "kind": "wrong", "until": "obsolete"},
+            {"id": "experiment", "due_at": "2026-12-01T13:00:00+09:00", "status": "done", "receipt": "old"}]
+        self.document["require_goal_review"] = True
+        self.save()
+        code, _ = self.prepare_cli(apply=True)
+        self.assertEqual(code, 0)
+        saved = json.loads(self.manifest.read_text())
+        current = next(s for s in saved["schedule_steps"] if s["id"] == "market_research")
+        self.assertEqual(current["status"], "running")
+        self.assertEqual(current["receipt"], {"run_id": "existing"})
+        self.assertEqual(current["kind"], "work")
+        self.assertEqual(current["until"], "2026-12-02T13:00:00+09:00")
+        experiment = next(s for s in saved["schedule_steps"] if s["id"] == "experiment")
+        self.assertEqual(experiment["status"], "pending")
+        self.assertNotIn("receipt", experiment)
+        self.assertFalse(saved["enabled"])
+        self.assertEqual(saved["approval_source"], self.document["approval_source"])
+        self.assertNotIn("goal_review", saved["targets"][0])
+        first = self.manifest.read_bytes()
+        self.assertEqual(self.prepare_cli(apply=True)[0], 0)
+        self.assertEqual(self.manifest.read_bytes(), first)
+
+    def test_prepare_without_next_morning_review_stays_on_final_day(self):
+        self.document.update(start_at="2026-12-06T22:00:00+09:00", end_at="2026-12-06T23:59:00+09:00", review_at=None)
+        self.save()
+        code, result = self.prepare_cli()
+        self.assertEqual(code, 0)
+        self.assertNotIn("morning_review", [s["id"] for s in result["schedule_steps"]])
+        stop = next(s for s in result["schedule_steps"] if s["id"] == "night_stop")
+        self.assertEqual(stop["until"], "2026-12-07T00:49:00+09:00")
+        self.assertEqual(stop["kind"], "review")
+
+
+    def test_changed_reviewed_goal_does_not_replay_an_old_start_payload(self):
+        self.review_goal()
+        gateway = self.gateway
+        def unavailable(method, params):
+            if method == "chat.send":
+                raise TimeoutError("admission unavailable")
+            return gateway(method, params)
+        self.gateway = unavailable
+        self.assertEqual(self.run_control()["results"][0]["status"], "unconfirmed")
+        self.gateway = gateway
+        path = self.repo / "marketing-goal.json"
+        goal = json.loads(path.read_text())
+        goal["objective"] = "Use the updated approved improvement."
+        path.write_text(json.dumps(goal))
+        self.review_goal()
+        self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
+        self.assertFalse(gateway.mutations())
 
 
 if __name__ == "__main__":

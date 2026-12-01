@@ -3,42 +3,42 @@
   "plan_id": "team-day-plan-20261201",
   "enabled": true,
   "approval_source": {
-    "kind": "native_slack_block_action",
+    "approved_at": "2026-12-01T00:14:19.323Z",
+    "approver_id": "U011JEXGV6J",
     "date": "2026-12-01",
+    "kind": "native_slack_block_action",
     "message_id": "1796083410.407019",
-    "thread_id": "1796083410.407019",
+    "preserves": "18:00 KST day close; 22:00–12/2 08:00 KST night window; 08:10 review; existing scope exclusions",
+    "scope": "approved_day_and_night",
     "selected_action": "approve",
     "selected_value": "teamday:v1:20261201:r1:944ed2b5:approve",
-    "approver_id": "U011JEXGV6J",
-    "approved_at": "2026-12-01T00:14:19.323Z",
-    "scope": "approved_day_and_night",
-    "preserves": "18:00 KST day close; 22:00–12/2 08:00 KST night window; 08:10 review; existing scope exclusions"
+    "thread_id": "1796083410.407019"
   },
   "start_at": "2026-12-01T22:00:00+09:00",
   "end_at": "2026-12-02T08:00:00+09:00",
   "review_at": "2026-12-02T08:10:00+09:00",
   "day_close_at": "2026-12-01T18:00:00+09:00",
   "goal_planning_window": {
-    "start_at": "2026-12-01T16:00:00+09:00",
     "end_at": "2026-12-01T18:00:00+09:00",
-    "goal_status": "contracts_prepared_pending_2200_controller_start",
-    "prepared_at": "2026-12-01T11:10:52Z",
+    "goal_status": "contracts_started_actual_receipts_verified",
     "latest_stop_check": "direct Slack read unavailable; accessible thread transcript has no later user stop recorded; do not claim live Slack verification",
-    "planning_instruction": "Use evidence gathered today to define marketing.json and genie.json with objective, success_criteria, scope, evidence; continue previously approved night work through existing owners and control path."
+    "planning_instruction": "Use evidence gathered today to define marketing.json and genie.json with objective, success_criteria, scope, evidence; continue previously approved night work through existing owners and control path.",
+    "prepared_at": "2026-12-01T11:10:52Z",
+    "start_at": "2026-12-01T16:00:00+09:00"
   },
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
   "coordinator": {
+    "routing_note": "Internal supervision uses the existing parent SAM channel session. slack_thread/report_thread remain the original user report destination; no thread-target permission expansion.",
     "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
     "slack_channel": "C0CE0DV9MM2",
-    "slack_thread": "1796083410.407019",
-    "routing_note": "Internal supervision uses the existing parent SAM channel session. slack_thread/report_thread remain the original user report destination; no thread-target permission expansion."
+    "slack_thread": "1796083410.407019"
   },
   "targets": [
     {
       "agent_id": "marketing",
-      "session_key": "agent:marketing:main",
-      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
       "goal_file": "night-goals/marketing.json",
+      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "session_key": "agent:marketing:main",
       "source_artifacts": [
         "plan.md",
         "approval-values.json",
@@ -49,9 +49,9 @@
     },
     {
       "agent_id": "genie",
-      "session_key": "agent:genie:main",
-      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
       "goal_file": "night-goals/genie.json",
+      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
+      "session_key": "agent:genie:main",
       "source_artifacts": [
         "plan.md",
         "approval-values.json",
@@ -62,89 +62,82 @@
     }
   ],
   "remote_executor": {
-    "name": "Windows Genie",
-    "user_id": "U0CHX8QA7S8",
     "channel": "C0CE0DV9MM2",
-    "thread": "1796083410.407019",
     "control_request_receipt": "1796085664.471019",
-    "user_confirmed_response_received": true,
     "direct_reply_content_review": "pending_provider_account_read_access",
-    "retry_policy": "do_not_resend_or_restart"
+    "name": "Windows Genie",
+    "retry_policy": "do_not_resend_or_restart",
+    "thread": "1796083410.407019",
+    "user_confirmed_response_received": true,
+    "user_id": "U0CHX8QA7S8"
   },
   "support_path": {
-    "mode": "seven one-time schedules; no recurring cron added or edited",
-    "schedule_receipts": "all seven native after-records match saved specs and receipts",
     "controller": "/home/ubuntu/workspace/infinity/scripts/team_day_control.py",
-    "start_job_id": "a2c6ac2f-73a8-47d2-add5-7d7fd242f5e8",
-    "start_command": "/usr/bin/env PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin /usr/bin/python3 /home/ubuntu/workspace/infinity/scripts/team_day_control.py start --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
-    "start_verification_job_id": "037b68a5-2fc3-4aa1-ad36-33223c877fe7",
-    "stop_job_id": "4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02",
-    "stop_command": "/usr/bin/env PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin /usr/bin/python3 /home/ubuntu/workspace/infinity/scripts/team_day_control.py stop --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
-    "review_job_id": "570cba22-2516-45ad-a9aa-28ccd07dbf99",
     "existing_targets": "agent:marketing:main and agent:genie:main",
+    "mode": "seven one-time schedules; no recurring cron added or edited",
+    "review_job_id": "570cba22-2516-45ad-a9aa-28ccd07dbf99",
+    "schedule_receipts": "all seven native after-records match saved specs and receipts",
+    "start_command": "/usr/bin/env PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin /usr/bin/python3 /home/ubuntu/workspace/infinity/scripts/team_day_control.py start --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
+    "start_job_id": "a2c6ac2f-73a8-47d2-add5-7d7fd242f5e8",
+    "start_verification_job_id": "037b68a5-2fc3-4aa1-ad36-33223c877fe7",
+    "stop_command": "/usr/bin/env PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin /usr/bin/python3 /home/ubuntu/workspace/infinity/scripts/team_day_control.py stop --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
+    "stop_job_id": "4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02",
     "time_limit": "start 22:00 KST; stop by 2026-12-02 08:00 KST; goal completion immediately ends execution"
   },
   "previous_no_go": {
-    "status": "withdrawn_by_user",
     "decision_time_kst": "2026-12-01 13:06 (historical decision; superseded)",
-    "reason": "User clarified that evidence gaps narrow the next research question; they do not cancel afternoon planning or the already approved night window."
+    "reason": "User clarified that evidence gaps narrow the next research question; they do not cancel afternoon planning or the already approved night window.",
+    "status": "withdrawn_by_user"
   },
-  "night_execution_status": "approved_contracts_ready_pending_2200_controller_start",
+  "night_execution_status": "server_goals_complete_sam_reviewed; remote_receipts_unverified; scheduled_stop_and_morning_review_pending",
   "scheduled_jobs": [
     {
+      "action_kind": "agentTurn",
+      "at": "2026-12-01T16:00:00+09:00",
+      "enabled": true,
       "id": "bcf28a02-a3e5-4ccf-b599-3b10b6fcdf3f",
       "name": "planning",
-      "at": "2026-12-01T16:00:00+09:00",
-      "verify_at": "2026-12-01T17:55:00+09:00",
-      "enabled": true,
-      "action_kind": "agentTurn",
-      "purpose": "SAM가 승인/중지/기존 실행을 확인하고 기존 낮 후속을 감독·인계"
+      "purpose": "SAM가 승인/중지/기존 실행을 확인하고 기존 낮 후속을 감독·인계",
+      "verify_at": "2026-12-01T17:55:00+09:00"
     },
     {
+      "action_kind": "agentTurn",
+      "at": "2026-12-01T17:55:00+09:00",
+      "enabled": true,
       "id": "15a766ed-7b9f-4a99-bdcc-12a01fe71526",
       "name": "goal-ready",
-      "at": "2026-12-01T17:55:00+09:00",
-      "verify_at": "2026-12-01T18:00:00+09:00",
-      "enabled": true,
-      "action_kind": "agentTurn",
-      "purpose": "두 목표 계약과 실제 근거/세션/manifest 준비 상태 확인"
+      "purpose": "두 목표 계약과 실제 근거/세션/manifest 준비 상태 확인",
+      "verify_at": "2026-12-01T18:00:00+09:00"
     },
     {
+      "action_kind": "agentTurn",
+      "at": "2026-12-01T18:00:00+09:00",
+      "enabled": true,
       "id": "86e6cb43-b6b0-4fdc-8773-5050d5dea495",
       "name": "day-close",
-      "at": "2026-12-01T18:00:00+09:00",
-      "verify_at": "2026-12-01T18:00:00+09:00",
-      "enabled": true,
-      "action_kind": "agentTurn",
-      "purpose": "낮 업무 종료와 결과 기록; 새 낮 작업은 시작하지 않음"
+      "purpose": "낮 업무 종료와 결과 기록; 새 낮 작업은 시작하지 않음",
+      "verify_at": "2026-12-01T18:00:00+09:00"
     },
     {
+      "action_kind": "agentTurn",
+      "at": "2026-12-01T22:05:00+09:00",
+      "enabled": true,
       "id": "037b68a5-2fc3-4aa1-ad36-33223c877fe7",
       "name": "night-check",
-      "at": "2026-12-01T22:05:00+09:00",
-      "verify_at": "2026-12-01T22:05:00+09:00",
-      "enabled": true,
-      "action_kind": "agentTurn",
-      "purpose": "실제 Goal/run과 첫 도구·산출물을 대조해 착수 확인"
+      "purpose": "실제 Goal/run과 첫 도구·산출물을 대조해 착수 확인",
+      "verify_at": "2026-12-01T22:05:00+09:00"
     },
     {
+      "action_kind": "agentTurn",
+      "at": "2026-12-02T08:10:00+09:00",
+      "enabled": true,
       "id": "570cba22-2516-45ad-a9aa-28ccd07dbf99",
       "name": "morning-review",
-      "at": "2026-12-02T08:10:00+09:00",
-      "verify_at": "2026-12-02T08:10:00+09:00",
-      "enabled": true,
-      "action_kind": "agentTurn",
-      "purpose": "종료 재조회와 결과·한계·다음 판단 검수"
+      "purpose": "종료 재조회와 결과·한계·다음 판단 검수",
+      "verify_at": "2026-12-02T08:10:00+09:00"
     },
     {
-      "id": "a2c6ac2f-73a8-47d2-add5-7d7fd242f5e8",
-      "name": "night-start",
-      "at": "2026-12-01T22:00:00+09:00",
-      "verify_at": "2026-12-01T22:05:00+09:00",
-      "enabled": true,
       "action_kind": "command",
-      "purpose": "기존 담당 세션의 승인 목표를 controller로 시작",
-      "command_summary": "team_day_control.py start --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
       "argv": [
         "/usr/bin/env",
         "PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin",
@@ -154,17 +147,17 @@
         "--manifest",
         "/home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json",
         "--apply"
-      ]
+      ],
+      "at": "2026-12-01T22:00:00+09:00",
+      "command_summary": "team_day_control.py start --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
+      "enabled": true,
+      "id": "a2c6ac2f-73a8-47d2-add5-7d7fd242f5e8",
+      "name": "night-start",
+      "purpose": "기존 담당 세션의 승인 목표를 controller로 시작",
+      "verify_at": "2026-12-01T22:05:00+09:00"
     },
     {
-      "id": "4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02",
-      "name": "night-stop",
-      "at": "2026-12-02T08:00:00+09:00",
-      "verify_at": "2026-12-02T08:10:00+09:00",
-      "enabled": true,
       "action_kind": "command",
-      "purpose": "기한 종료, 승인된 Goal/run만 controller로 정지",
-      "command_summary": "team_day_control.py stop --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
       "argv": [
         "/usr/bin/env",
         "PATH=/home/ubuntu/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin",
@@ -174,7 +167,94 @@
         "--manifest",
         "/home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json",
         "--apply"
-      ]
+      ],
+      "at": "2026-12-02T08:00:00+09:00",
+      "command_summary": "team_day_control.py stop --manifest /home/ubuntu/workspace/infinity/artifacts/team-day-plan-20261201/work/night-control.json --apply",
+      "enabled": true,
+      "id": "4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02",
+      "name": "night-stop",
+      "purpose": "기한 종료, 승인된 Goal/run만 controller로 정지",
+      "verify_at": "2026-12-02T08:10:00+09:00"
+    }
+  ],
+  "schedule_steps": [
+    {
+      "due_at": "2026-12-01T09:00:00+09:00",
+      "id": "morning_plan",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-01T10:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-01T10:00:00+09:00",
+      "id": "market_research",
+      "kind": "work",
+      "status": "completed",
+      "until": "2026-12-01T13:00:00+09:00",
+      "evidence": "SAM review recorded in source Slack thread 1796083410.407019, message 1796131626.194039 (22:27 KST): marketing r4 managed report/hash and C/A checked; Genie download/re-open and JSON structure checked, evidenceStatus UI comparison remains partial. No CMO user experiment executed; proposed 5-person study requires separate approval.",
+      "updated_at": "2026-12-01T22:32:26+09:00"
+    },
+    {
+      "due_at": "2026-12-01T13:00:00+09:00",
+      "id": "experiment",
+      "kind": "work",
+      "status": "completed",
+      "until": "2026-12-01T16:00:00+09:00",
+      "evidence": "SAM review recorded in source Slack thread 1796083410.407019, message 1796131626.194039 (22:27 KST): marketing r4 managed report/hash and C/A checked; Genie download/re-open and JSON structure checked, evidenceStatus UI comparison remains partial. No CMO user experiment executed; proposed 5-person study requires separate approval.",
+      "updated_at": "2026-12-01T22:32:26+09:00"
+    },
+    {
+      "due_at": "2026-12-01T16:00:00+09:00",
+      "id": "night_plan",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-01T17:55:00+09:00"
+    },
+    {
+      "due_at": "2026-12-01T17:55:00+09:00",
+      "id": "readiness",
+      "kind": "prepare",
+      "status": "pending",
+      "until": "2026-12-01T22:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-01T18:00:00+09:00",
+      "id": "day_close",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-01T22:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-01T22:00:00+09:00",
+      "evidence": "/home/ubuntu/.local/state/openclaw/team-day/team-day-plan-20261201/2b7c449805823ff3.json; /home/ubuntu/.local/state/openclaw/team-day/team-day-plan-20261201/931af1e058e6459a.json",
+      "id": "night_start",
+      "kind": "work",
+      "status": "completed",
+      "until": "2026-12-02T08:00:00+09:00",
+      "updated_at": "2026-12-01T13:00:36.472000+00:00"
+    },
+    {
+      "due_at": "2026-12-01T22:05:00+09:00",
+      "evidence": "plan.md#2205-night-check-실작업-확인--2209-kst; actual start receipts and first tools recorded in commit 87e887c5",
+      "id": "night_check",
+      "kind": "review",
+      "status": "completed",
+      "until": "2026-12-02T08:00:00+09:00",
+      "updated_at": "2026-12-01T22:09:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T08:00:00+09:00",
+      "id": "night_stop",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-02T09:00:00+09:00"
+    },
+    {
+      "due_at": "2026-12-02T08:10:00+09:00",
+      "id": "morning_review",
+      "kind": "review",
+      "status": "pending",
+      "until": "2026-12-02T09:00:00+09:00"
     }
   ]
 }
