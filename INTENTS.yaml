@@ -307,7 +307,7 @@ lanes:
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    next_action: 13:06 no-go를 사용자 정정으로 철회했다. 지금 기존 고딘·피오 세션의 승인된 낮 후속 run 시작·첫 진행을 회수하고, 16:00–18:00 당일 근거로 night-goals/marketing.json·genie.json을 구체화한다. 승인 야간 22:00–12/2 08:00과 08:10 검수를 기존 heartbeat/goal-controller로 연결한다. cron은 root가 소유하므로 중복 편집하지 않고 Windows 지니의 PASS 화면 자료도 재수집하지 않는다.
+    13:06 no-go를 사용자 정정으로 철회했다. 고딘은 신청 절차/기관 경로와 출처·시점 문제를 구분할 공개 근거 3건을 추가 확인했고 내부 카피·링크 기준을 제안했다. 피오는 내보내기 변경·기존 테스트 결과를 확인했으며 조사 화면에서 제품 자체 결함은 찾지 못했다. 해당 Space 공개 저장소 main push가 자동배포를 유발하고 별도 branch도 공개 게시이므로 승인 경계를 사용자에게 확인한다. 16:00–18:00 당일 근거로 두 night-goal을 구체화하고 기존 제어 경로에 연결한다. 새 cron은 추가하지 않고 Windows 지니의 PASS 자료를 재수집하지 않는다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
