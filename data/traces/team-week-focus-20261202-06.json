@@ -69,12 +69,37 @@
         "logs/agent-wiki-query.md"
       ],
       "note": "직접 사용자 지시로 주간 목표를 접수했으며 Slack 버튼 이벤트로 기록하지 않았다. 5개 날짜별 plan_id를 별도 생성하고 root 제공 native schedule after-records를 focus에 연결했다. 일별 목표 실행은 아직 시작하지 않음."
+    },
+    {
+      "type": "execution",
+      "at": "2026-12-01T06:47:30Z",
+      "context_pack": "intents/context/team-week-focus-20261202-06.json",
+      "evidence_paths": [
+        "artifacts/team-week-focus-20261202-06/work/plan.md",
+        "artifacts/team-week-focus-20261202-06/work/focus.json",
+        "artifacts/team-day-plan-20261202/work/plan.md"
+      ],
+      "searches": [
+        "Root 제공 4개 예약의 native after-record와 enabled 시각 payload",
+        "12/2–6 기존 담당자 준비 인계 수신 확인과 coordinator thread"
+      ],
+      "wiki_pages": [
+        "agent-wiki/content/docs/outputs/Integration/Marketing.mdx",
+        "agent-wiki/content/docs/outputs/Meta/MinimalCollection/index.mdx",
+        "agent-wiki/content/docs/outputs/Human/Balance.mdx",
+        "agent-wiki/content/docs/outputs/Idea/Travel.mdx",
+        "agent-wiki/content/docs/outputs/Health/Physical.mdx"
+      ],
+      "operational_log_sections": [
+        "logs/agent-wiki-query.md"
+      ],
+      "note": "root가 만든 08:40 준비, 09시 날짜한정 분기, 일요일 16:00/18:00/23:55 예약의 실제 ID·시각을 native after-record와 대조해 주간 원장에 연결했다. 고딘/피오 기존 main이 내일 09시 시작 준비를 직접 확인했다. Windows 지니에는 기존 #desk 스레드로 인계했고 Slack 전송 영수증은 존재하나 회신 본문 읽기는 provider/account-context 오류로 확인하지 못했다. 새 주간 회수용 최상위 스레드 ID 1796107649.481009를 기록했다."
     }
   ],
   "artifacts": [],
   "verifications": [],
   "next_decision": {
     "status": "in_progress",
-    "value": "기존 CMO/PO main과 Windows 지니에 준비 인계 후 실제 수신 확인"
+    "value": "Windows 지니의 회신 수신 여부를 확인할 수 있을 때만 원장 갱신; 독립 업무는 대기시키지 않는다."
   }
 }

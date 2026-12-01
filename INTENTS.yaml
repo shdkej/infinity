@@ -295,7 +295,7 @@ lanes:
       timezone: Asia/Seoul
       start_at: '2026-12-02T09:00:00+09:00'
       end_at: '2026-12-06T23:59:00+09:00'
-      thread_id: null
+      thread_id: '1796107649.481009'
       approval_source_thread_id: null
       day_plans:
       - team-day-plan-20261202

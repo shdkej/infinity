@@ -61,6 +61,34 @@
   ],
   "latest_stop_state": {"previous_intent":"threads-conversation-20261128-01","state":"stopped_by_user","auto_resume":false,"note":"기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."},
   "lifecycle_guards": {"after_2026-12-06T23:59:00+09:00":"결과 회수만; 승인/enabled 재활성화 및 새 실행 금지","late_09_after_18":"새 낮 업무 시작 금지","closed_or_user_stopped":"승인/enabled 재활성화 금지"},
-  "handoffs": {"marketing":"pending receipt","genie_po":"pending receipt","windows_genie":"pending receipt"},
-  "next_action": "기존 세션에 내일부터 시작할 준비를 인계하고 실제 수신 상태를 기록한다."
+  "weekly_coordinator_thread": {
+    "channel":"C0CE0DV9MM2",
+    "thread_id":"1796107649.481009",
+    "created_as":"new top-level weekly thread",
+    "message_delivery":"sent"
+  },
+  "handoffs": {
+    "marketing": {
+      "session":"agent:marketing:main",
+      "run_id":"338ac726-8955-48c3-af53-d57867aa8add",
+      "status":"received",
+      "reply":"오늘은 조사하지 않고 12/2 09:00 KST부터 시작 준비"
+    },
+    "genie_po": {
+      "session":"agent:genie:main",
+      "run_id":"90fc5a26-26b4-4a88-863e-5baa2c066207",
+      "status":"received",
+      "reply":"12/2 09:00 전 조사·Gemini API 실행 없음; 신규 앱 날짜/품질 기준 수신"
+    },
+    "windows_genie": {
+      "channel":"C0CE0DV9MM2",
+      "thread_id":"1796083410.407019",
+      "message_id":"1796107577.760219",
+      "status":"sent",
+      "receiver_ack":"not_confirmed_yet",
+      "reply_lookup":"Slack read blocked by provider/account-context error; this is not evidence that Genie failed to respond"
+    },
+    "weekly_thread_message_receipts": ["1796107536.927319","1796107558.428889","1796107649.481009"]
+  },
+  "next_action": "12/2 08:40 준비 예약에서 실제 최신 상태를 확인하고, 날짜별 controller 시작·종료 예약은 갱신 중인 controller 계약을 확인한 뒤 각 plan_id로 연결한다. 09:00 이후 실행을 시작한다."
 }
