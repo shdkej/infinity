@@ -303,11 +303,11 @@ lanes:
     task_name: 2026-12-01 하루 계획 실행
     status: active
     owner: SAM + 고딘(CMO) + 피오(PO) + Windows 지니
-    created_at: '2026-12-01T00:14:19.323Z'
+    created_at: '2026-12-01T00:47:43Z'
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    next_action: 10:15 KST 피오의 gemini 산출물·작은 개선/test 및 Windows 지니 화면/회신을 확인해 원장에 갱신한다. Windows 실행은 09:52 KST 종료로 관측됐지만 화면 결과는 아직 미회수다. 고딘 조사·내부 카피 검토와 SAM 공식 원문/업계 조사 기록 완료; 피오 개선 검증은 진행 중. 낮 종료 18:00 KST, 야간은 22:00–12/2 08:00 별도 창.
+    next_action: 10:15 KST 피오의 2트랙 산출물·작은 export 개선/test와 사용자 확인으로 접수된 Windows 지니 답변/화면 자료를 기존 경로에서 검수한다(재요청 금지). 원문 직접 열람은 provider/account-context 제한으로 미확인이지 지니 미응답은 아니다. 16:00–18:00 Goal 구체화, 18:00 낮 마감, 승인 야간 창 22:00–12/2 08:00, 08:00 종료, 08:10 검수는 night-control.json 및 기존 15분 heartbeat/goal controller 경로로 잇는다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
@@ -321,6 +321,9 @@ lanes:
       selected_action: approve
       selected_value: teamday:v1:20261201:r1:944ed2b5:approve
       approved_at: '2026-12-01T00:14:19.323Z'
+      recovery_recorded_at: '2026-12-01T00:47:43Z'
+      first_execution_started_at: '2026-12-01T09:37:56+09:00'
+      first_evidence_at: '2026-12-01T09:38:56+09:00'
       approver_id: U011JEXGV6J
       approval_source_message_id: '1796083410.407019'
       approval_source_thread_id: '1796083410.407019'
@@ -332,6 +335,16 @@ lanes:
       night_start_at: '2026-12-01T22:00:00+09:00'
       night_end_at: '2026-12-02T08:00:00+09:00'
       morning_review_at: '2026-12-02T08:10:00+09:00'
+      night_control: artifacts/team-day-plan-20261201/work/night-control.json
+      handoff_runs:
+        cmo: 890a0a87-efc3-49f6-a541-dd020d6e07da
+        po: f09a974f-c175-4c6a-9012-bee00a59f6d3
+        po_track_a: 21346bac-1e3c-43bb-bf11-a9e012454e10
+        po_track_b: c244b7c1-c994-48a9-afa5-c06f49bd02f5
+        windows_hermes: hermes:9e0bb9eab0f540f4a0088835
+      windows_request_receipt: '1796085664.471019'
+      windows_user_confirmed_response: true
+      windows_direct_reply_review: pending_provider_account_read_access
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019
       source_evidence: /home/ubuntu/.local/state/openclaw/backups/teamday-approval-recovery-20261201/native-approval-event.json
       dispatcher_excluded: true
