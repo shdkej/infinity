@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Check INTENTS.md lane consistency for dashboard/recap consumers."""
+"""Check canonical INTENTS.yaml parsing and lane consistency."""
 
 from __future__ import annotations
 
 import re
 import sys
 from pathlib import Path
-from intent_registry import ARCHIVE_DIR, load_registry, archive_entries
+import yaml
+from intent_registry import ARCHIVE_DIR, archive_entries
 
 
 CLOSED_RE = re.compile(
@@ -21,6 +22,32 @@ DATE_RE = re.compile(
     r"(\d{4}-\d{2}-\d{2}(?:[T\s](?:\d{2}:\d{2}(?::\d{2})?|\d{4}(?:\d{2})?)Z?)?)"
 )
 MONTHLY_ARCHIVE_LEDGER_RE = re.compile(r"^intents/archive/\d{4}-(?:0[1-9]|1[0-2])\.ya?ml$")
+
+
+class UniqueKeyLoader(yaml.SafeLoader):
+    """Reject ambiguous mappings, as the runtime heartbeat registry reader does."""
+
+
+class DuplicateYamlKeyError(yaml.constructor.ConstructorError):
+    """A diagnostic whose problem text contains only the duplicate key name."""
+
+
+def unique_mapping(loader, node, deep=False):
+    result = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if key in result:
+            raise DuplicateYamlKeyError(
+                "while checking a mapping",
+                node.start_mark,
+                f"duplicate_yaml_key: {key!r}",
+                key_node.start_mark,
+            )
+        result[key] = loader.construct_object(value_node, deep=deep)
+    return result
+
+
+UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
 
 
 def split_sections(text: str) -> dict[str, str]:
@@ -55,7 +82,15 @@ def date_key(value: str) -> tuple[int, int, int, int, int, int]:
 
 def main() -> int:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("INTENTS.yaml")
-    data = load_registry(path)
+    try:
+        data = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader) or {}
+    except yaml.YAMLError as exc:
+        # PyYAML's str(exc) includes source excerpts and may expose registry values.
+        reason = exc.problem if isinstance(exc, DuplicateYamlKeyError) else type(exc).__name__
+        mark = getattr(exc, "problem_mark", None)
+        location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+        print(f"{path}: invalid registry YAML: {reason}{location}", file=sys.stderr)
+        return 1
     errors: list[str] = []
 
     seen: set[str] = set()

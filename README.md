@@ -65,6 +65,8 @@ python3 scripts/validate_intent_trace.py --all
 python3 scripts/prepare_dispatch_cycle.py --repo . --json
 ```
 
+원장 검사는 YAML 중복 키를 오류로 처리하며, heartbeat가 읽는 정본에도 같은 엄격한 파싱 기준을 적용합니다.
+
 dispatcher 점검은 exit 0만 보지 말고 JSON의 `invalid_state`를 확인합니다. 로컬 접수 전 검증과 원격 확인 순서는 [접수 절차](heartbeat.md#2-inbox를-실행-가능한-요청으로-만든다)를 따릅니다.
 
 명령 실행은 `python3 scripts/command_runner.py plan.json`의 dry-run으로 검토합니다. 적용 명령과 실제 작업·알림 자동화는 [명령 실행](docs/command-execution.md)과 [Dispatcher 구현](docs/dispatcher-implementation.md)을 따릅니다. 코드 변경은 해당 `scripts/test_*.py`를 실행합니다.
