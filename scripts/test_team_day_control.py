@@ -60,7 +60,7 @@ class Gateway:
                 raise RuntimeError("goal already exists")
             goal_id = f"goal-{session['agentId']}"
             run_id = f"run-{session['agentId']}"
-            session.update(goal={"id": goal_id, "status": "active"},
+            session.update(goal={"id": goal_id, "status": "active", "objective": p["message"]},
                            hasActiveRun=True, activeRunIds=[run_id], status="running")
             receipt = {
                 "operationId": operation, "action": "start", "status": "started",
@@ -69,10 +69,37 @@ class Gateway:
             }
             self.operations[operation] = (p, receipt)
         elif method == "sessions.goal.update":
+            if p["action"] == "resume":
+                operation = p["operationId"]
+                if operation in self.operations:
+                    old, receipt = self.operations[operation]
+                    if p != old:
+                        raise AssertionError("same resume operation with changed payload")
+                    return copy.deepcopy(receipt)
+                if (p["sessionId"] != session["sessionId"] or
+                        p["goalId"] != session["goal"]["id"] or
+                        session["hasActiveRun"] or session["goal"]["status"] != "paused"):
+                    raise RuntimeError("resume admission rejected")
+                if len(p.get("note", "")) > 2000:
+                    raise AssertionError("native resume note limit exceeded")
+                run_id = f"resumed-run-{session['agentId']}"
+                session["goal"]["status"] = "active"
+                session["goal"]["lastStatusNote"] = p["note"]
+                session.update(hasActiveRun=True, activeRunIds=[run_id], status="running")
+                receipt = {"operationId": operation, "action": "resume", "status": "started",
+                           "sessionId": session["sessionId"], "goalId": session["goal"]["id"],
+                           "goal": copy.deepcopy(session["goal"]), "runId": run_id}
+                self.operations[operation] = (p, receipt)
+                if method in self.lose_once:
+                    self.lose_once.remove(method)
+                    raise TimeoutError("resume accepted, reply lost")
+                return copy.deepcopy(receipt)
             if p["sessionId"] != session["sessionId"] or p["goalId"] != session["goal"]["id"]:
                 raise RuntimeError("goal/session changed")
             self.assert_pause(p)
             session["goal"]["status"] = "paused"
+            session["goal"]["pausedAt"] = p["issuedAtMs"]
+            session["goal"]["lastStatusNote"] = p["note"]
             receipt = {"operationId": p["operationId"], "action": "pause",
                        "status": "updated", "sessionId": session["sessionId"],
                        "goalId": session["goal"]["id"], "goal": copy.deepcopy(session["goal"])}
@@ -123,9 +150,9 @@ class TeamDayControlTests(unittest.TestCase):
         self.write_plan()
         self.add_target("marketing")
 
-    def write_plan(self, status="active", approval="approved"):
+    def write_plan(self, status="active", approval="approved_day_and_night"):
         (self.repo / "INTENTS.yaml").write_text(
-            f"lanes:\n  active:\n  - id: team-day-plan-20261130\n"
+            f"lanes:\n  active:\n  - id: {self.document['plan_id']}\n"
             f"    status: {status}\n    daily_plan:\n      approval_status: {approval}\n"
             "      revision: r1\n", encoding="utf-8")
 
@@ -382,6 +409,360 @@ class TeamDayControlTests(unittest.TestCase):
         self.gateway.calls.clear()
         self.run_control("stop", now=END)
         self.assertFalse(self.gateway.sessions["agent:marketing:main"]["hasActiveRun"])
+
+    def prepare_next_day_resume(self):
+        self.start()
+        self.run_control("stop", now=END)
+        previous = next(self.state.glob("*.json"))
+        self.document.update(plan_id="team-day-plan-20261201",
+                             start_at=(START + timedelta(days=1)).isoformat(),
+                             end_at=(END + timedelta(days=1)).isoformat())
+        self.document["targets"][0].update(resume_goal_id="goal-marketing",
+                                             resume_receipt_file=str(previous))
+        self.state = self.repo / "next-day-state"
+        self.write_plan()
+        self.save()
+        self.gateway.calls.clear()
+        return previous
+
+    def test_daytime_only_approval_does_not_authorize_night_start(self):
+        self.write_plan(approval="approved_daytime")
+        result = self.run_control()
+        self.assertEqual(result["results"][0].get("reason"), "parent_not_approved_active")
+        self.assertFalse(self.gateway.mutations())
+
+    def test_explicit_next_day_resume_preserves_goal_and_owns_new_run_for_stop(self):
+        previous = self.prepare_next_day_resume()
+        old_bytes = previous.read_bytes()
+        result = self.run_control(now=START + timedelta(days=1))
+        self.assertEqual(result["results"][0]["status"], "resumed", result)
+        request = self.gateway.mutations()[0]
+        self.assertEqual(request[0], "sessions.goal.update")
+        self.assertEqual(request[1]["action"], "resume")
+        self.assertEqual(request[1]["goalId"], "goal-marketing")
+        self.assertIn(str(self.repo / "marketing-goal.json"), request[1]["note"])
+        receipt = json.loads(next(self.state.glob("*.json")).read_text())["start_receipt"]
+        self.assertEqual(receipt["goalId"], "goal-marketing")
+        self.assertEqual(receipt["runId"], "resumed-run-marketing")
+        self.gateway.calls.clear()
+        self.run_control("stop", now=END + timedelta(days=1))
+        self.assertEqual([p["runId"] for _, p in self.gateway.mutations("chat.abort")],
+                         ["resumed-run-marketing"])
+        self.assertEqual(previous.read_bytes(), old_bytes)
+
+    def test_resume_preview_is_read_only(self):
+        self.prepare_next_day_resume()
+        result = self.run_control(apply=False, now=START + timedelta(days=1))
+        self.assertEqual(result["results"][0]["status"], "planned", result)
+        self.assertFalse(self.gateway.mutations())
+        self.assertFalse(self.state.exists())
+
+    def test_resume_requires_both_explicit_fields_and_verified_controller_stop(self):
+        previous = self.prepare_next_day_resume()
+        original = json.loads(previous.read_text())
+        target = copy.deepcopy(self.document["targets"][0])
+        for scenario in ("no_goal_id", "no_receipt", "not_stopped", "wrong_session",
+                         "wrong_goal", "missing_pause", "unrelated_objective", "operator_stop"):
+            with self.subTest(scenario=scenario):
+                record = copy.deepcopy(original)
+                self.document["targets"][0] = copy.deepcopy(target)
+                if scenario == "no_goal_id":
+                    del self.document["targets"][0]["resume_goal_id"]
+                elif scenario == "no_receipt":
+                    del self.document["targets"][0]["resume_receipt_file"]
+                elif scenario == "not_stopped":
+                    record["stop_verified"]["stopped"] = False
+                elif scenario == "wrong_session":
+                    record["target"]["sessionId"] = "foreign-session"
+                elif scenario == "wrong_goal":
+                    record["start_receipt"]["goalId"] = "foreign-goal"
+                elif scenario == "missing_pause":
+                    del record["pause_receipt"]
+                elif scenario == "unrelated_objective":
+                    record["start_receipt"]["goal"]["objective"] = "Unrelated work"
+                else:
+                    self.gateway.sessions["agent:marketing:main"]["goal"]["pausedAt"] += 1
+                previous.write_text(json.dumps(record))
+                self.save()
+                result = self.run_control(now=START + timedelta(days=1))
+                self.assertNotEqual(result["results"][0]["status"], "resumed", result)
+                self.assertFalse(self.gateway.mutations(), result)
+
+    def test_resume_rejects_busy_foreign_nonpaused_and_exhausted_goals(self):
+        self.prepare_next_day_resume()
+        original = copy.deepcopy(self.gateway.sessions["agent:marketing:main"])
+        for scenario in ("busy", "foreign", "active", "complete", "blocked", "budget_limited",
+                         "usage_limited", "budget_reached"):
+            with self.subTest(scenario=scenario):
+                session = copy.deepcopy(original)
+                if scenario == "busy":
+                    session.update(hasActiveRun=True, activeRunIds=["other-run"])
+                elif scenario == "foreign":
+                    session["goal"]["id"] = "foreign-goal"
+                elif scenario == "budget_reached":
+                    session["goal"].update(tokenBudget=100, tokensUsed=100)
+                else:
+                    session["goal"]["status"] = scenario
+                self.gateway.sessions["agent:marketing:main"] = session
+                result = self.run_control(now=START + timedelta(days=1))
+                self.assertFalse(self.gateway.mutations(), result)
+
+    def test_resume_requires_same_purpose_and_current_input_contract(self):
+        self.prepare_next_day_resume()
+        path = self.repo / "marketing-goal.json"
+        goal = json.loads(path.read_text())
+        for field, value in (("objective", "Pursue an unrelated purpose"), ("success_criteria", [])):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(goal)
+                changed[field] = value
+                path.write_text(json.dumps(changed))
+                result = self.run_control(now=START + timedelta(days=1))
+                self.assertFalse(self.gateway.mutations(), result)
+
+    def test_resume_lost_reply_and_duplicate_replay_use_one_operation(self):
+        self.prepare_next_day_resume()
+        self.gateway.lose_once.add("sessions.goal.update")
+        result = self.run_control(now=START + timedelta(days=1))
+        self.assertEqual(result["results"][0]["status"], "resumed", result)
+        self.run_control(now=START + timedelta(days=1, minutes=1))
+        resumes = [p for _, p in self.gateway.mutations("sessions.goal.update")]
+        self.assertEqual(len(resumes), 2)
+        self.assertEqual(resumes[0], resumes[1])
+
+    def test_resume_cannot_start_when_expired_or_only_daytime_approved(self):
+        self.prepare_next_day_resume()
+        self.run_control(now=END + timedelta(days=1))
+        self.write_plan(approval="approved_daytime")
+        result = self.run_control(now=START + timedelta(days=1))
+        self.assertFalse(self.gateway.mutations(), result)
+
+    def test_verified_previous_deadline_cannot_stop_a_later_resume_of_same_goal(self):
+        old_document = copy.deepcopy(self.document)
+        old_state = self.state
+        self.prepare_next_day_resume()
+        self.run_control(now=START + timedelta(days=1))
+        self.document = old_document
+        self.state = old_state
+        self.save()
+        self.gateway.calls.clear()
+        result = self.run_control("stop", now=START + timedelta(days=1, minutes=1))
+        self.assertFalse(self.gateway.mutations(), result)
+        self.assertTrue(self.gateway.sessions["agent:marketing:main"]["hasActiveRun"])
+
+    def test_resume_receipt_can_continue_same_goal_for_a_third_date(self):
+        self.prepare_next_day_resume()
+        self.run_control(now=START + timedelta(days=1))
+        self.run_control("stop", now=END + timedelta(days=1))
+        previous = next(self.state.glob("*.json"))
+        self.document.update(plan_id="team-day-plan-20261202",
+                             start_at=(START + timedelta(days=2)).isoformat(),
+                             end_at=(END + timedelta(days=2)).isoformat())
+        self.document["targets"][0]["resume_receipt_file"] = str(previous)
+        self.state = self.repo / "third-day-state"
+        self.write_plan()
+        self.save()
+        self.gateway.calls.clear()
+        result = self.run_control(now=START + timedelta(days=2))
+        self.assertEqual(result["results"][0]["status"], "resumed", result)
+        self.assertEqual(result["results"][0]["goal_id"], "goal-marketing")
+
+    def test_resume_recovers_two_lost_replies_with_same_payload_on_later_invocation(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def lost_reply(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update":
+                raise TimeoutError("accepted but response lost")
+            return result
+
+        self.gateway = lost_reply
+        result = self.run_control(now=START + timedelta(days=1))
+        self.assertEqual(result["results"][0]["status"], "unconfirmed", result)
+        self.gateway = gateway
+        result = self.run_control(now=START + timedelta(days=1, minutes=1))
+        self.assertEqual(result["results"][0]["status"], "resumed", result)
+        requests = [p for _, p in gateway.mutations("sessions.goal.update")]
+        self.assertEqual(len(requests), 3)
+        self.assertTrue(all(p == requests[0] for p in requests))
+
+    def test_resume_unconfirmed_request_is_not_replayed_after_deadline(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def unavailable(method, params):
+            if method == "sessions.goal.update":
+                raise TimeoutError("unavailable before admission")
+            return gateway(method, params)
+
+        self.gateway = unavailable
+        self.run_control(now=START + timedelta(days=1))
+        self.gateway = gateway
+        result = self.run_control(now=END + timedelta(days=1))
+        self.assertFalse(gateway.mutations(), result)
+
+    def test_resume_retry_rechecks_operator_stop_before_every_submission(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+        submissions = []
+
+        def interrupted_before_admission(method, params):
+            if method == "sessions.goal.update":
+                submissions.append(copy.deepcopy(params))
+                gateway.sessions["agent:marketing:main"]["goal"].update(
+                    pausedAt=int((START + timedelta(days=1)).timestamp() * 1000),
+                    lastStatusNote="User explicitly stopped this work.")
+                raise TimeoutError("failed before native admission")
+            return gateway(method, params)
+
+        self.gateway = interrupted_before_admission
+        result = self.run_control(now=START + timedelta(days=1))
+        self.assertEqual(result["results"][0]["reason"], "resume_pause_changed", result)
+        self.assertEqual(len(submissions), 1)
+        self.gateway = gateway
+        result = self.run_control(now=START + timedelta(days=1, minutes=1))
+        self.assertEqual(result["results"][0]["reason"], "resume_pause_changed", result)
+        self.assertFalse(gateway.mutations())
+
+    def test_cached_resume_does_not_reactivate_changed_status_budget_or_objective(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def unavailable(method, params):
+            if method == "sessions.goal.update":
+                raise TimeoutError("failed before admission")
+            return gateway(method, params)
+
+        self.gateway = unavailable
+        self.run_control(now=START + timedelta(days=1))
+        self.gateway = gateway
+        original = copy.deepcopy(gateway.sessions["agent:marketing:main"])
+        for scenario in ("complete", "blocked", "budget_limited", "usage_limited", "active", "budget", "objective"):
+            with self.subTest(scenario=scenario):
+                session = copy.deepcopy(original)
+                if scenario == "budget":
+                    session["goal"].update(tokenBudget=100, tokensUsed=100)
+                elif scenario == "objective":
+                    session["goal"]["objective"] = "Changed purpose"
+                else:
+                    session["goal"]["status"] = scenario
+                gateway.sessions["agent:marketing:main"] = session
+                result = self.run_control(now=START + timedelta(days=1, minutes=1))
+                self.assertFalse(gateway.mutations(), result)
+
+    def test_deadline_recovers_lost_resume_ownership_without_replaying_or_faking_receipt(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def lost_reply(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update":
+                raise TimeoutError("accepted but response lost")
+            return result
+
+        self.gateway = lost_reply
+        self.run_control(now=START + timedelta(days=1))
+        self.gateway = gateway
+        gateway.calls.clear()
+        result = self.run_control("stop", now=END + timedelta(days=1))
+        self.assertEqual(result["results"][0]["status"], "stopped", result)
+        state = json.loads(next(self.state.glob("*.json")).read_text())
+        self.assertNotIn("start_receipt", state)
+        observed = state["observed_resume_ownership"]
+        self.assertEqual(observed["activeRunIds"], ["resumed-run-marketing"])
+        self.assertEqual(observed["operationId"], state["start_payload"]["operationId"])
+        self.assertEqual([p["action"] for _, p in gateway.mutations("sessions.goal.update")], ["pause"])
+        self.assertFalse(gateway.sessions["agent:marketing:main"]["hasActiveRun"])
+
+    def test_deadline_does_not_claim_another_actors_resume_after_lost_reply(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def lost_reply(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update":
+                raise TimeoutError("accepted but response lost")
+            return result
+
+        self.gateway = lost_reply
+        self.run_control(now=START + timedelta(days=1))
+        self.gateway = gateway
+        gateway.sessions["agent:marketing:main"]["goal"]["lastStatusNote"] = "Another operator resumed this Goal."
+        gateway.calls.clear()
+        result = self.run_control("stop", now=END + timedelta(days=1))
+        self.assertFalse(gateway.mutations(), result)
+        state = json.loads(next(self.state.glob("*.json")).read_text())
+        self.assertNotIn("observed_resume_ownership", state)
+
+    def test_recovered_ownership_rechecks_actor_change_before_retrying_stop(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def lost_resume_reply(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update":
+                raise TimeoutError("resume accepted but reply lost")
+            return result
+
+        self.gateway = lost_resume_reply
+        self.run_control(now=START + timedelta(days=1))
+
+        def pause_unavailable(method, params):
+            if method == "sessions.goal.update":
+                raise TimeoutError("pause not admitted")
+            return gateway(method, params)
+
+        self.gateway = pause_unavailable
+        self.run_control("stop", now=END + timedelta(days=1))
+        state = json.loads(next(self.state.glob("*.json")).read_text())
+        self.assertIn("observed_resume_ownership", state)
+        self.gateway = gateway
+        gateway.sessions["agent:marketing:main"]["goal"]["lastStatusNote"] = "Another operator took over."
+        gateway.calls.clear()
+        result = self.run_control("stop", now=END + timedelta(days=1, minutes=1))
+        self.assertEqual(result["results"][0]["reason"], "resume_ownership_changed", result)
+        self.assertFalse(gateway.mutations())
+
+    def test_third_date_inherits_verified_stop_after_lost_resume_replies(self):
+        self.prepare_next_day_resume()
+        gateway = self.gateway
+
+        def lost_reply(method, params):
+            result = gateway(method, params)
+            if method == "sessions.goal.update":
+                raise TimeoutError("resume accepted but response lost")
+            return result
+
+        self.gateway = lost_reply
+        self.run_control(now=START + timedelta(days=1))
+        self.gateway = gateway
+        self.run_control("stop", now=END + timedelta(days=1))
+        previous = next(self.state.glob("*.json"))
+        original = previous.read_bytes()
+        record = json.loads(original)
+        self.assertNotIn("start_receipt", record)
+        self.assertTrue(record["stop_verified"]["stopped"])
+        self.document.update(plan_id="team-day-plan-20261202",
+                             start_at=(START + timedelta(days=2)).isoformat(),
+                             end_at=(END + timedelta(days=2)).isoformat())
+        self.document["targets"][0]["resume_receipt_file"] = str(previous)
+        self.state = self.repo / "third-day-state"
+        self.write_plan()
+        self.save()
+        gateway.calls.clear()
+        # Observed ownership alone must not authorize a changed objective.
+        record["observed_resume_ownership"]["objective_sha256"] = "unverified"
+        previous.write_text(json.dumps(record))
+        result = self.run_control(now=START + timedelta(days=2))
+        self.assertEqual(result["results"][0]["reason"], "resume_ownership_unverified", result)
+        self.assertFalse(gateway.mutations())
+        previous.write_bytes(original)
+        result = self.run_control(now=START + timedelta(days=2))
+        self.assertEqual(result["results"][0]["status"], "resumed", result)
+        self.assertEqual(result["results"][0]["goal_id"], "goal-marketing")
+        self.run_control("stop", now=END + timedelta(days=2))
+        self.assertFalse(gateway.sessions["agent:marketing:main"]["hasActiveRun"])
+        self.assertEqual(previous.read_bytes(), original)
 
 
 if __name__ == "__main__":

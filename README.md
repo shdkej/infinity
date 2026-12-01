@@ -96,9 +96,19 @@ python3 scripts/team_day_control.py status --manifest /absolute/path/night-contr
 
 Manifest JSON은 `plan_id`, 시간대가 있는 `start_at`·`end_at`, `approval_source`, `enabled`, `targets`를 가집니다. 각 target은 `agent_id`, 기존 `session_key`·`session_id`, `goal_file`, `source_artifacts` 목록을 지정합니다. 파일 경로는 manifest 디렉터리 기준이며 절대경로도 가능합니다. Goal JSON의 `objective`, `success_criteria`, `scope`, `evidence`에는 비어 있지 않은 문자열 또는 문자열 목록을 씁니다. 목표나 근거 파일이 없으면 해당 항목만 `pending`이며 다른 준비된 업무는 진행합니다.
 
-시작은 현재 Infinity 부모가 `active`·승인 상태이고 manifest가 활성화된 시간 구간에서만 허용합니다. 미완료 Goal이나 실행 중인 세션은 덮어쓰지 않습니다. 전날 완료된 Goal은 같은 세션에서 새 목표로 교체할 수 있습니다. 시작 요청은 `deliver:false`로 보내며 채널 보고는 SAM이 담당합니다. 발행 요청과 Goal ID·세션 ID·run ID 영수증은 기본 `~/.local/state/openclaw/team-day/<plan_id>/`에 잠금과 원자적 쓰기, 파일 권한 `0600`으로 저장합니다. `--state-dir`로 검증 기록을 분리할 수 있습니다. 응답 유실은 같은 요청으로 최대 두 번 재시도하며, 종료 시각 이후에는 시작을 재전송하지 않습니다. 영수증이 불명확하면 소유 Goal을 추정해 중단하지 않습니다.
+시작은 현재 Infinity 부모가 `active`·승인 상태이고 manifest가 활성화된 시간 구간에서만 허용합니다. 야간 제어는 `approved`, `approved_night`, `approved_day_and_night`를 허용하며 낮 전용 `approved_daytime`은 거절합니다. 승인 원문의 실제 날짜·행동 범위는 SAM이 대조합니다. 미완료 Goal이나 실행 중인 세션은 덮어쓰지 않습니다. 전날 완료된 Goal은 같은 세션에서 새 목표로 교체할 수 있습니다. 시작 요청은 `deliver:false`로 보내며 채널 보고는 SAM이 담당합니다. 발행 요청과 Goal ID·세션 ID·run ID 영수증은 기본 `~/.local/state/openclaw/team-day/<plan_id>/`에 잠금과 원자적 쓰기, 파일 권한 `0600`으로 저장합니다. `--state-dir`로 검증 기록을 분리할 수 있습니다. 응답 유실은 같은 요청으로 최대 두 번 재시도하며, 종료 시각 이후에는 시작을 재전송하지 않습니다. 영수증이 불명확하면 소유 Goal을 추정해 중단하지 않습니다.
 
-종료는 저장된 Goal·세션이 일치할 때 pause 후 현재 실행 ID별 abort를 요청하고, 실행이 멈췄는지 다시 조회합니다. 완료 Goal과 다른 Goal은 건드리지 않습니다. 시작이 비활성화돼도 기존 Goal의 마감은 진행합니다. 이 스크립트는 예약·원장 Git 반영·보고 발송을 하지 않으므로 SAM의 기존 운영 예약이 시작·종료 호출과 결과 회수를 담당합니다. JSON 출력의 대상별 상태를 확인해야 하며 exit 0만으로 착수·종료를 판정하지 않습니다. 검증: `python3 -m unittest discover -s scripts -p test_team_day_control.py`.
+승인된 연속 일과에서 이전 controller의 마감으로 멈춘 **같은 Goal**을 이어갈 때만 당일 target에 `resume_goal_id`와 `resume_receipt_file`을 함께 지정합니다. `resume_receipt_file`은 이전 날짜의 private controller 상태 JSON 경로이며 manifest 기준 상대경로 또는 절대경로입니다. 날짜별 `plan_id`와 상태 디렉터리를 유지하고 이전 영수증은 수정하지 않습니다. 당일의 `goal_file`·`source_artifacts`도 필요합니다. 다음 조건이 모두 확인될 때 `start`가 새 Goal 생성 대신 재개합니다.
+
+- 이전 영수증의 정확한 Goal·세션, controller의 마감 pause 영수증과 `stop_verified.stopped:true`가 있으며, 종료 확인 시각이 당일 시작 이전입니다. 이전 날짜가 응답 유실로 `observed_resume_ownership`을 사용했다면 고유 operation·세션·목적 해시를 실제 pause 응답과 대조해 같은 방식으로 계승합니다. 관측 기록을 시작 RPC 영수증으로 바꾸지 않습니다.
+- 현재 Goal이 같은 목적의 `paused` 상태이고 이전 pause 시각·이유가 그대로입니다. 사용자에 의한 다른 중지, 무관 Goal, 실행 중 세션, 완료·차단·사용한도 상태, 도달했거나 확인할 수 없는 토큰 예산은 자동 재개하지 않습니다.
+- 당일 계약의 `objective`가 기존 controller가 만든 Goal의 원래 목적과 같고 나머지 완료 기준·범위·근거와 입력 파일이 준비되어 있습니다. 목적 변경은 이 재개 경로로 처리하지 않습니다.
+
+설치본의 공개 재개 RPC는 `sessions.goal.update`의 `action:resume`입니다. 정확한 `sessionId`·`goalId`, 날짜별 `operationId`·`issuedAtMs`, 당일 계약과 근거 경로를 담은 최대 2,000자 `note`를 보냅니다. note에는 고유 operation ID와 함께 기존 Goal에 보존된 과거 종료시각을 당일 승인 창으로 대체하고 목적·범위는 유지하거나 좁히라는 지시를 넣습니다. 서버는 내부 chat admission을 통해 같은 Goal을 이어가며 `deliver:false`를 적용합니다. `session-goal-resume`는 내부 transcript intent이고 공개 `chat.send` 입력에는 지원되지 않습니다. 재개 응답의 **같은 Goal ID와 새로운 run ID**를 당일 `start_receipt`로 저장하므로 당일 종료 제어가 이어집니다.
+
+유실 응답은 저장된 동일 RPC·요청으로 회수하며 **모든 재시도 직전** 현재 중지 출처·목적·계약·예산을 다시 검사합니다. 이미 접수된 active Goal은 정확한 고유 native note가 일치할 때만 같은 operation 응답을 회수합니다. 기한 이후에는 재개를 재전송하지 않습니다. 재개 응답이 끝내 유실됐으면 이전 controller의 소유 근거와 같은 세션·Goal·목적, 고유 native note, 현재 실행 ID를 대조해 `observed_resume_ownership`에 관측 근거를 별도로 저장한 뒤 마감 pause/abort를 수행합니다. 실제 `start_receipt`를 만들어 내지 않으며 다른 운영자의 재개·note 변경은 거절합니다. 이 복구는 기존 Goal 재개에만 적용하고 새 Goal 시작의 유실 영수증을 추정하지 않습니다. 계약 검사와 native schema 호환은 mock·오프라인으로 검증했으며 실제 런타임 재개 성공을 뜻하지 않습니다. native resume API에는 목적 revision의 원자적 비교 인자가 없으므로 재개 전후에 다른 운영자가 같은 Goal을 수정하지 않도록 SAM이 조정합니다.
+
+종료는 저장된 Goal·세션이 일치할 때 pause 후 현재 실행 ID별 abort를 요청하고, 실행이 멈췄는지 다시 조회합니다. 종료가 이미 검증된 날짜의 재호출은 `already_stopped`로 끝내므로 이후 날짜에 재개한 같은 Goal을 멈추지 않습니다. 완료 Goal과 다른 Goal은 건드리지 않습니다. 시작이 비활성화돼도 기존 Goal의 마감은 진행합니다. 이 스크립트는 예약·원장 Git 반영·보고 발송을 하지 않으므로 SAM의 기존 운영 예약이 시작·종료 호출과 결과 회수를 담당합니다. JSON 출력의 대상별 상태(`started`·`resumed`·`pending`·`blocked` 등)를 확인해야 하며 exit 0만으로 착수·종료를 판정하지 않습니다. 검증: `python3 -m unittest discover -s scripts -p test_team_day_control.py`.
 
 ## 알려진 한계
 

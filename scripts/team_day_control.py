@@ -129,7 +129,7 @@ def parent_ready(repo_root, plan_id):
         return False
     approvals = records[0].get("approval_status", [])
     return len(approvals) == 1 and approvals[0] in {
-        "approved", "approved_daytime", "approved_night", "approved_day_and_night"}
+        "approved", "approved_night", "approved_day_and_night"}
 
 
 def content(value):
@@ -191,6 +191,107 @@ def identity(target):
             "sessionId": target["session_id"]}
 
 
+def resume_payload(target, manifest, base, session, now, operation, *, admitted=False):
+    """Only continue the exact Goal paused by a previous controller deadline."""
+    goal_id, source = target.get("resume_goal_id"), target.get("resume_receipt_file")
+    if not isinstance(goal_id, str) or not goal_id or not isinstance(source, str) or not source:
+        raise ControlError("resume_contract_incomplete")
+    path = base / source
+    if path.is_symlink():
+        raise ControlError("resume_receipt_symlink")
+    try:
+        previous = read_json(path)
+    except (OSError, ValueError):
+        raise ControlError("resume_receipt_invalid") from None
+    goal = current_goal(session)
+    receipt = previous.get("start_receipt") or {}
+    pause = previous.get("pause_payload") or {}
+    paused = previous.get("pause_receipt") or {}
+    stopped = previous.get("stop_verified") or {}
+    ownership = receipt
+    original = (receipt.get("goal") or {}).get("objective")
+    ownership_verified = bool(receipt.get("runId"))
+    if not receipt:
+        # A deadline may have recovered ownership by native observation after
+        # both resume replies were lost. Its real pause receipt and observed
+        # objective hash can carry that same Goal into the following day.
+        ownership = previous.get("observed_resume_ownership") or {}
+        pending = previous.get("start_payload") or {}
+        original = (paused.get("goal") or {}).get("objective")
+        old_operation = "teamday-resume-" + hashlib.sha256(
+            (str(previous.get("plan_id", "")) + "\0" + target["session_key"] + "\0" + target["session_id"]).encode()).hexdigest()
+        runs = ownership.get("activeRunIds")
+        ownership_verified = (
+            previous.get("start_method") == "sessions.goal.update" and
+            pending.get("action") == "resume" and pending.get("goalId") == goal_id and
+            ownership.get("operationId") == pending.get("operationId") == old_operation and
+            str(pending.get("note", "")).startswith("Resume operation: " + old_operation + ".\n") and
+            all(ownership.get(key) == pending.get(key) == value for key, value in identity(target).items()) and
+            isinstance(runs, list) and all(isinstance(run, str) and run for run in runs) and
+            isinstance(original, str) and ownership.get("objective_sha256") == hashlib.sha256(original.encode()).hexdigest() and
+            bool(ownership.get("observed_at")) and bool(stopped.get("at")) and
+            parse_time(ownership["observed_at"]) <= parse_time(stopped["at"]))
+    if (not previous.get("plan_id") or previous["plan_id"] == manifest["plan_id"] or
+            previous.get("target") != identity(target) or ownership.get("sessionId") != target["session_id"] or
+            ownership.get("goalId") != goal_id or not ownership_verified or
+            stopped.get("stopped") is not True or not stopped.get("at") or
+            parse_time(stopped["at"]) > parse_time(manifest["start_at"]) or
+            any(pause.get(key) != value for key, value in identity(target).items()) or
+            pause.get("goalId") != goal_id or pause.get("action") != "pause" or
+            not pause.get("operationId") or
+            not str(pause.get("note", "")).startswith("User-specified daily work deadline reached: ") or
+            paused.get("sessionId") != target["session_id"] or paused.get("goalId") != goal_id or
+            paused.get("action") != "pause" or
+            paused.get("operationId") != pause.get("operationId") or
+            (paused.get("goal") or {}).get("status") != "paused"):
+        raise ControlError("resume_ownership_unverified")
+    if goal.get("id") != goal_id:
+        raise ControlError("resume_goal_changed")
+    contract = read_json(base / target["goal_file"])
+    objective = content(contract.get("objective"))
+    if (not isinstance(original, str) or original != goal.get("objective") or
+            not original.startswith(objective + "\n\nsuccess_criteria:\n\n")):
+        raise ControlError("resume_objective_changed")
+    # Native sessions.goal.update resumes through normal chat admission and
+    # returns the same Goal ID and a new run ID. The public chat.send schema
+    # accepts session-goal-start only; session-goal-resume is an internal intent.
+    operation_id = "teamday-resume-" + operation
+    note = ("Resume operation: " + operation_id + ".\n"
+            "The prior scheduled end in the retained Goal is historical; this approved window replaces it. "
+            "Keep its objective and scope unchanged except for narrower limits in today's contract. Read " +
+            str((base / target["goal_file"]).resolve()) + " and its source artifacts before work:\n" +
+            "\n".join(str((base / source).resolve()) for source in target["source_artifacts"]) +
+            "\nScheduled end: " + manifest["end_at"] + ". The operator controls the stop.")
+    if len(note) > 2000:
+        raise ControlError("resume_note_too_long")
+    if goal.get("status") == "paused":
+        if (not goal.get("pausedAt") or goal["pausedAt"] != (paused.get("goal") or {}).get("pausedAt") or
+                goal.get("lastStatusNote") != pause["note"]):
+            raise ControlError("resume_pause_changed")
+        budget, used = goal.get("tokenBudget"), goal.get("tokensUsed")
+        if budget is not None and (not isinstance(budget, (int, float)) or
+                                   not isinstance(used, (int, float)) or used >= budget):
+            raise ControlError("resume_budget_unverified_or_reached")
+        if active(session):
+            raise ControlError("session_busy")
+    elif not (admitted and goal.get("status") == "active" and goal.get("lastStatusNote") == note):
+        raise ControlError("resume_goal_not_paused")
+    return {**identity(target), "goalId": goal_id, "action": "resume",
+            "operationId": operation_id,
+            "issuedAtMs": int(now.timestamp() * 1000), "note": note}
+
+
+def check_pending_resume(target, manifest, base, session, payload):
+    """Revalidate before every replay, or identify an admitted lost-reply run."""
+    goal_message(target, manifest, base)
+    operation = hashlib.sha256((manifest["plan_id"] + "\0" + target["session_key"] + "\0" + target["session_id"]).encode()).hexdigest()
+    checked = resume_payload(target, manifest, base, session,
+                             datetime.fromtimestamp(payload["issuedAtMs"] / 1000, timezone.utc),
+                             operation, admitted=True)
+    if checked != payload:
+        raise ControlError("resume_request_changed")
+
+
 def process_target(target, manifest, base, state_path, action, apply, rpc, now, repo_root, start_guard):
     if (not isinstance(target.get("agent_id"), str) or
             target.get("session_key") != "agent:" + target["agent_id"] + ":main" or
@@ -213,13 +314,15 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
         if not parse_time(manifest["start_at"]) <= now < parse_time(manifest["end_at"]):
             return {"status": "pending", "reason": "outside_start_window"}
         payload = state.get("start_payload")
+        method = state.get("start_method", "chat.send")
         if not payload:
             try:
                 message = goal_message(target, manifest, base)
             except ControlError as exc:
                 return {"status": "pending", "reason": str(exc)}
             session = describe(rpc, target)
-            if current_goal(session) and current_goal(session).get("status") != "complete":
+            resuming = "resume_goal_id" in target or "resume_receipt_file" in target
+            if not resuming and current_goal(session) and current_goal(session).get("status") != "complete":
                 return {"status": "blocked", "reason": "existing_goal"}
             if active(session):
                 return {"status": "blocked", "reason": "session_busy"}
@@ -233,31 +336,85 @@ def process_target(target, manifest, base, state_path, action, apply, rpc, now, 
                        "intent": {"kind": "session-goal-start", "version": 1,
                                   "issuedAtMs": int(now.timestamp() * 1000)},
                        "idempotencyKey": "teamday-start-" + operation}
+            if resuming:
+                payload = resume_payload(target, manifest, base, session, now, operation)
+                method = "sessions.goal.update"
             if not apply:
-                return {"status": "planned", "operation_id": payload["idempotencyKey"]}
-            state = {"plan_id": manifest["plan_id"], "target": identity(target), "start_payload": payload}
+                return {"status": "planned", "operation_id": payload.get("idempotencyKey", payload.get("operationId"))}
+            state = {"plan_id": manifest["plan_id"], "target": identity(target),
+                     "start_payload": payload, "start_method": method}
             atomic_save(state_path, state)
         elif not apply:
             return {"status": "pending", "reason": "start_receipt_unconfirmed"}
         else:
             # A lost response may already have created a Goal. Replay the exact
             # request to recover its durable receipt, never infer ownership.
-            describe(rpc, target)
-        response = retry_rpc(rpc, "chat.send", payload, lambda: start_guard(target))
+            session = describe(rpc, target)
+            if method == "sessions.goal.update" and current_goal(session).get("id") != payload.get("goalId"):
+                raise ControlError("resume_goal_changed")
+        if method not in {"chat.send", "sessions.goal.update"} or (
+                method == "sessions.goal.update" and payload.get("action") != "resume"):
+            raise ControlError("start_receipt_invalid_method")
+        def before_submission():
+            start_guard(target)
+            if method == "sessions.goal.update":
+                check_pending_resume(target, manifest, base, describe(rpc, target), payload)
+                start_guard(target)
+        response = retry_rpc(rpc, method, payload, before_submission)
         if (response.get("sessionId") != target["session_id"] or
-                response.get("operationId") != payload["idempotencyKey"] or
+                response.get("operationId") != payload.get("idempotencyKey", payload.get("operationId")) or
+                (method == "sessions.goal.update" and (response.get("goalId") != payload["goalId"] or
+                                                       response.get("action") != "resume")) or
                 not response.get("goalId") or not response.get("runId")):
             return {"status": "unconfirmed", "reason": "start_receipt_incomplete"}
         state["start_receipt"] = response
         atomic_save(state_path, state)
-        return {"status": "started", "goal_id": response["goalId"], "run_id": response["runId"]}
+        return {"status": "resumed" if method == "sessions.goal.update" else "started",
+                "goal_id": response["goalId"], "run_id": response["runId"]}
 
     session = describe(rpc, target)
     goal = current_goal(session)
+    observed_ownership = state.get("observed_resume_ownership")
     if action == "status":
         return {"status": "observed", "goal_status": goal.get("status"),
-                "has_active_run": active(session), "owned": bool(receipt and goal.get("id") == receipt.get("goalId")),
+                "has_active_run": active(session),
+                "owned": bool((receipt or observed_ownership) and goal.get("id") == (receipt or observed_ownership).get("goalId")),
+                "ownership_observed": bool(observed_ownership),
                 "receipt_present": bool(receipt)}
+    # A previous day's completed stop must not stop the same Goal after a
+    # later day's explicitly authorized resume transferred control.
+    if (state.get("stop_verified") or {}).get("stopped") is True:
+        return {"status": "already_stopped", "goal_id": receipt.get("goalId") if receipt else None}
+    if not receipt and observed_ownership:
+        resume = state.get("start_payload") or {}
+        own_pause = state.get("pause_payload") or {}
+        objective_hash = hashlib.sha256(str(goal.get("objective", "")).encode()).hexdigest()
+        if (observed_ownership.get("operationId") != resume.get("operationId") or
+                observed_ownership.get("objective_sha256") != objective_hash or
+                (goal.get("status") != "complete" and not (
+                    (goal.get("status") == "active" and goal.get("lastStatusNote") == resume.get("note")) or
+                    (goal.get("status") == "paused" and own_pause.get("goalId") == goal.get("id") and
+                     goal.get("lastStatusNote") == own_pause.get("note"))))):
+            raise ControlError("resume_ownership_changed")
+        receipt = observed_ownership
+    if (not receipt and state.get("start_method") == "sessions.goal.update" and
+            now >= parse_time(manifest["end_at"])):
+        payload = state.get("start_payload") or {}
+        check_pending_resume(target, manifest, base, session, payload)
+        runs = session.get("activeRunIds")
+        if (goal.get("status") != "active" or goal.get("lastStatusNote") != payload.get("note") or
+                not isinstance(runs, list) or any(not isinstance(run, str) or not run for run in runs) or
+                (active(session) and not runs)):
+            raise ControlError("resume_ownership_unconfirmed")
+        receipt = {**identity(target), "goalId": goal["id"], "operationId": payload["operationId"],
+                   "observed_at": now.isoformat(), "activeRunIds": runs,
+                   "objective_sha256": hashlib.sha256(goal["objective"].encode()).hexdigest(),
+                   "source_receipt_file": target["resume_receipt_file"]}
+        # This is an observation of the unique native operation marker, never a
+        # fabricated RPC receipt. Do not resend resume after the deadline.
+        state["observed_resume_ownership"] = receipt
+        if apply:
+            atomic_save(state_path, state)
     if not receipt:
         return {"status": "pending", "reason": "no_owned_goal_receipt"}
     if goal.get("id") != receipt.get("goalId"):
