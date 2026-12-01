@@ -651,6 +651,9 @@ lanes:
         start_receipts_present: false
         user_report_receipt: '1796123874.035099'
         user_report_sent_at: '2026-12-01T20:17:54+09:00'
+        latest_user_report_receipt: '1796124051.849139'
+        latest_user_report_sent_at: '2026-12-01T20:20:51+09:00'
+        final_contract_commit: cef4c8b701638270a076761cf96cfe93fd3903ca
       night_execution_status: approved_contracts_ready_pending_2200_controller_start
       dispatcher_excluded: true
   latest_cycle:
