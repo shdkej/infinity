@@ -58,13 +58,14 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(plan["invalid_state"])
         self.assertEqual(plan["handoff_candidates"][0]["intent_id"], "research-1")
 
-    def test_no_deadline_exploratory_intent_routes_to_terminal_closeout(self):
+    def test_no_deadline_exploratory_intent_remains_resumable_without_replenishment(self):
         text = "## Inbox\n\n## Active\n" + block(
             "research-1", "active", "- research_mode: exploratory_research\n"
         ) + "\n## Waiting\n\n## Archive\n"
         plan = prepare.build_plan(text, "fixture", Path(tempfile.mkdtemp()))
         self.assertFalse(plan["expansion_candidates"])
-        self.assertEqual([item["intent_id"] for item in plan["terminalization_candidates"]], ["research-1"])
+        self.assertFalse(plan["terminalization_candidates"])
+        self.assertEqual([item["intent_id"] for item in plan["resume_candidates"]], ["research-1"])
         self.assertEqual([item["intent_id"] for item in plan["handoff_candidates"]], ["research-1"])
 
     def test_no_deadline_missing_plan_routes_to_closeout_not_leaf_repair(self):
@@ -73,6 +74,14 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(plan["missing_plan_repair_candidates"])
         self.assertEqual(plan["terminalization_candidates"][0]["task_state"]["state"], "no_deadline_missing_plan")
         self.assertEqual(plan["handoff_candidates"][0]["intent_id"], "work-1")
+
+    def test_dispatcher_excluded_active_parent_is_not_handed_off(self):
+        text = "## Inbox\n\n## Active\n" + block("team-day", "active", "- dispatcher_excluded: true\n") + "\n## Waiting\n\n## Archive\n"
+        plan = prepare.build_plan(text, "fixture", Path(tempfile.mkdtemp()))
+        self.assertEqual(plan["counts"]["active"], 1)
+        self.assertFalse(plan["handoff_candidates"])
+        self.assertFalse(plan["terminalization_candidates"])
+        self.assertFalse(plan["dispatch_required"])
 
     def test_deadline_active_card_with_observability_fields_is_valid(self):
         extra = "".join([

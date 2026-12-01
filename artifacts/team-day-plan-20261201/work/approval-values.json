@@ -7,14 +7,23 @@
     "revise": "teamday:v1:20261201:r1:944ed2b5:revise",
     "skip": "teamday:v1:20261201:r1:944ed2b5:skip"
   },
-  "status": "sent_pending",
+  "status": "approved",
   "created_at": "2026-12-01T00:03:00Z",
   "timezone": "Asia/Seoul",
   "day_start_at": "2026-12-01T09:00:00+09:00",
-  "day_end_at": "2026-12-02T08:00:00+09:00",
-  "coordinator_session_key": "agent:main:main",
+  "day_end_at": "2026-12-01T18:00:00+09:00",
+  "coordinator_session_key": "agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019",
   "thread_id": "1796083410.407019",
   "message_id": "1796083410.407019",
-  "selected_action": null,
-  "sent_at": "2026-12-01T00:03:30.407Z"
+  "selected_action": "approve",
+  "sent_at": "2026-12-01T00:03:30.407Z",
+  "selected_value": "teamday:v1:20261201:r1:944ed2b5:approve",
+  "approver_id": "U011JEXGV6J",
+  "approved_at": "2026-12-01T00:14:19.323Z",
+  "approval_source": "native block_action recovery",
+  "approval_source_message_id": "1796083410.407019",
+  "approval_source_thread_id": "1796083410.407019",
+  "night_start_at": "2026-12-01T22:00:00+09:00",
+  "night_end_at": "2026-12-02T08:00:00+09:00",
+  "review_at": "2026-12-02T08:10:00+09:00"
 }

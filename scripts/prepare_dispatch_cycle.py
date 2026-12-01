@@ -312,6 +312,11 @@ def build_plan(text: str, sha: str, repo: Path) -> dict[str, Any]:
     reference = dt.datetime.now(dt.timezone.utc)
     live, resume, plan_activation, missing_plan_repair, timebox_reassessment, dependency_blocked, terminalization, waiting_closeout, expansion = [], [], [], [], [], [], [], [], []
     for entry in active:
+        if entry["fields"].get("dispatcher_excluded", "").strip().lower() == "true":
+            # SAM-coordinated parent plans stay observable in the registry but
+            # are handed off through their saved coordinator, not the general
+            # Pio dispatcher. Keep them out of every automatic candidate lane.
+            continue
         deadline = intent_deadline(entry)
         if deadline is not None and reference >= deadline:
             item = {"intent_id": entry["id"], "title": entry["title"], "evidence": fresh_trace(entry["id"], repo, reference, sha), "task_state": {"state": "deadline_reached", "deadline": deadline.isoformat()}}
