@@ -217,3 +217,11 @@
 - 피오 조사 초점: 검증된 JSON export 변경의 기본 브랜치 반영과 변경 버전 재확인; 이미 수집한 화면 자료에서 제품 자체의 원문 이동 실패 또는 시점/대상 혼동 결함이 재현되는지 확인하고, 확인되면 작은 수정·회귀/브라우저 검증. 미배포이며 외부 공개 행동은 금지.
 - 16:00–18:00 두 실행자는 오늘의 근거를 `night-goals/marketing.json`, `night-goals/genie.json`의 `objective`, `success_criteria`, `scope`, `evidence`에 정리한다. 완료된 Goal은 재실행하지 않고, 목표 미완료만 기존 담당 세션·제어 경로로 22:00에 잇는다. 08:00 종료, 08:10 검수는 유지한다.
 - 운영 cron 설정은 root가 예약 영수증을 별도 전달할 예정이므로 SAM은 중복 편집하지 않는다.
+
+### 사용자 승인 및 피오 변경의 main 배포 검수 (15:15–15:31 KST)
+
+- 사용자는 원문 Slack 스레드에서 “메인에 올려도 돼”라고 답했다. 이는 main push가 자동 배포를 일으키고 다른 브랜치도 공개된다는 점을 명시한 질문에 대한 응답으로, 기존 네 파일 JSON export 변경의 main 반영·정상 배포를 승인한다. 범위 확장 승인은 아니다.
+- 격리 worktree의 네 파일 diff는 `README.md`, `dist/app.js`, `scripts/verify-browser.cjs`, `qa/verification.json`뿐이며 31 insertions/6 deletions이다. JSON export가 `sourceLabel`, `observedAtKst`, `evidenceStatus`를 보존하고, 없는 값은 생략한다. `npm run check`, `CHROME_PATH=/opt/google/chrome/chrome npm test`(unit·browser·scene·launch·GA4·Meta), `git diff --check` 모두 통과했다. 기존 로컬 테스트에서 단일/복수/빈 목록 및 누락 메타데이터 동작을 확인했다.
+- 보호 규칙·rulesets 조회 결과 없음. 변경은 승인된 격리 worktree에서 commit `0f721f4383815d982f0ffe64c6a189c7728d5f9c`으로 `shdkej/space` `main`에 push했고, `origin/main`과 해당 HEAD가 일치한다. GitHub Actions run [46590227490](https://github.com/shdkej/space/actions/runs/46590227490)은 `success`; policycock dist S3 동기화와 CloudFront 무효화가 완료됐다.
+- 라이브 `https://policy.minimalcollector.com/`에서 초기 화면·정책 상세를 확인했다. 분석 동의는 거부한 상태로 테스트했으며, 상세 화면은 출처명·관측 시각과 “최신성·현재 효력·신청 가능성은 확인되지 않았다”는 경계를 표시했다. 관심 정책 저장 후 export 버튼이 활성화되는 것도 확인했다. 배포된 `/app.js` SHA-256 `eb753848ea5fdfaa024edc7c378444d25b3edc36208eb1a6d6363b87e51ef015`가 commit 파일과 일치한다. 브라우저 자동화 도구가 다운로드 버튼 클릭/Blob 본문 직접 회수 중 오류를 내어 라이브 다운로드 결과 파일 자체는 직접 검사하지 못했으나, 동일 배포 파일의 해시 일치와 해당 기능의 통과한 브라우저 테스트를 확인했다.
+- C/A: 변경 범위와 의도한 배포는 완료·검증됨. 고객 수요·이해도 효과는 미검증이며 추가 고객 실험은 하지 않았다. 기존 16:00 review에서 CMO의 3개 추가 원문과 이번 개선을 함께 판단한다. 밤 Goal은 기존 승인 계획의 목표·입력·완료/중단·검수 조건을 실제 증거로 구체화하되, 근거가 부족하면 억지로 만들지 않는다. Windows Genie 별도 실행은 실제 execution ID와 보존 결과/receipt가 연결될 때까지 미검증·대기로 유지하고 WSL 증거와 혼합하지 않는다. 전체 일과 종료로 간주하지 않는다.
