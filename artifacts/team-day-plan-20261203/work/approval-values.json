@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "plan_id": "team-day-plan-20261203",
+  "parent_plan_id": "team-week-focus-20261202-06",
+  "status": "approved_direct_period_instruction",
+  "approval_source": {
+    "kind": "direct_codex_user_instruction",
+    "date": "2026-12-01",
+    "slack_button_event": false,
+    "source_thread_id": null,
+    "coordinator_thread_id": "1796107649.481009"
+  },
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "day_start_at": "2026-12-03T09:00:00+09:00",
+  "day_close_at": "2026-12-03T18:00:00+09:00",
+  "night_window": {
+    "start_at": "2026-12-03T22:00:00+09:00",
+    "end_at": "2026-12-04T08:00:00+09:00",
+    "review_at": "2026-12-04T08:10:00+09:00"
+  },
+  "allowed_scope": [
+    "주간 focus에서 정의한 무료 조사 및 내부 작성",
+    "_archivenoh 지정 계정의 정상 유기 게시·맥락 맞는 답글·측정",
+    "해당 날짜의 night-control 범위"
+  ],
+  "excluded": [
+    "새 비용",
+    "광고",
+    "대량DM",
+    "다른 계정",
+    "권한 확대",
+    "고객 접촉",
+    "미승인 배포",
+    "기존 중지된 Threads 실험/guard/세션의 재개"
+  ],
+  "closed_or_user_stopped": "승인/enabled 재활성화 금지",
+  "late_09_after_18": "새 낮 업무 시작 금지",
+  "targets": [
+    "agent:marketing:main",
+    "agent:genie:main",
+    "Windows Genie U0CHX8QA7S8 in existing #desk thread"
+  ],
+  "night_control": "night-control.json",
+  "controller_state": "runtime receipt will be recorded after actual start/stop; do not invent future execution receipt",
+  "night_control_jobs": [
+    {
+      "id": "2fb23c1e-ea3c-4855-bfaf-bc6fd9368787",
+      "name": "night-start",
+      "at": "2026-12-03T22:00:00+09:00",
+      "enabled": true,
+      "delete_after_run": true,
+      "native_verified": true,
+      "verification": "openclaw automation get after create; exact manifest path and command bound"
+    },
+    {
+      "id": "b539f67c-f82f-4154-b072-bf627fc7d5ba",
+      "name": "night-stop",
+      "at": "2026-12-04T08:00:00+09:00",
+      "enabled": true,
+      "delete_after_run": true,
+      "native_verified": true,
+      "verification": "openclaw automation get after create"
+    }
+  ],
+  "remote_executor": {
+    "name": "Windows Genie",
+    "handoff_message_id": "1796108500.422729",
+    "thread_id": "1796083410.407019",
+    "expected_end_at": "2026-12-04T08:00:00+09:00",
+    "reply_lookup": "unconfirmed provider/account-context error is not a nonresponse"
+  }
+}

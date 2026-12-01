@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "plan_id": "team-day-plan-20261205",
+  "enabled": true,
+  "approval_source": {
+    "kind": "direct_codex_user_instruction",
+    "date": "2026-12-01",
+    "source_note": "사용자의 직접 Codex 지시. Slack 버튼 이벤트가 아니다.",
+    "scope": "2026-12-02~06 KST 기간 목표, 무료 조사, 지정 계정의 승인된 유기 실행, 같은 범위의 날짜별 밤 창.",
+    "preserves": "새 비용·광고·대량 DM·다른 계정·권한 확대·고객 접촉·미승인 배포 금지; 기존 중지된 Threads 실행 재개 금지.",
+    "approval_status": "approved_day_and_night",
+    "source_thread_id": null,
+    "coordinator_thread_id": "1796107649.481009"
+  },
+  "start_at": "2026-12-05T22:00:00+09:00",
+  "end_at": "2026-12-06T08:00:00+09:00",
+  "review_at": "2026-12-06T08:10:00+09:00",
+  "day_close_at": "2026-12-05T18:00:00+09:00",
+  "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
+  "coordinator": {
+    "session_key": "agent:main:slack:channel:c0ce0dv9mm2:thread:1796107649.481009",
+    "slack_channel": "C0CE0DV9MM2",
+    "slack_thread": "1796107649.481009"
+  },
+  "targets": [
+    {
+      "agent_id": "marketing",
+      "session_key": "agent:marketing:main",
+      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "goal_file": "night-goals/marketing.json",
+      "source_artifacts": [
+        "plan.md",
+        "../../team-week-focus-20261202-06/work/plan.md",
+        "../../team-week-focus-20261202-06/work/focus.json",
+        "night-goals/marketing.json"
+      ]
+    },
+    {
+      "agent_id": "genie",
+      "session_key": "agent:genie:main",
+      "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
+      "goal_file": "night-goals/genie.json",
+      "source_artifacts": [
+        "plan.md",
+        "../../team-week-focus-20261202-06/work/plan.md",
+        "../../team-week-focus-20261202-06/work/focus.json",
+        "night-goals/genie.json"
+      ]
+    }
+  ],
+  "remote_executor": {
+    "name": "Windows Genie",
+    "user_id": "U0CHX8QA7S8",
+    "channel": "C0CE0DV9MM2",
+    "thread": "1796083410.407019",
+    "control_path": "기존 Windows route_hermes_task.py → guarded_task.py --end-at 경로. 서버 controller 종료는 Windows 작업 종료 증거가 아님.",
+    "expected_end_at": "2026-12-06T08:00:00+09:00",
+    "handoff_message_id": "1796107577.760219",
+    "reply_status": "lookup_unconfirmed_provider_account_context_error_not_nonresponse"
+  },
+  "scheduled_jobs": [
+    {
+      "id": "8764de9a-e9c9-480d-8cc8-139914ae869e",
+      "name": "night-start",
+      "at": "2026-12-05T22:00:00+09:00",
+      "enabled": true,
+      "delete_after_run": true,
+      "native_verified": true,
+      "verification": "openclaw automation get after create; exact manifest path and command bound"
+    },
+    {
+      "id": "11936f12-2d49-4a03-a759-a5a86f3f0ce6",
+      "name": "night-stop",
+      "at": "2026-12-06T08:00:00+09:00",
+      "enabled": true,
+      "delete_after_run": true,
+      "native_verified": true,
+      "verification": "openclaw automation get after create"
+    }
+  ],
+  "scheduling_state": "native_schedule_receipts_verified",
+  "lifecycle_guards": {
+    "after_week_end": "2026-12-06T23:59:00+09:00: results and stop verification only; never reactivate approval/enabled or start new work",
+    "latest_stop_state": "old Threads experiment remains stopped; do not resume",
+    "late_09_after_18": "do not start daytime work",
+    "closed_or_user_stopped": "do not restart"
+  },
+  "next_day_resume_binding": "For dates after 12/2, before any resume, bind exact resume_goal_id and resume_receipt_file from previous day’s verified private controller receipt. Never invent these fields or resume another/stopped Goal."
+}

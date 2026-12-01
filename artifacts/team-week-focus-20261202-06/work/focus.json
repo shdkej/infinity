@@ -3,13 +3,32 @@
   "id": "team-week-focus-20261202-06",
   "status": "active",
   "timezone": "Asia/Seoul",
-  "period": {"start": "2026-12-02", "end": "2026-12-06", "inclusive": true},
+  "period": {
+    "start": "2026-12-02",
+    "end": "2026-12-06",
+    "inclusive": true
+  },
   "approval_source": {
     "kind": "direct_codex_user_instruction",
     "source_note": "2026-12-01 사용자 직접 지시. Slack 버튼 이벤트가 아님.",
     "instruction_summary": "12/2부터 일요일까지 세 역할 목표에 집중하고 적극적으로 추진한다."
   },
   "priority_switch_at": "2026-12-02T09:00:00+09:00",
+  "daily_intent_activation": {
+    "future_lane": "Waiting",
+    "waiting_reason": "approved_scheduled_start",
+    "owner": "SAM",
+    "activation_times": {
+      "2026-12-02": "2026-12-02T09:00:00+09:00",
+      "2026-12-03": "2026-12-03T09:00:00+09:00",
+      "2026-12-04": "2026-12-04T09:00:00+09:00",
+      "2026-12-05": "2026-12-05T09:00:00+09:00",
+      "2026-12-06": "2026-12-06T09:00:00+09:00"
+    },
+    "activation_path": "해당 날짜 09:00 KST에 기존 SAM 전용 분기가 최신 중지·종료·승인 상태를 확인하고 그 날짜만 Active로 전환한다.",
+    "general_dispatcher_auto_retry": false,
+    "approval_value": "approved_direct_period_instruction"
+  },
   "today": "12/1 기존 업무와 22:00–12/2 08:00 예약 유지. 준비·인계·수신 확인만 한다.",
   "goals": [
     {
@@ -24,71 +43,311 @@
     {
       "owner": "고딘 CMO",
       "goal": "2016년부터 현재까지 마케팅 역사로 현시대 베스트프랙티스 플레이북 완성",
-      "daily_outputs": ["12/2 2016–19 당시 기록·사례·반례", "12/3 2020–22 당시 기록·사례·반례", "12/4 2023–현재 당시 기록·사례·반례", "12/5 현재 적용 조건을 연결한 초안", "12/6 18:00 최종본·원문 출처·실행 체크리스트"],
-      "required_fields": ["현재 적용 조건", "실행 절차", "측정 지표", "실패 조건"],
+      "daily_outputs": [
+        "12/2 2016–19 당시 기록·사례·반례",
+        "12/3 2020–22 당시 기록·사례·반례",
+        "12/4 2023–현재 당시 기록·사례·반례",
+        "12/5 현재 적용 조건을 연결한 초안",
+        "12/6 18:00 최종본·원문 출처·실행 체크리스트"
+      ],
+      "required_fields": [
+        "현재 적용 조건",
+        "실행 절차",
+        "측정 지표",
+        "실패 조건"
+      ],
       "boundary": "무료 공개 조사와 내부 작성만. 고객 접촉·게시·광고·새 비용 금지."
     },
     {
       "owner": "피오 PO",
       "goal": "전날(KST) 최초 공개/사용 가능했던 정성 있는 신규 앱 10개씩, 12/1–5 총 50개 목표",
-      "daily_dates": ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"],
-      "required_fields": ["공식 출시일", "원래 시간대", "고객 문제", "실제 확인 흐름", "완성도", "단점", "선정 이유"],
-      "exclusions": ["단순 업데이트", "오래된 앱 재홍보", "날짜 미확인", "중복"],
+      "daily_dates": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "required_fields": [
+        "공식 출시일",
+        "원래 시간대",
+        "고객 문제",
+        "실제 확인 흐름",
+        "완성도",
+        "단점",
+        "선정 이유"
+      ],
+      "exclusions": [
+        "단순 업데이트",
+        "오래된 앱 재홍보",
+        "날짜 미확인",
+        "중복"
+      ],
       "boundary": "후보 부족 시 새 출처·인접 분야 탐색. 수량 조작 금지. gemini-deep-research 실제 시험과 스킬 열람을 구분."
     }
   ],
   "daily_outputs": [
-    {"date":"2026-12-02","godin":"2016–19 조사","pio":"12/1 앱 10개","genie":"계정 확인·기준값·3회 루프"},
-    {"date":"2026-12-03","godin":"2020–22 조사","pio":"12/2 앱 10개","genie":"게시·대화·측정·다음 수정"},
-    {"date":"2026-12-04","godin":"2023–현재 조사","pio":"12/3 앱 10개","genie":"게시·대화·측정·다음 수정"},
-    {"date":"2026-12-05","godin":"플레이북 초안","pio":"12/4 앱 10개","genie":"게시·대화·측정·다음 수정"},
-    {"date":"2026-12-06","godin":"18:00 최종본","pio":"12/5 앱 10개·전체 검수","genie":"증가분 집계·23:59 전 종료"}
+    {
+      "date": "2026-12-02",
+      "godin": "2016–19 조사",
+      "pio": "12/1 앱 10개",
+      "genie": "계정 확인·기준값·3회 루프"
+    },
+    {
+      "date": "2026-12-03",
+      "godin": "2020–22 조사",
+      "pio": "12/2 앱 10개",
+      "genie": "게시·대화·측정·다음 수정"
+    },
+    {
+      "date": "2026-12-04",
+      "godin": "2023–현재 조사",
+      "pio": "12/3 앱 10개",
+      "genie": "게시·대화·측정·다음 수정"
+    },
+    {
+      "date": "2026-12-05",
+      "godin": "플레이북 초안",
+      "pio": "12/4 앱 10개",
+      "genie": "게시·대화·측정·다음 수정"
+    },
+    {
+      "date": "2026-12-06",
+      "godin": "18:00 최종본",
+      "pio": "12/5 앱 10개·전체 검수",
+      "genie": "증가분 집계·23:59 전 종료"
+    }
   ],
-  "deadlines": {"godin_final":"2026-12-06T18:00:00+09:00","weekly_closeout":"2026-12-06T23:55:00+09:00","all_new_execution_stop":"2026-12-06T23:59:00+09:00"},
+  "deadlines": {
+    "godin_final": "2026-12-06T18:00:00+09:00",
+    "weekly_closeout": "2026-12-06T23:55:00+09:00",
+    "all_new_execution_stop": "2026-12-06T23:59:00+09:00"
+  },
   "root_owned_schedule_receipts": [
-    {"id":"fb289d5c-265b-4d62-b8b4-642e2cd87292","at":"2026-12-02T08:40:00+09:00","purpose":"주간 준비"},
-    {"id":"21e84b11-645f-47db-8602-eac4dfbcab78","at":"매일 09:00 KST, 12/2–6 한정 분기","purpose":"기존 제안 예약 갱신·같은 범위 재승인 없음"},
-    {"id":"fffaa4bf-4e16-4395-b33f-018e1f10c137","at":"2026-12-06T16:00:00+09:00","purpose":"고딘 플레이북 준비 점검"},
-    {"id":"c123defc-7904-4d70-baf7-497aae9c445b","at":"2026-12-06T18:00:00+09:00","purpose":"고딘 최종 납품"},
-    {"id":"9515134f-223a-40ce-89f7-8fa3a27014c7","at":"2026-12-06T23:55:00+09:00","purpose":"주간 결과 회수"}
+    {
+      "id": "fb289d5c-265b-4d62-b8b4-642e2cd87292",
+      "at": "2026-12-02T08:40:00+09:00",
+      "purpose": "주간 준비"
+    },
+    {
+      "id": "21e84b11-645f-47db-8602-eac4dfbcab78",
+      "at": "매일 09:00 KST, 12/2–6 한정 분기",
+      "purpose": "기존 제안 예약 갱신·같은 범위 재승인 없음"
+    },
+    {
+      "id": "fffaa4bf-4e16-4395-b33f-018e1f10c137",
+      "at": "2026-12-06T16:00:00+09:00",
+      "purpose": "고딘 플레이북 준비 점검"
+    },
+    {
+      "id": "c123defc-7904-4d70-baf7-497aae9c445b",
+      "at": "2026-12-06T18:00:00+09:00",
+      "purpose": "고딘 최종 납품"
+    },
+    {
+      "id": "9515134f-223a-40ce-89f7-8fa3a27014c7",
+      "at": "2026-12-06T23:55:00+09:00",
+      "purpose": "주간 결과 회수"
+    }
   ],
   "date_plans": [
-    {"date":"2026-12-02","plan_id":"team-day-plan-20261202","path":"artifacts/team-day-plan-20261202/work/plan.md"},
-    {"date":"2026-12-03","plan_id":"team-day-plan-20261203","path":"artifacts/team-day-plan-20261203/work/plan.md"},
-    {"date":"2026-12-04","plan_id":"team-day-plan-20261204","path":"artifacts/team-day-plan-20261204/work/plan.md"},
-    {"date":"2026-12-05","plan_id":"team-day-plan-20261205","path":"artifacts/team-day-plan-20261205/work/plan.md"},
-    {"date":"2026-12-06","plan_id":"team-day-plan-20261206","path":"artifacts/team-day-plan-20261206/work/plan.md"}
+    {
+      "date": "2026-12-02",
+      "plan_id": "team-day-plan-20261202",
+      "path": "artifacts/team-day-plan-20261202/work/plan.md"
+    },
+    {
+      "date": "2026-12-03",
+      "plan_id": "team-day-plan-20261203",
+      "path": "artifacts/team-day-plan-20261203/work/plan.md"
+    },
+    {
+      "date": "2026-12-04",
+      "plan_id": "team-day-plan-20261204",
+      "path": "artifacts/team-day-plan-20261204/work/plan.md"
+    },
+    {
+      "date": "2026-12-05",
+      "plan_id": "team-day-plan-20261205",
+      "path": "artifacts/team-day-plan-20261205/work/plan.md"
+    },
+    {
+      "date": "2026-12-06",
+      "plan_id": "team-day-plan-20261206",
+      "path": "artifacts/team-day-plan-20261206/work/plan.md"
+    }
   ],
-  "latest_stop_state": {"previous_intent":"threads-conversation-20261128-01","state":"stopped_by_user","auto_resume":false,"note":"기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."},
-  "lifecycle_guards": {"after_2026-12-06T23:59:00+09:00":"결과 회수만; 승인/enabled 재활성화 및 새 실행 금지","late_09_after_18":"새 낮 업무 시작 금지","closed_or_user_stopped":"승인/enabled 재활성화 금지"},
+  "latest_stop_state": {
+    "previous_intent": "threads-conversation-20261128-01",
+    "state": "stopped_by_user",
+    "auto_resume": false,
+    "note": "기존 정지 실험/guard/세션은 재개하지 않는다. 이 주간 지시는 별도 승인 실행이다."
+  },
+  "lifecycle_guards": {
+    "after_2026-12-06T23:59:00+09:00": "결과 회수만; 승인/enabled 재활성화 및 새 실행 금지",
+    "late_09_after_18": "새 낮 업무 시작 금지",
+    "closed_or_user_stopped": "승인/enabled 재활성화 금지"
+  },
   "weekly_coordinator_thread": {
-    "channel":"C0CE0DV9MM2",
-    "thread_id":"1796107649.481009",
-    "created_as":"new top-level weekly thread",
-    "message_delivery":"sent"
+    "channel": "C0CE0DV9MM2",
+    "thread_id": "1796107649.481009",
+    "created_as": "new top-level weekly thread",
+    "message_delivery": "sent"
   },
   "handoffs": {
     "marketing": {
-      "session":"agent:marketing:main",
-      "run_id":"338ac726-8955-48c3-af53-d57867aa8add",
-      "status":"received",
-      "reply":"오늘은 조사하지 않고 12/2 09:00 KST부터 시작 준비"
+      "session": "agent:marketing:main",
+      "run_id": "338ac726-8955-48c3-af53-d57867aa8add",
+      "status": "received",
+      "reply": "오늘은 조사하지 않고 12/2 09:00 KST부터 시작 준비"
     },
     "genie_po": {
-      "session":"agent:genie:main",
-      "run_id":"90fc5a26-26b4-4a88-863e-5baa2c066207",
-      "status":"received",
-      "reply":"12/2 09:00 전 조사·Gemini API 실행 없음; 신규 앱 날짜/품질 기준 수신"
+      "session": "agent:genie:main",
+      "run_id": "90fc5a26-26b4-4a88-863e-5baa2c066207",
+      "status": "received",
+      "reply": "12/2 09:00 전 조사·Gemini API 실행 없음; 신규 앱 날짜/품질 기준 수신"
     },
     "windows_genie": {
-      "channel":"C0CE0DV9MM2",
-      "thread_id":"1796083410.407019",
-      "message_id":"1796107577.760219",
-      "status":"sent",
-      "receiver_ack":"not_confirmed_yet",
-      "reply_lookup":"Slack read blocked by provider/account-context error; this is not evidence that Genie failed to respond"
+      "channel": "C0CE0DV9MM2",
+      "thread_id": "1796083410.407019",
+      "message_id": "1796108500.422729",
+      "status": "sent",
+      "receiver_ack": "not_confirmed_by_read_path",
+      "reply_lookup": "Delegated Slack read returned requires current provider and account context; reply remains unconfirmed, not classified as nonresponse; preparation continues.",
+      "termination_control": "existing Windows guarded_task.py --end-at; must be verified separately from server stop",
+      "expected_remote_end_at": "2026-12-06T23:59:00+09:00",
+      "send_receipt": {
+        "message_id": "1796108500.422729",
+        "delivery_status": "sent",
+        "thread_id": "1796083410.407019"
+      }
     },
-    "weekly_thread_message_receipts": ["1796107536.927319","1796107558.428889","1796107649.481009"]
+    "weekly_thread_message_receipts": [
+      "1796107536.927319",
+      "1796107558.428889",
+      "1796107649.481009"
+    ]
   },
-  "next_action": "12/2 08:40 준비 예약에서 실제 최신 상태를 확인하고, 날짜별 controller 시작·종료 예약은 갱신 중인 controller 계약을 확인한 뒤 각 plan_id로 연결한다. 09:00 이후 실행을 시작한다."
+  "next_action": "12/2 08:40 준비 예약에서 실제 최신 상태를 확인하고, 날짜별 controller 시작·종료 예약은 갱신 중인 controller 계약을 확인한 뒤 각 plan_id로 연결한다. 09:00 이후 실행을 시작한다.",
+  "daily_control_manifests": [
+    {
+      "date": "2026-12-02",
+      "plan_id": "team-day-plan-20261202",
+      "approval_ledger": "artifacts/team-day-plan-20261202/work/approval-values.json",
+      "night_control": "artifacts/team-day-plan-20261202/work/night-control.json"
+    },
+    {
+      "date": "2026-12-03",
+      "plan_id": "team-day-plan-20261203",
+      "approval_ledger": "artifacts/team-day-plan-20261203/work/approval-values.json",
+      "night_control": "artifacts/team-day-plan-20261203/work/night-control.json"
+    },
+    {
+      "date": "2026-12-04",
+      "plan_id": "team-day-plan-20261204",
+      "approval_ledger": "artifacts/team-day-plan-20261204/work/approval-values.json",
+      "night_control": "artifacts/team-day-plan-20261204/work/night-control.json"
+    },
+    {
+      "date": "2026-12-05",
+      "plan_id": "team-day-plan-20261205",
+      "approval_ledger": "artifacts/team-day-plan-20261205/work/approval-values.json",
+      "night_control": "artifacts/team-day-plan-20261205/work/night-control.json"
+    },
+    {
+      "date": "2026-12-06",
+      "plan_id": "team-day-plan-20261206",
+      "approval_ledger": "artifacts/team-day-plan-20261206/work/approval-values.json",
+      "night_control": "artifacts/team-day-plan-20261206/work/night-control.json"
+    }
+  ],
+  "root_schedule_receipts_verified": {
+    "source": "/home/ubuntu/.local/state/openclaw/backups/team-week-focus-20261202-06/schedule-receipts.json and matching *-after.json native records",
+    "jobs": [
+      {
+        "id": "fb289d5c-265b-4d62-b8b4-642e2cd87292",
+        "at": "2026-12-02T08:40:00+09:00",
+        "purpose": "one-time preparation",
+        "native_after": "team-week-focus-20261202-06-kickoff-preparation-after.json"
+      },
+      {
+        "id": "21e84b11-645f-47db-8602-eac4dfbcab78",
+        "at": "09:00 KST daily, 2026-12-02..06 date-limited branch",
+        "purpose": "existing proposal schedule; not duplicated",
+        "native_after": "proposal-after.json"
+      },
+      {
+        "id": "fffaa4bf-4e16-4395-b33f-018e1f10c137",
+        "at": "2026-12-06T16:00:00+09:00",
+        "purpose": "playbook readiness",
+        "native_after": "team-week-focus-20261202-06-playbook-readiness-after.json"
+      },
+      {
+        "id": "c123defc-7904-4d70-baf7-497aae9c445b",
+        "at": "2026-12-06T18:00:00+09:00",
+        "purpose": "Godin final delivery",
+        "native_after": "team-week-focus-20261202-06-playbook-delivery-after.json"
+      },
+      {
+        "id": "9515134f-223a-40ce-89f7-8fa3a27014c7",
+        "at": "2026-12-06T23:55:00+09:00",
+        "purpose": "weekly closeout",
+        "native_after": "team-week-focus-20261202-06-weekly-closeout-after.json"
+      },
+      {
+        "id": "3c27144c-e2ca-4912-aa8f-09d3f4542cfc",
+        "at": "2026-12-06T23:59:00+09:00",
+        "purpose": "Sunday hard stop; command points to Sunday manifest",
+        "native_after": "team-day-plan-20261206-night-stop-after.json"
+      }
+    ],
+    "verification": "IDs, enabled=true, deleteAfterRun=true, saved schedule times and payloads matched native after-records; no root job recreated."
+  },
+  "sam_date_specific_schedules": [
+    {
+      "date": "2026-12-02",
+      "plan_id": "team-day-plan-20261202",
+      "night_start_id": "ced0bdbf-dc63-4c92-88f6-d51bc338bd31",
+      "night_start_at": "2026-12-02T22:00:00+09:00",
+      "night_stop_id": "dcb4fbb7-c569-484e-96d8-d63dcea4fa0b",
+      "night_stop_at": "2026-12-03T08:00:00+09:00",
+      "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
+    },
+    {
+      "date": "2026-12-03",
+      "plan_id": "team-day-plan-20261203",
+      "night_start_id": "2fb23c1e-ea3c-4855-bfaf-bc6fd9368787",
+      "night_start_at": "2026-12-03T22:00:00+09:00",
+      "night_stop_id": "b539f67c-f82f-4154-b072-bf627fc7d5ba",
+      "night_stop_at": "2026-12-04T08:00:00+09:00",
+      "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
+    },
+    {
+      "date": "2026-12-04",
+      "plan_id": "team-day-plan-20261204",
+      "night_start_id": "86f3fa81-acc7-45ac-900b-055a0015fa3c",
+      "night_start_at": "2026-12-04T22:00:00+09:00",
+      "night_stop_id": "1a9afb01-1fa5-4c2f-9152-6c3a707f1224",
+      "night_stop_at": "2026-12-05T08:00:00+09:00",
+      "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
+    },
+    {
+      "date": "2026-12-05",
+      "plan_id": "team-day-plan-20261205",
+      "night_start_id": "8764de9a-e9c9-480d-8cc8-139914ae869e",
+      "night_start_at": "2026-12-05T22:00:00+09:00",
+      "night_stop_id": "11936f12-2d49-4a03-a759-a5a86f3f0ce6",
+      "night_stop_at": "2026-12-06T08:00:00+09:00",
+      "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
+    },
+    {
+      "date": "2026-12-06",
+      "plan_id": "team-day-plan-20261206",
+      "night_start_id": "f73626b4-6cab-4c83-a543-be73aa45d8a7",
+      "night_start_at": "2026-12-06T22:00:00+09:00",
+      "night_stop_id": "3c27144c-e2ca-4912-aa8f-09d3f4542cfc",
+      "night_stop_at": "2026-12-06T23:59:00+09:00",
+      "verified": "saved enabled one-time job; Sunday stop sourced from root private native after-record"
+    }
+  ]
 }

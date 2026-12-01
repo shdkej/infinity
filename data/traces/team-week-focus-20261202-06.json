@@ -94,6 +94,83 @@
         "logs/agent-wiki-query.md"
       ],
       "note": "root가 만든 08:40 준비, 09시 날짜한정 분기, 일요일 16:00/18:00/23:55 예약의 실제 ID·시각을 native after-record와 대조해 주간 원장에 연결했다. 고딘/피오 기존 main이 내일 09시 시작 준비를 직접 확인했다. Windows 지니에는 기존 #desk 스레드로 인계했고 Slack 전송 영수증은 존재하나 회신 본문 읽기는 provider/account-context 오류로 확인하지 못했다. 새 주간 회수용 최상위 스레드 ID 1796107649.481009를 기록했다."
+    },
+    {
+      "type": "execution",
+      "at": "2026-12-01T07:10:44Z",
+      "context_pack": "intents/context/team-week-focus-20261202-06.json",
+      "evidence_paths": [
+        "artifacts/team-week-focus-20261202-06/work/plan.md",
+        "artifacts/team-week-focus-20261202-06/work/focus.json",
+        "INTENTS.yaml",
+        "artifacts/team-day-plan-20261202/work/approval-values.json",
+        "artifacts/team-day-plan-20261203/work/approval-values.json",
+        "artifacts/team-day-plan-20261204/work/approval-values.json",
+        "artifacts/team-day-plan-20261205/work/approval-values.json",
+        "artifacts/team-day-plan-20261206/work/approval-values.json",
+        "artifacts/team-day-plan-20261202/work/night-control.json",
+        "artifacts/team-day-plan-20261203/work/night-control.json",
+        "artifacts/team-day-plan-20261204/work/night-control.json",
+        "artifacts/team-day-plan-20261205/work/night-control.json",
+        "artifacts/team-day-plan-20261206/work/night-control.json",
+        "artifacts/team-day-plan-20261202/work/plan.md",
+        "artifacts/team-day-plan-20261203/work/plan.md",
+        "artifacts/team-day-plan-20261204/work/plan.md",
+        "artifacts/team-day-plan-20261205/work/plan.md",
+        "artifacts/team-day-plan-20261206/work/plan.md",
+        "artifacts/team-week-focus-20261202-06/work/task-plan.json",
+        "artifacts/team-week-focus-20261202-06/work/task-plan.md"
+      ],
+      "operational_receipts": {
+        "root_schedules": "private schedule-receipts.json, proposal-after.json, and 5 one-shot *-after.json records; native IDs/times/payloads/enabled were checked",
+        "sam_schedules": [
+          {
+            "date": "2026-12-02",
+            "start": "ced0bdbf-dc63-4c92-88f6-d51bc338bd31",
+            "stop": "dcb4fbb7-c569-484e-96d8-d63dcea4fa0b"
+          },
+          {
+            "date": "2026-12-03",
+            "start": "2fb23c1e-ea3c-4855-bfaf-bc6fd9368787",
+            "stop": "b539f67c-f82f-4154-b072-bf627fc7d5ba"
+          },
+          {
+            "date": "2026-12-04",
+            "start": "86f3fa81-acc7-45ac-900b-055a0015fa3c",
+            "stop": "1a9afb01-1fa5-4c2f-9152-6c3a707f1224"
+          },
+          {
+            "date": "2026-12-05",
+            "start": "8764de9a-e9c9-480d-8cc8-139914ae869e",
+            "stop": "11936f12-2d49-4a03-a759-a5a86f3f0ce6"
+          },
+          {
+            "date": "2026-12-06",
+            "start": "f73626b4-6cab-4c83-a543-be73aa45d8a7",
+            "stop": "3c27144c-e2ca-4912-aa8f-09d3f4542cfc"
+          }
+        ],
+        "windows_genie_handoff": {
+          "message_id": "1796108500.422729",
+          "delivery": "sent",
+          "reply_read": "blocked by provider/account-context; not interpreted as no reply"
+        }
+      },
+      "note": "최종 준비 연결: 주간 승인 원문은 기존 trace의 direct Codex raw value로 보존. 날짜별 5개 승인 ledger/night-control 준비 후 12/2–5 start/stop과 12/6 start는 기존 main 세션에 연결했고, Sunday stop ID는 root private native after-record의 payload와 일치함을 확인. root-owned schedules는 재생성하지 않음. 고딘·피오 수신 확인은 기존 main run receipts 그대로 사용. 목표 조사는 12/2 09:00 전 미시작; Windows Genie 회신 조회는 미확인으로 유지. 날짜별 5개 Intent를 기존 승인값을 유지한 Waiting/approved_scheduled_start로 두고 notification route를 기존 #desk 채널로 연결했다. 09:00 KST 활성화는 기존 SAM 전용 분기로 제한하고 일반 dispatcher 자동 재시도는 사용하지 않는다. controller 검증·게시 완료를 반영했으며 실제 시작/종료 영수증만 런타임 실행 후 기록한다.",
+      "searches": [
+        "12/2–6 날짜별 Intent의 notification_channel/notification_target, lane 상태, 승인 보존 및 SAM 전용 활성화 경로",
+        "prepare_dispatch_cycle.py의 MAX_ACTIVE 영향과 일반 dispatcher 자동 재시도 방지 조건"
+      ],
+      "wiki_pages": [
+        "agent-wiki/content/docs/outputs/Integration/Marketing.mdx",
+        "agent-wiki/content/docs/outputs/Meta/MinimalCollection/index.mdx",
+        "agent-wiki/content/docs/outputs/Human/Balance.mdx",
+        "agent-wiki/content/docs/outputs/Idea/Travel.mdx",
+        "agent-wiki/content/docs/outputs/Health/Physical.mdx"
+      ],
+      "operational_log_sections": [
+        "logs/agent-wiki-query.md"
+      ]
     }
   ],
   "artifacts": [],

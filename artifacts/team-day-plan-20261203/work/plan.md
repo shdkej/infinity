@@ -17,3 +17,15 @@
 
 ## 실제 기록
 담당자 수신, 실행 근거, 산출물, 밤 예약 및 원격 지니 종료 영수증은 실제 확인 뒤 기록합니다.
+
+## 승인 원문 및 날짜별 제어 연결
+- 승인 출처: 사용자 Codex 직접 지시(2026-12-01); Slack 버튼 이벤트 아님.
+- 날짜별 승인 원장: `approval-values.json`; 밤 제어: `night-control.json` (plan_id `team-day-plan-20261203`).
+- 기존 담당 세션: 고딘 `agent:marketing:main`, 피오 `agent:genie:main`; 각 날짜의 실제 실행/종료 영수증만 사후 기록합니다.
+- Windows 지니 종료는 기존 `guarded_task.py --end-at` 경로로 별도 확인합니다. 서버 stop은 Windows 종료 증거가 아닙니다.
+
+## 실제 날짜별 제어 예약
+- 밤 시작: `2fb23c1e-ea3c-4855-bfaf-bc6fd9368787` — 2026-12-03T22:00:00+09:00 KST. 기존 controller를 이 날짜 manifest로 실행합니다.
+- 밤 종료: `b539f67c-f82f-4154-b072-bf627fc7d5ba` — 2026-12-04T08:00:00+09:00 KST. SAM one-shot; 실제 Goal/session만 중지하고 결과를 재조회합니다.
+- 두 예약은 활성·일회성으로 저장됐고, 시작/종료 실행 영수증은 실제 실행 후에만 기록합니다.
+- Windows 지니는 별도 기존 `guarded_task.py --end-at` 제어 대상입니다. 서버 종료 예약은 원격 종료 증거가 아닙니다. 인계 메시지 `1796108500.422729`; 회신 본문 조회가 막히면 미확인으로 유지합니다.
