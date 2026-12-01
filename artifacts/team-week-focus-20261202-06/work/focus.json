@@ -382,10 +382,21 @@
   "preflight_followup": {
     "owner": "SAM -> existing Windows Genie",
     "task": "Repair the existing permitted Ego/browser connection and verify _archivenoh before public actions; preserve account, permissions and other active sessions",
-    "status": "handoff_due",
-    "evidence": "SAM-recorded 12/1 15:53 preparation report",
-    "next_check": "2026-12-02T08:40:00+09:00",
-    "independent_work": "Godin and Pio proceed independently"
+    "status": "account_verified; no public action taken",
+    "evidence": {
+      "owner": "Windows Genie, existing session",
+      "received_at_kst": "2026-12-01T16:26:00+09:00",
+      "command": "/home/sam/.local/bin/ego-browser nodejs",
+      "connection_result": "returned numeric 1",
+      "account_check": "Threads account screen showed _archivenoh and the '프로필 편집' button",
+      "scope": "checked once; no post or reply; Ego update notice was not acted on",
+      "source": "Genie's reply in the existing #desk thread"
+    },
+    "next_check": "2026-12-02T09:00:00+09:00",
+    "before_public_action_check": "2026-12-02T09:00:00+09:00",
+    "next_check_owner": "Windows Genie",
+    "independent_work": "Godin and Pio proceed independently",
+    "remote_stop_control": "Sunday 23:59 KST remains a separate guarded_task.py --end-at control; this account-verification receipt does not verify that control"
   },
   "night_schedule_verification": {
     "result": "10 one-time direct command start/stop jobs verified against native registry",
