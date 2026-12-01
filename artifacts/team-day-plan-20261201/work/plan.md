@@ -52,6 +52,13 @@
 - 고딘은 이 결과를 기존 `agent:main:main` 조정 세션에 알렸고 전달은 `queued`, `runStarted:false`여서 아직 수신 후속을 완료로 보지 않는다. 기존 09:45 heartbeat 정상 종료는 사용자/root가 관측한 상태로 기록한다. 별개의 run-phase clear는 receipt의 기존 토큰이 registry `unavailable`을 반환해 확인되지 않았으므로 정상 종료와 혼동하지 않는다.
 - 시간 연결은 기존 승인 그대로 유지: 현재 낮 업무는 18:00 KST 종료, 16:00–18:00에 기존 담당자가 승인된 밤 Goal을 구체화, 22:00–12/2 08:00 야간 실행 창, 08:10 검수. 동일 업무 재요청·새 cron 추가는 하지 않는다. 사용자 원문 스레드 보고 receipt `1796088066.670679` (12/1 10:21 KST).
 
+### 10:24 KST CMO 내부 카피 개선안 검수
+
+- 고딘의 기존 `agent:marketing:main` 후속 run `8e70b473-d452-4c86-952d-4258d383eb2e`가 오전 결과물에 내부 카피 초안 개선을 추가했다. 보고서 `outputs/managed/2026-12-01/teamday-cmo/customer-problem-and-alternatives.md` SHA-256 `0ba695b547fd742bd5567da24a9d5653cb75f2e56751f6eabe8971b1a441d4ba`, receipt `outputs/managed/2026-12-01/teamday-cmo/receipt.md` SHA-256 `258248813e0701a2afd9224bb77353c8abc07a51abd06aa0ea998578be463ccf`; SAM이 실제 파일과 `.managed-output.json`의 해시 일치를 대조했다.
+- **Before:** 현 기능 카피 “관심 있는 정책을 살펴보고 저장해 두세요.” — 탐색·저장만 설명하며 출처별 기록/시점 문제는 언급하지 않음. **After A:** 현 기능 문구는 기능 근거를 넘지 않으므로 변경 없이 유지. **After B (미구현·게시 금지 내부 검토안):** “자료마다 기준과 기록 시점이 다를 수 있어요. 출처별로 적힌 내용과 시점을 나눠 보여드리고, 현재 적용 여부는 자동으로 판단하지 않습니다. 적용 조건은 담당 기관의 원문에서 확인해 주세요.” 이는 실제 UI/제품 카피 변경이 아니라, 향후 출처별 기록과 원문 링크가 구현된 경우에만 재검토할 초안이다.
+- **근거·한계:** EO Planet 지원사업 참여자 1명의 절차 변경 회고는 출처·시점을 구분할 필요가 있다는 단일 신호다. 다른 EO Planet 글은 제작자의 공고 필터 도구 주장, Disquiet 글은 선정 후 정산이라는 인접 문제다. 반복 고객 행동·이해도·사용성·수요·지불의사는 검증되지 않았고, 설문 39/146은 비대표 온라인 표본의 분기 자기보고뿐이다. 공개 게시·고객 접촉·비용·코드/UI·배포 변경은 없었다.
+- **C/A:** 내부 다음 PO 검토 후보로 After B를 채택하되 구현·게시 및 현행 기능 설명으로의 전환은 보류한다. 출처별 근거/시점이 실제로 갖춰지고 누락값을 추정하지 않는 흐름만 재검토한다. 자동 자격판정·실시간 변경/마감 알림·현재 신청 가능성 표현은 근거 부족으로 기각. 고딘의 기존 main 조정 세션 인계는 `queued`로 기록됐으나 실제 후속 수신 확인은 미완료다. CMO run-phase clear는 registry `unavailable` 반환으로 확인되지 않았으며 정상 종료로 간주하지 않는다. 18:00 낮 종료·22:00 야간 시작 경계는 유지한다.
+
 ### Dispatcher Red 최종 반영 (12/1)
 
 - 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
