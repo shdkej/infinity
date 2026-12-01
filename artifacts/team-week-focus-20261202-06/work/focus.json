@@ -356,11 +356,12 @@
   "enabled": true,
   "coordinator": {
     "agent_id": "main",
-    "session_key": "agent:main:slack:channel:c0ce0dv9mm2:thread:1796083410.407019",
-    "session_id": "67388fb6-7a5d-43d3-b4ff-1c208648df71",
-    "execution_thread_id": "1796083410.407019",
+    "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
+    "session_id": "835a6673-2206-4eef-ad86-75aa9e61fee9",
     "report_thread_id": "1796107649.481009",
-    "daily_routing": "09:00 native daily proposal may bind its verified source thread before dispatch; reuse existing worker main sessions"
+    "daily_routing": "Existing parent-channel SAM coordinates internally; daily original thread and weekly report thread are distinct destinations. Keep existing workers and verify followup acceptance.",
+    "source_thread_id": "1796083410.407019",
+    "execution_channel_id": "C0CE0DV9MM2"
   },
   "previous_experiment_stop": {
     "previous_intent": "threads-conversation-20261128-01",
