@@ -46,6 +46,12 @@
 - **첫 10분 확인 및 다음 점검:** 복구 착수 이후 첫 정책 원문은 09:38:56 KST(중기부 11/30 자료), 첫 PO 실행은 09:37:56 KST였다. 이는 계획된 09:30 조사구간 시작과 구분한다. 다음 점검은 10:15 KST에 Pio 산출물·테스트 및 Windows 답변의 직접 검수 경로를 확인한다. Windows 응답 재요청은 하지 않는다.
 - **야간 제어 경로:** `night-control.json`은 승인된 22:00–12/2 08:00 창과 08:10 검수를 별도 필드로 연결하고, 18:00 낮 마감 및 16:00–18:00 Goal 기획 창과 일치한다. 기존 owner-authorized 15분 heartbeat/session goal-controller 경로를 재사용하며 별도 cron을 편집·추가하지 않는다. 이 턴에서는 owner-only automation 설정·delivery를 직접 재조회할 권한이 없어 새 예약/receipt를 주장하지 않는다. 밤 Goal 구체화는 아직 pending인 오후 작업이며 낮 조사 차단이 아니다.
 
+### 10:18 KST CMO 결과 회수·다음 시간 연결
+
+- 고딘의 첫 원문 조사 산출물과 receipt를 읽고 해시를 직접 대조했다: `customer-problem-and-alternatives.md` SHA-256 `3dde9016d639d49bf95b8305ca5cf626c8e48d4e2d0a634b4e3421c67fd5a2e3`; `receipt.md` SHA-256 `af61c4c36f03ac800530b2dcfe39726006e6e45d6084a385c1631f5baaccfccd`. 공개 글은 EO Planet 2건·Disquiet 1건; 반복 고객 문제·지불의사는 미검증이며 전주 기준선·직접 확인 가능한 SNS 원문은 미확인. 설문 39/146은 분기 자기보고로만 사용. 내부 카피/정보흐름 후보만 제시했고 제품 변경은 없다.
+- 고딘은 이 결과를 기존 `agent:main:main` 조정 세션에 알렸고 전달은 `queued`, `runStarted:false`여서 아직 수신 후속을 완료로 보지 않는다. 기존 09:45 heartbeat 정상 종료는 사용자/root가 관측한 상태로 기록한다. 별개의 run-phase clear는 receipt의 기존 토큰이 registry `unavailable`을 반환해 확인되지 않았으므로 정상 종료와 혼동하지 않는다.
+- 시간 연결은 기존 승인 그대로 유지: 현재 낮 업무는 18:00 KST 종료, 16:00–18:00에 기존 담당자가 승인된 밤 Goal을 구체화, 22:00–12/2 08:00 야간 실행 창, 08:10 검수. 동일 업무 재요청·새 cron 추가는 하지 않는다.
+
 ### Dispatcher Red 최종 반영 (12/1)
 
 - 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
@@ -118,7 +124,7 @@
 - 피오 초기 산출물 `workspace-genie/outputs/managed/2026-12-01/teamday-po/alternatives-feature-price-flow.md`에서 실제 gemini-deep-research 호출, K-Startup 공개 메인·공고목록, 기업마당 TIPS 상세→중기부 기관 원문 흐름을 확인했다. 가격은 공개 페이지에서 미확인으로 남겼고, 등록 공고 요약만으로 현재 접수 가능 여부를 단정하지 않았다. JSON 내보내기에 기존 `sourceLabel`·`observedAtKst`·`evidenceStatus` 값을 보존하는 좁은 개선 후보를 제시했다. 당시 구현·테스트는 미완료였다. 실제 완료는 아래 10:07 갱신에 기록한다.
 - heartbeat probe를 09:54:30 KST에 다시 실행해 `fire=true`, 오늘 plan·원문 `thread_id` 인식과 `issues=[]`를 확인했다. 기존 heartbeat cron 설정은 다른 실행 주체가 갱신 중이므로 여기서는 수정하지 않았다. probe의 signal은 고딘 run 완료, 피오 run 진행, Windows remote run 종료를 표시한다.
 - Windows 지니의 실제 요청은 Slack 전송 receipt `1796085664.471019`로 확인돼 있다. remote run은 09:41:06–09:52 KST working→ended로 관측됐으나 검색→상세→기관 원문 화면 캡처/회신은 아직 미회수다. 동일 요청 재전송/재실행은 하지 않는다. Slack thread read API는 현재 provider/account context가 없어 실패해 새 중단 요청 또는 후속 메시지 유무는 직접 확인하지 못했다.
-- 다음 확인(10:15 KST): 피오의 실제 2트랙 산출물·작은 개선/test와 Windows 답변의 직접 검수 경로를 확인한다. 고객 접촉·게시·유료비용·배포는 계속 제외한다.
+- 다음 확인: 기존 main 조정 세션의 CMO 결과 인계와 기존 담당자들의 승인된 업무 상태를 회수한다. 16:00–18:00 Goal 기획, 18:00 낮 종료, 22:00 야간 시작, 12/2 08:00 종료, 08:10 검수의 기존 제어 연결을 유지한다. Windows 답변 재요청·새 cron/업무 생성은 하지 않는다.
 
 ## 공동 조사·기록 원칙
 

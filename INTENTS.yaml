@@ -307,7 +307,7 @@ lanes:
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    next_action: 10:15 KST 피오의 2트랙 산출물·작은 export 개선/test와 사용자 확인으로 접수된 Windows 지니 답변/화면 자료를 기존 경로에서 검수한다(재요청 금지). 원문 직접 열람은 provider/account-context 제한으로 미확인이지 지니 미응답은 아니다. 16:00–18:00 Goal 구체화, 18:00 낮 마감, 승인 야간 창 22:00–12/2 08:00, 08:00 종료, 08:10 검수는 night-control.json 및 기존 15분 heartbeat/goal controller 경로로 잇는다.
+    next_action: 고딘의 검증된 오전 원문 산출물을 기존 조정 세션에 전달 상태 queued로 인계했으며 이번 사용자 원문에 요약 보고한다. 기존 담당자의 승인된 낮 결과만 회수하고, 16:00–18:00 Goal 구체화 → 18:00 낮 마감 → 승인 야간 창 22:00–12/2 08:00 → 08:10 검수를 night-control.json 및 기존 heartbeat/goal-controller 경로로 잇는다. 별도 cron·업무를 추가하거나 Windows 지니 작업을 재요청하지 않는다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
@@ -336,6 +336,10 @@ lanes:
       night_end_at: '2026-12-02T08:00:00+09:00'
       morning_review_at: '2026-12-02T08:10:00+09:00'
       night_control: artifacts/team-day-plan-20261201/work/night-control.json
+      cmo_artifact_sha256: 3dde9016d639d49bf95b8305ca5cf626c8e48d4e2d0a634b4e3421c67fd5a2e3
+      cmo_receipt_sha256: af61c4c36f03ac800530b2dcfe39726006e6e45d6084a385c1631f5baaccfccd
+      cmo_heartbeat_termination: user_confirmed_normal_09:45_KST
+      cmo_run_phase_clear: unconfirmed_registry_unavailable
       handoff_runs:
         cmo: 890a0a87-efc3-49f6-a541-dd020d6e07da
         po: f09a974f-c175-4c6a-9012-bee00a59f6d3
