@@ -79,6 +79,8 @@
 - **KL 보존 상태:** `.managed-output.json`은 당시 `review_status: pending_SAM_review`, `remote_preservation: not_verified`로 남아 있다. 접근 가능한 `source/openclaw-system/data/agent-daily-results/2026-12-01.md`에서는 이 WSL 결과의 KL 검수·보존 영수증을 찾지 못했다. Infinity 원격 반영을 KL 보존 영수증이나 원본↔원격 바이트 비교로 간주하지 않는다.
 - **다음 P/D:** 원본 경로 직접 접근이 불가능해 재현하지 못한 원본↔원격 12개 비교의 기존 hash manifest/명령 출력과, 이미 있거나 기존 안전 절차로 만들 수 있는 KL 원격 검수·보존 receipt를 원래 스레드의 Genie에게 요청했다(전송 receipt `1796091833.233559`). Gateway node 파일 접근은 소유자 권한으로 차단됐으며 우회하지 않았다. 새 화면 조사·Windows 재요청은 금지. 회신 전 상태는 `pending_source_hash_manifest_and_KL_receipt`; 회신을 받으면 근거와 실제 원격 SHA를 재확인해 이 원장에 C/A를 갱신한다.
 
+- **해시 대조 보완:** [WSL 원본↔고정 커밋 해시 manifest](genie-public-navigation/hash-manifest.md)는 원본 9개(보고서·최초 receipt·PNG 7개)의 SHA-256과 `76720934` 커밋의 각 Git tree 바이트가 동일한 결과 및 재현 명령을 담는다. 변경 경로 12개 중 나머지 3개는 Infinity 인덱스 문서로 원본-사본 비교 대상이 아니다. 이것은 SAM의 독립 원본 접근이나 KL 검수·보존 receipt를 대신하지 않는다. 보호·미검수 상태 유지.
+
 ### Dispatcher Red 최종 반영 (12/1)
 
 - 독립 Red 최종 판단을 확인했다. dispatcher 일반 Active 진단 루프에서 `dispatcher_excluded: true`인 부모를 제외하는 구현은 PASS이며, 같은 fixture의 handoff 후보가 1개에서 0개로 줄어드는 것이 기준이다. 해당 동작과 마감이 있는 excluded 부모의 `missing_card_contract` 진단이 `dispatch_required`를 깨우지 않는 회귀는 이미 `ab6e3d46`의 `scripts/prepare_dispatch_cycle.py` 및 `scripts/test_prepare_dispatch_cycle.py`에 포함돼 있다. 별도 기능 변경을 중복 추가하지 않았다.
