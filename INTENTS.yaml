@@ -339,6 +339,7 @@ lanes:
       cmo_artifact_sha256: 3dde9016d639d49bf95b8305ca5cf626c8e48d4e2d0a634b4e3421c67fd5a2e3
       cmo_receipt_sha256: af61c4c36f03ac800530b2dcfe39726006e6e45d6084a385c1631f5baaccfccd
       cmo_heartbeat_termination: user_confirmed_normal_09:45_KST
+      cmo_user_report_receipt: 1796088066.670679
       cmo_run_phase_clear: unconfirmed_registry_unavailable
       handoff_runs:
         cmo: 890a0a87-efc3-49f6-a541-dd020d6e07da
