@@ -235,3 +235,11 @@
 - controller `status`는 read-only로 확인했다: Marketing 기존 Goal `complete`, Genie Goal 없음, 둘 다 active run 없음, 이 manifest의 start receipt 없음. 이는 준비 상태만 증명하며 야간 착수 영수증이 아니다. 실제 Goal 시작은 현재 확인되지 않았고, 22:00 KST 기존 controller 경로에 맡긴다. 종료 상한 12/2 08:00, 검수 08:10 KST를 유지한다. 12/2 09:00부터 시작하는 별도 주간 목표는 이 밤 계획으로 당기지 않는다.
 - goal_planning_window는 정시 16:00–18:00이 지난 뒤 복구됐으므로 지연 준비다. 원문 Slack의 직접 read는 현재 provider/account context가 필요하다는 오류로 실패했다. 접근 가능한 thread session history에는 16:29 KST 이후 user stop 기록이 없지만, 최신 Slack stop/종결 표식을 직접 검증한 것은 아니다. 이 한계를 숨기지 않으며 지금 Goal을 시작하지 않았다. controller가 시작하기 전에 이 미확인 경계를 사용자에게 원문 스레드로 알린다.
 - **다음 행동:** 현 상태는 두 계약·파일·메시지 검증 완료 / 실제 착수 미확인이다. 기존 start/stop 예약·명령은 바꾸지 않는다. Windows Genie는 정확한 Windows run ID와 보존 산출물/receipt가 연결되기 전까지 대기 상태로 남기며 WSL 증거와 합치지 않는다.
+- **사용자 보고:** 원문 Slack thread에 3줄 상태를 전송했고 receipt `1796123874.035099` (2026-12-01 20:17:54 KST)을 받았다. 최신 stop 직접 확인 제한과 실제 미착수 상태도 보고했다.
+
+### 복구 최종 검수 보완 — 20:18 KST
+
+- 고딘 계약의 불필요한 추가 조사 금지를 제거했다. 기존 자료를 출발점으로 무료 공개 원문·사용자 경험·반례를 추가 탐색하고 세 문제 후보 비교, 다음 검증 후보·작은 실험·판정 기준을 남긴다. 근거 부족은 질문 축소와 대체 출처 검증으로 잇고 전체 Goal 취소로 확대하지 않는다.
+- 피오 계약은 실제 export 결함이 재현되면 최소 로컬 수정·회귀검증을 허용하도록 완료 기준과 scope를 일치시켰다. 신규 기능·추가 공개 배포·비용·권한 확대는 포함하지 않는다.
+- 위 초기 계약 메시지 해시는 변경 전 기록이다. 최종 goal_message SHA-256은 Marketing `e22b91b2a894c80f77a49996ec1557008926f9cbced81d6501891789945ea705`, Genie `a5d4c4164590595f1a35b35b32a209f290eef8ba0a72b6b4bdb1dc9d42618947`이며 필수 형식·모든 입력 파일을 다시 확인했다.
+- 현재 기존 세션을 읽기만 하는 22시 시작 리허설(apply=false, RPC는 sessions.describe만 허용)에서 두 대상 모두 planned였다. 실제 Goal은 시작하지 않았으며 22시 시작·08시 종료·08:10 검수는 유지한다.

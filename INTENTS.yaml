@@ -634,7 +634,7 @@ lanes:
             run_id: 329ba84c-1f95-4479-b8ef-91ff9a6c9d5a
             reply_received_at: '2026-12-01T20:04:37+09:00'
             goal_file: artifacts/team-day-plan-20261201/work/night-goals/marketing.json
-            goal_message_sha256: 0f809d4aff3806955824e935eba0eaab620edaca35a15e4eee51c966de739e6e
+            goal_message_sha256: e22b91b2a894c80f77a49996ec1557008926f9cbced81d6501891789945ea705
             source_paths_verified: true
           genie:
             session_key: agent:genie:main
@@ -642,13 +642,15 @@ lanes:
             run_id: c7aa3c27-b6c8-4dc2-90dd-79b8dcd88f2d
             reply_received_at: '2026-12-01T20:04:16+09:00'
             goal_file: artifacts/team-day-plan-20261201/work/night-goals/genie.json
-            goal_message_sha256: a1edfba65b1ffbc621989ee7c54a314337c963302ff454b4f01951afc4b5f291
+            goal_message_sha256: a5d4c4164590595f1a35b35b32a209f290eef8ba0a72b6b4bdb1dc9d42618947
             source_paths_verified: true
         latest_stop_check: direct Slack read unavailable; visible local thread history contains no later user stop, but live marker remains unverified
         controller_status_at: '2026-12-01T20:13:07+09:00'
         controller_started: false
         active_runs: false
         start_receipts_present: false
+        user_report_receipt: '1796123874.035099'
+        user_report_sent_at: '2026-12-01T20:17:54+09:00'
       night_execution_status: approved_contracts_ready_pending_2200_controller_start
       dispatcher_excluded: true
   latest_cycle:
