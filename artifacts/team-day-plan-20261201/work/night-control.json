@@ -21,7 +21,8 @@
   "goal_planning_window": {
     "start_at": "2026-12-01T16:00:00+09:00",
     "end_at": "2026-12-01T18:00:00+09:00",
-    "goal_status": "pending_afternoon_planning_not_a_daytime_blocker"
+    "goal_status": "afternoon_planning_required_no_go_withdrawn_by_user",
+    "planning_instruction": "Use evidence gathered today to define marketing.json and genie.json with objective, success_criteria, scope, evidence; continue previously approved night work through existing owners and control path."
   },
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
   "coordinator": {
@@ -70,5 +71,11 @@
     "session_goal_controller": "scripts/team_day_control.py",
     "binding": "existing_supported_path; no duplicate cron",
     "schedule_receipts": "managed by existing owner-authorized heartbeat; do not infer job IDs from yesterday"
-  }
+  },
+  "previous_no_go": {
+    "status": "withdrawn_by_user",
+    "decision_time_kst": "2026-12-01 13:06 (historical decision; superseded)",
+    "reason": "User clarified that evidence gaps narrow the next research question; they do not cancel afternoon planning or the already approved night window."
+  },
+  "night_execution_status": "approved_pending_afternoon_goal_definition"
 }

@@ -307,7 +307,7 @@ lanes:
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    next_action: 고딘의 검증된 오전 원문 산출물을 기존 조정 세션에 전달 상태 queued로 인계했으며 이번 사용자 원문에 요약 보고한다. 기존 담당자의 승인된 낮 결과만 회수하고, 16:00–18:00 Goal 구체화 → 18:00 낮 마감 → 승인 야간 창 22:00–12/2 08:00 → 08:10 검수를 night-control.json 및 기존 heartbeat/goal-controller 경로로 잇는다. 별도 cron·업무를 추가하거나 Windows 지니 작업을 재요청하지 않는다.
+    next_action: 13:06 no-go를 사용자 정정으로 철회했다. 지금 기존 고딘·피오 세션의 승인된 낮 후속 run 시작·첫 진행을 회수하고, 16:00–18:00 당일 근거로 night-goals/marketing.json·genie.json을 구체화한다. 승인 야간 22:00–12/2 08:00과 08:10 검수를 기존 heartbeat/goal-controller로 연결한다. cron은 root가 소유하므로 중복 편집하지 않고 Windows 지니의 PASS 화면 자료도 재수집하지 않는다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
