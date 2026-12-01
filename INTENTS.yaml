@@ -307,7 +307,7 @@ lanes:
     source: user-approved native Slack block_action; approval recovery from preserved native event
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
-    13:06 no-go를 사용자 정정으로 철회했다. 고딘은 신청 절차/기관 경로와 출처·시점 문제를 구분할 공개 근거 3건을 추가 확인했고 내부 카피·링크 기준을 제안했다. 피오는 내보내기 변경·기존 테스트 결과를 확인했으며 조사 화면에서 제품 자체 결함은 찾지 못했다. 해당 Space 공개 저장소 main push가 자동배포를 유발하고 별도 branch도 공개 게시이므로 승인 경계를 사용자에게 확인한다. 16:00–18:00 당일 근거로 두 night-goal을 구체화하고 기존 제어 경로에 연결한다. 새 cron은 추가하지 않고 Windows 지니의 PASS 자료를 재수집하지 않는다.
+    next_action: "13:06 no-go를 사용자 정정으로 철회했다. 고딘은 신청 절차/기관 경로와 출처·시점 문제를 구분할 공개 근거 3건을 추가 확인했고 내부 카피·링크 기준을 제안했다. 피오는 내보내기 변경·기존 테스트 결과를 확인했으며 조사 화면에서 제품 자체 결함은 찾지 못했다. 공개 저장소 main push 자동배포와 별도 브랜치의 공개 게시 경계를 기록했다. root가 만든 일회성 7개 예약을 night-control.json에 연결했고 native 재조회 검증이 끝났다. 16:00–18:00 당일 근거로 두 night-goal을 구체화하고 기존 제어 경로에 잇는다. cron은 편집하지 않고 Windows 지니의 PASS 화면 자료도 재수집하지 않는다."
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
@@ -336,6 +336,9 @@ lanes:
       night_end_at: '2026-12-02T08:00:00+09:00'
       morning_review_at: '2026-12-02T08:10:00+09:00'
       night_control: artifacts/team-day-plan-20261201/work/night-control.json
+      scheduled_jobs_artifact: artifacts/team-day-plan-20261201/work/night-control.json
+      scheduled_job_count: 7
+      scheduling_status: one_time_jobs_created_and_native_reread_verified_no_recurring_cron_changed
       cmo_artifact_sha256: 3dde9016d639d49bf95b8305ca5cf626c8e48d4e2d0a634b4e3421c67fd5a2e3
       cmo_receipt_sha256: af61c4c36f03ac800530b2dcfe39726006e6e45d6084a385c1631f5baaccfccd
       cmo_heartbeat_termination: user_confirmed_normal_09:45_KST

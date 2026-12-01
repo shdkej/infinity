@@ -187,6 +187,14 @@
 - 공개 게시·DM·고객 모집/연락·광고·신청/구매·새 비용·권한 변경은 별도 승인 없이는 제외한다. 고객 참여가 필요하거나 새 공개 실험인 경우 설계만 남긴다.
 
 
+### 실제 예약 연결 (15:05 KST)
+
+- 기존 운영자가 만든 일회성 예약 7개를 `night-control.json`에 등록했다. 예약 ID·이름·시각·실행 종류는 저장된 schedule receipt/specification 및 해당 일곱 `*-after.json` native 재조회 결과와 대조했다. 모두 활성 상태이며 최종 본문과 시각이 일치한다. 재편집·추가 예약은 하지 않았다.
+- 16:00 planning — ID `bcf28a02-a3e5-4ccf-b599-3b10b6fcdf3f`; 17:55 goal-ready — `15a766ed-7b9f-4a99-bdcc-12a01fe71526`; 18:00 day-close — `86e6cb43-b6b0-4fdc-8773-5050d5dea495`. 17:55는 두 Goal 계약과 실제 근거/manifest 확인, 18:00은 낮 결과 마감 시점이다.
+- 22:00 night-start — `a2c6ac2f-73a8-47d2-add5-7d7fd242f5e8`; 기존 `team_day_control.py start --manifest .../night-control.json --apply` 실행. 22:05 night-check — `037b68a5-2fc3-4aa1-ad36-33223c877fe7`; 실제 Goal/run과 첫 도구·산출물 확인.
+- 12/2 08:00 night-stop — `4ce00c2f-39a7-4bf0-84aa-6bd269ad1e02`; 기존 `team_day_control.py stop --manifest .../night-control.json --apply` 실행. 08:10 morning-review — `570cba22-2516-45ad-a9aa-28ccd07dbf99`; 종료 확인과 결과 검수. 기획 감독 예약의 08:00 상한 뒤에는 과거 결과 회수만 가능하다.
+- 전체 `argv`, 업무 목적과 각 확인 시각은 `night-control.json`의 `scheduled_jobs` 및 `support_path`에 기록했다. INTENTS는 이 같은 파일을 공식 예약 근거로 연결한다. 원문 비밀 필드는 가져오지 않았다.
+
 ### 피오의 제품 확인 및 Git 반영 경계 (14:59–15:03 KST)
 
 - 기존 격리 작업본의 네 파일 변경을 확인했다. JSON 내보내기에서 출처명·관측시각·근거 상태를 보존한다. 피오 기록의 `npm run check`, Chrome 브라우저 테스트, `git diff --check`는 PASS이며 이번 회신에서 동일 테스트를 반복하지 않았다.
