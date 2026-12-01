@@ -296,6 +296,11 @@ def build_plan(text: str, sha: str, repo: Path) -> dict[str, Any]:
     entries = [entry for lane in LANES for entry in parse_entries(sections[lane], lane)]
     invalid = []
     for entry in entries:
+        if (entry["lane"] == "Active" and
+                entry["fields"].get("dispatcher_excluded", "").strip().lower() == "true"):
+            # The owning coordinator validates these cards. A diagnostic here
+            # must not wake the general dispatcher for excluded parent work.
+            continue
         status = entry["fields"].get("status", "")
         if status.lower() not in expected_status(entry["lane"]):
             invalid.append({"intent_id": entry["id"], "lane": entry["lane"], "status": status, "reason": "lane_status_mismatch"})

@@ -83,6 +83,23 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(plan["terminalization_candidates"])
         self.assertFalse(plan["dispatch_required"])
 
+    def test_excluded_parent_deadline_diagnostics_do_not_wake_dispatcher(self):
+        text = "## Inbox\n\n## Active\n" + block("team-day", "active",
+            "- dispatcher_excluded: true\n- deadline: 2020-01-01T00:00:00Z\n") + "\n## Waiting\n\n## Archive\n"
+        plan = prepare.build_plan(text, "fixture", Path(tempfile.mkdtemp()))
+        self.assertEqual(plan["counts"]["active"], 1)
+        self.assertFalse(plan["invalid_state"])
+        self.assertFalse(plan["handoff_candidates"])
+        self.assertFalse(plan["terminalization_candidates"])
+        self.assertFalse(plan["dispatch_required"])
+
+    def test_excluded_flag_does_not_mask_invalid_inbox_status(self):
+        text = "## Inbox\n" + block("invalid", "archived",
+            "- dispatcher_excluded: true\n") + "\n## Active\n\n## Waiting\n\n## Archive\n"
+        plan = prepare.build_plan(text, "fixture", Path(tempfile.mkdtemp()))
+        self.assertTrue(plan["invalid_state"])
+        self.assertFalse(plan["handoff_candidates"])
+
     def test_deadline_active_card_with_observability_fields_is_valid(self):
         extra = "".join([
             "- deadline: 2026-09-05T06:00:00Z\n", "- deadline_local: 2026-09-05 08:00 Europe/Rome (CEST)\n",

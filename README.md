@@ -83,6 +83,8 @@ dispatcher 점검은 exit 0만 보지 말고 JSON의 `invalid_state`를 확인�
 
 ## 기존 세션의 야간 Goal 제어
 
+SAM이 조정하는 Active 하루 계획의 `dispatcher_excluded: true`는 일반 Pio 배정과 카드 진단으로 인한 dispatcher 호출을 모두 제외합니다. 해당 계획의 승인·시각·현재 실행·결과 회수는 기존 SAM coordinator와 [일과 heartbeat](../knowledge-lab/source/openclaw-system/docs/runtime/SAM_TEAM_DAY_HEARTBEAT.md)가 검수합니다. 검증은 `python3 scripts/test_prepare_dispatch_cycle.py`와 현재 원장의 `prepare_dispatch_cycle.py --repo . --json`에서 해당 부모의 중복 배정이 없는지 대조합니다.
+
 `scripts/team_day_control.py`는 오후 산출물로 확정한 목표를 기존 `agent:<agent_id>:main` 세션에서 시작하고, 지정한 종료 시각 뒤 해당 Goal만 멈춥니다. 기본값은 상태를 쓰지 않는 dry-run입니다. `start`와 `stop`에 `--apply`를 붙여야 변경하며, `status`는 항상 조회만 합니다.
 
 ```bash
