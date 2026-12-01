@@ -252,6 +252,14 @@
 - `genie.json`은 이번 수정에서 바꾸지 않았다. 두 계약 모두 필수 네 필드가 비어 있지 않은 문자열/문자열 목록이고 실제 controller `goal_message()`로 재검증했으며, source path 5개씩 모두 존재한다. 생성 메시지 SHA-256/UTF-8 bytes: Marketing `fb06146107a6cf0374b03a9df3f4cf9d7eec8a56bbb2328373803d130e855c4c` / 5,028 bytes; Genie `6a2e8d6d466b0b8315fd0c026d419511db869d4a62022f59b8ec3558e775c829` / 5,765 bytes. JSON SHA-256: Marketing `bef4195069bd91ec8bdfaa07acf4fc34f833c7ec6fdd29453925adffed7d624d`; Genie `5aea38aa9ae2867962afbc30d59c497fe020d7c78c4b1e57dca7b7a3e0374de7`.
 - 이는 계약 수정·준비 검증이지 본실행이 아니다. 실제 야간 Goal은 시작하지 않았다. controller/예약·cron·세션·권한은 변경하지 않는다. 동일한 v1 followup이 다시 도착하면 이 기록과 원격 commit 영수증을 재사용하고 중복 수정하지 않는다.
 
+### 야간 controller 착수 확인 — 22:02 KST
+
+- 기존 controller의 read-only `status`에서 두 Goal 모두 `active`, 실제 run 있음, start receipt 있음으로 확인했다. 기존 state receipts의 Goal 상태도 `active`다.
+- Marketing: 기존 session ID `e391eccb-093c-40f4-b03d-39fab21ea26d`; start/run receipt `teamday-start-b2241248756abbd8f07a556c797fd10b08c01e3789d825266f9774004706ec92`; Goal ID `ba0e415f-e075-48f7-8105-095d39c98d28`; 시작시각 `2026-12-01 22:00:15 KST`. 현재 세션 transcript에는 이 run의 `web_search` 실행이 기록돼 있다.
+- Genie: 기존 session ID `f731b339-91bc-40e3-bbf3-53b81fdebd38`; start/run receipt `teamday-start-1f5335ac9c0da93d7a40bf1def8a1263333dc6090d9bd1544ea30e5b084d5e22`; Goal ID `33f4c6ff-1492-4048-8296-68d3ed7d4428`; 시작시각 `2026-12-01 22:00:36 KST`. 현재 세션 transcript에는 이 run의 browser 상태 확인이 기록돼 있다.
+- Slack thread 직접 read는 이번 컨텍스트에서 provider/account context 오류로 실패했다. 다만 현재 main thread의 로컬 미러 기록에서 마지막으로 확인되는 사용자 메시지는 간결한 문단·핵심 요약 요청이며, 중지/취소 표식은 없다. 이를 실시간 Slack 직접 검증으로 표현하지 않는다. 이후 상태 보고는 요약 먼저, 짧은 문단으로 전달한다.
+- 승인된 두 Goal은 기존 owner/controller 경로로 실행 중이다. 새 Goal·세션·cron은 만들지 않았고, Windows 실행은 별도 정확한 run/보존 receipt 전까지 미검증 대기로 둔다. 기존 마감 12/2 08:00 KST, SAM 검수 08:10 KST를 유지한다.
+
 ### 야간 계약 수정 반영 — 21:23 KST, 실제 실행 전
 
 - 사용자 수정 기준을 기존 담당자에게 다시 보내고 실제 회신을 확인했다. Marketing run `41d24d69-dab5-482c-94d9-02daf0648309`은 무료 공개 원문·실제 경험·반례 추가 조사, 세 문제 중 우선순위 선택, 근거 부족 시 질문/출처 전환, HOLD 선결론 금지를 수용했다. 이로써 기존 근거만으로 HOLD하고 추가 공개 조사를 금지한 이전 초안은 폐기한다.
