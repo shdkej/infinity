@@ -222,8 +222,8 @@
         "delivery_status": "sent",
         "thread_id": "1796083410.407019"
       },
-      "ack_evidence": "548067ae5e6b79bd4c9b8675663aa5be163c3112:work/plan.md#지니-121-준비-확인-1553-kst",
-      "account_verification": "not verified: Ego bootstrap connection failed; not evidence of account mismatch"
+      "ack_evidence": "SAM-recorded 16:26 preparation reply and acknowledgment message 1796110136.263829 in existing #desk thread; see preflight_followup.evidence.",
+      "account_verification": "Confirmed by Windows Genie preparation reply at 2026-12-01 16:26 KST: _archivenoh and profile-edit control visible; no public action taken."
     },
     "weekly_thread_message_receipts": [
       "1796107536.927319",
@@ -396,7 +396,8 @@
     "before_public_action_check": "2026-12-02T09:00:00+09:00",
     "next_check_owner": "Windows Genie",
     "independent_work": "Godin and Pio proceed independently",
-    "remote_stop_control": "Sunday 23:59 KST remains a separate guarded_task.py --end-at control; this account-verification receipt does not verify that control"
+    "remote_stop_control": "Sunday 23:59 KST remains a separate guarded_task.py --end-at control; this account-verification receipt does not verify that control",
+    "sam_ack_message_id": "1796110136.263829"
   },
   "night_schedule_verification": {
     "result": "10 one-time direct command start/stop jobs verified against native registry",
