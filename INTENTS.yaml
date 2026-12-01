@@ -562,7 +562,7 @@ lanes:
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
     next_action: >-
-      기존 controller status와 receipts에서 Marketing/Genie의 야간 Goal이 active이며 실제 run과 start receipt가 확인됐다. Marketing receipt/run teamday-start-b2241248756abbd8f07a556c797fd10b08c01e3789d825266f9774004706ec92, Goal ba0e415f-e075-48f7-8105-095d39c98d28, 시작 22:00:15 KST; Genie receipt/run teamday-start-1f5335ac9c0da93d7a40bf1def8a1263333dc6090d9bd1544ea30e5b084d5e22, Goal 33f4c6ff-1492-4048-8296-68d3ed7d4428, 시작 22:00:36 KST. 실제 도구 활동도 각 session transcript의 web_search/browser status tool call로 관찰했다. Slack direct read는 현재 provider/account context 오류로 확인 불가. 로컬 미러 thread의 마지막 owner 메시지는 보고서 형식 개선 요청이며 stop/cancel은 보이지 않지만 live Slack 확인과는 구분한다. 활성 두 Goal은 기존 종료 12/2 08:00 KST, SAM 검수 08:10을 따른다. Windows run/보존 receipt는 별도 미검증 대기. 사용자에게는 요약 우선·짧은 문단으로 보고한다.
+      22:09 KST night-check: OS·Gateway UTC 13:09은 KST 22:09과 동일해 시계 불일치가 아니다. read-only controller status에서 기존 Marketing·Genie Goal 모두 active/run/receipt present 확인, 재전송은 하지 않았다. Marketing run의 실제 search 결과와 progress update에서 무료 공개 공식 공고 탐색·경험/대안 비교가 진행 중이다. Genie는 이전 저장 상태가 남은 managed Chrome 탭을 내용 열람 없이 닫고, fresh Playwright context에서 분석 동의 거부와 JSON 파일 검증을 진행한다고 보고했다; 로컬 기록은 빈 localStorage/분석 선택 화면까지 관측하며 최종 비교 receipt는 아직 미확인이다. direct Slack read는 context 오류로 불가; local mirror상 새 중지 표식은 없으나 live Slack 검증으로 표현하지 않는다. 승인된 existing Goal만 지속, 12/2 08:00 stop·08:10 review 유지. Windows 결과는 별도 미검증 대기.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.

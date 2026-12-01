@@ -260,6 +260,13 @@
 - Slack thread 직접 read는 이번 컨텍스트에서 provider/account context 오류로 실패했다. 다만 현재 main thread의 로컬 미러 기록에서 마지막으로 확인되는 사용자 메시지는 간결한 문단·핵심 요약 요청이며, 중지/취소 표식은 없다. 이를 실시간 Slack 직접 검증으로 표현하지 않는다. 이후 상태 보고는 요약 먼저, 짧은 문단으로 전달한다.
 - 승인된 두 Goal은 기존 owner/controller 경로로 실행 중이다. 새 Goal·세션·cron은 만들지 않았고, Windows 실행은 별도 정확한 run/보존 receipt 전까지 미검증 대기로 둔다. 기존 마감 12/2 08:00 KST, SAM 검수 08:10 KST를 유지한다.
 
+### 22:05 night-check 실작업 확인 — 22:09 KST
+
+- 시간 표기 차이는 시차였다: Gateway/OS UTC `13:09` = `22:09 KST`; 두 시계가 같은 시각을 가리킨다. controller read-only status는 Marketing·Genie 모두 `goal_status=active`, `has_active_run=true`, `receipt_present=true`를 계속 반환했다. 이미 시작된 세션에 재전송하지 않았다.
+- Marketing run의 실제 tool 결과를 세션 이력으로 확인했다. 첫 검색 응답은 queryUnavailable이었고 이후 공개 검색 결과에서 중기부·기업마당 예비창업패키지 공고와 공식 페이지들을 찾았다. 같은 run의 다음 검색 응답도 완료됐으며, 고딘은 22:06 KST 진행 요약에서 공개 경험·대안·공식 접수 경로를 비교 중이라고 알렸다. 목표 종료 전이라 결론·수요 확정은 아직 아니다.
+- Genie는 기본 managed Chrome에 이전 관심 정책 한 건이 남아 격리 기준을 충족하지 않는 것을 발견해 내용/note를 열지 않고 탭을 닫았다고 보고했다. 이어 비영속 Playwright context를 사용했다. 세션 도구 기록에서 새 Chromium context의 페이지를 열었고 초기 localStorage가 비어 있으며 분석 설정 대화상자를 확인한 것이 보인다. Genie는 분석 동의를 거부한 뒤 JSON 파일 검증을 진행 중이라고 보고했다. 아직 최종 파일 비교/완료 receipt는 아니다.
+- 원문 Slack 직접 read는 provider/account context 오류로 여전히 막혔다. local mirror에는 마지막으로 확인된 사용자의 보고 형식 요청 이후 중지/취소가 기록되지 않았지만, 이를 live Slack 확인으로 주장하지 않는다. 22:00–08:00 승인 창에서 기존 두 Goal만 진행하며 08:00 종료·08:10 검수를 유지한다.
+
 ### 야간 계약 수정 반영 — 21:23 KST, 실제 실행 전
 
 - 사용자 수정 기준을 기존 담당자에게 다시 보내고 실제 회신을 확인했다. Marketing run `41d24d69-dab5-482c-94d9-02daf0648309`은 무료 공개 원문·실제 경험·반례 추가 조사, 세 문제 중 우선순위 선택, 근거 부족 시 질문/출처 전환, HOLD 선결론 금지를 수용했다. 이로써 기존 근거만으로 HOLD하고 추가 공개 조사를 금지한 이전 초안은 폐기한다.
