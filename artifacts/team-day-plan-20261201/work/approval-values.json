@@ -1,0 +1,19 @@
+{
+  "plan_id": "team-day-plan-20261201",
+  "revision": "r1",
+  "nonce": "944ed2b5",
+  "values": {
+    "approve": "teamday:v1:20261201:r1:944ed2b5:approve",
+    "revise": "teamday:v1:20261201:r1:944ed2b5:revise",
+    "skip": "teamday:v1:20261201:r1:944ed2b5:skip"
+  },
+  "status": "pending",
+  "created_at": "2026-12-01T00:03:00Z",
+  "timezone": "Asia/Seoul",
+  "day_start_at": "2026-12-01T09:00:00+09:00",
+  "day_end_at": "2026-12-02T08:00:00+09:00",
+  "coordinator_session_key": "agent:main:main",
+  "thread_id": null,
+  "message_id": null,
+  "selected_action": null
+}
