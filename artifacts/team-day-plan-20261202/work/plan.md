@@ -1,5 +1,11 @@
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 최신 stage · 10:15 KST 실제 후속 행동 확인
+- 고딘 followup `d54c8c68-cd1d-457d-ad2c-3f271e213368`: `agent:marketing:main`에서 실제 공개 검색 도구 결과가 남음. 10:14 KST경 Reuters Institute PDF 원문 경로 검색을 추가 확인함. status는 진행 중이며 결과물에 반례 이후의 실행 가능한 전술/성과·실패 지표가 더 들어왔는지는 아직 검수 전.
+- 피오 followup `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`: `agent:genie:main`에서 실제 공개 검색 도구 호출로 Launch Archive 및 Stet 후보를 탐색하기 시작함. 접수만이 아닌 첫 검색 행동 증거는 있음. 신규 후보의 12/1 공식 공개일·실제 사용흐름/품질·제외 판정 및 수정 receipt는 아직 확인 전.
+- Windows 구간: 현재까지 확정된 승인 후 유기행동은 원장에 기록된 09:15 context reply 1건 및 09:23 post 1건, 0→5 views. 이 action sequence와 정확한 원격 run ID/retention receipt 연결은 계속 미확인; 10:13 KST SAM이 기존 스레드 `1796174013.662739`에서 run ID/receipt만 요청했으며 재실행 금지.
+- 근거 기준: 새 followup은 기존 owner main session의 turn이며 새 agent/session/Goal/cron이 아니다. tool call start를 완료로 부풀리지 않고 실제 result/artifact/hash가 생긴 뒤 재검수한다.
+
 ## 현재 단계 · 10:15 KST 후속 승인·조사 확인
 - 12/2 Intent만 Active; source thread에서 09:12:08 Windows 진행 보고(`1796170328.506289`)에 이어 사용자가 09:12:29(`1796170349.208449`) 새 게시물의 첫 실제 표시 조회수를 기준선으로 삼고 이후 증가분만 계산하라고 명시. 계정 일치·게시 URL/시각/기준값 증거 후에만 승인된 계정의 유기 게시·맥락 답글 허용. 별도 승인 확장 아님. 앞서 실행된 두 번째 원글 `DgbQltqj8X0`의 첫 표시 0→후속 5(+5)와 09:15 답글 1건은 기존 원장 증거를 재사용; 중복 게시/답글 금지.
 - 고딘 10:08–10:10 KST에 Digiday, Reuters Institute(12개 뉴스조직), Shorenstein(8개 비영리 뉴스조직) 자료로 감소와 증가 반례 모두 확인. '모두 같은 폭으로 감소' 주장은 기각, 제3자 피드 의존의 통제권/변동 위험은 낮은 신뢰로만 유지. 파일 `outputs/managed/2026-12-02/teamday-cmo/marketing-history-2016-2019.md`, receipt metadata hashes 각각 `2d0d3bd8…31896c5`, `3dae54d0…31deba1`; SAM 확인 결과 파일 해시 일치. 현재 시장/오늘 적용 전술은 미조사.
