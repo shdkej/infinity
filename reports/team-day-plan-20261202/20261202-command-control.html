@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko" data-infinity-report="rich-v1">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Infinity 보고 양식 — "Quiet Note" 디자인 시스템 (모바일 우선 · 결론 2축 + 핵심 내용)
+  ────────────────────────────────────────────────────────────
+  제약: 대시보드 iframe(sandbox=allow-same-origin)에서 렌더 → JS·외부 리소스 금지, 인라인 CSS만.
+  접기는 <details>(JS 불필요). {{...}} 자리표시자를 치환해 reports/{id}/{timestamp}.html 로 저장.
+  리서치형 report는 HTML만 열어도 핵심 발견·근거·비교·다음 판단이 읽혀야 한다.
+  작성 전 MECE 구조를 먼저 잡고, 핵심 발견/옵션/리스크/다음 액션이 서로 겹치지 않게 채운다.
+
+  ▷ 카테고리별 색: :root 의 --a1/--a1-deep 두 줄만 교체한다. (축2는 항상 sage 고정)
+     · 조사형 (research/wiki/doc)            : --a1:#5a6f8a; --a1-deep:#3f536e;  (slate-blue)  라벨 "무엇을 조사했나 / 핵심 결과"
+     · 개선형 (marketing/product/dev/build/pages): --a1:#a9745a; --a1-deep:#8a5c45;  (clay)        라벨 "무엇이 문제였나 / 어떻게 해결하나"
+     · 감시형 (monitor/maintenance/router)   : --a1:#b08545; --a1-deep:#8a6633;  (muted gold)  라벨 "무엇을 점검했나 / 이상 여부·조치"
+-->
+<title>일과 공통 명령 적용 결과</title>
+<style>
+  :root{
+    --bg:#f4f2ea; --panel:#fbfaf5; --ink:#2c2a25; --soft:#807c70; --faint:#a8a496; --line:#e3dfd2;
+    --a2:#5f7a5e; --a2-deep:#3f5740;            /* 축2(결과/해법/조치) = sage, 고정 */
+    --a1:#5a6f8a; --a1-deep:#3f536e;            /* 축1 = 카테고리색 (기본: 조사형 slate-blue) */
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; width:100%; max-width:100%; overflow-x:hidden;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans);
+    font-size:14px; line-height:1.68; -webkit-font-smoothing:antialiased;}
+  .sheet{width:min(100%,720px); max-width:720px; margin:0 auto; padding:32px 18px 40px;}
+  /* Reports must be readable at the first paint; no animation-dependent content. */
+  .reveal{opacity:1;}
+
+  .eyebrow{display:flex; align-items:center; gap:10px; font-family:var(--mono);
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); flex-wrap:wrap;}
+  .eyebrow .id{color:var(--a2-deep); font-weight:600;}
+  .eyebrow .dot{width:5px; height:5px; border-radius:50%; background:var(--a2);}
+  .eyebrow .status{color:var(--a2-deep);}
+  h1{font-size:clamp(24px,7vw,29px); line-height:1.3; font-weight:700; letter-spacing:0; margin:20px 0 0; overflow-wrap:anywhere;}
+  .dek{font-size:15.5px; color:var(--soft); margin:13px 0 0; max-width:52ch;}
+  .hr{height:1px; background:var(--line); margin:30px 0;}
+
+  .axis{padding:0 0 4px 18px; position:relative; margin-bottom:26px;}
+  .axis::before{content:""; position:absolute; left:0; top:6px; bottom:6px; width:2px; border-radius:2px;}
+  .axis.ax1::before{background:var(--a1);} .axis.ax2::before{background:var(--a2);}
+  .axis.ax1{--ul:var(--a1);} .axis.ax2{--ul:var(--a2);}
+  .axis .label{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    margin-bottom:9px; display:flex; align-items:center; gap:8px;}
+  .axis.ax1 .label{color:var(--a1-deep);} .axis.ax2 .label{color:var(--a2-deep);}
+  .axis .label .n{font-weight:600; opacity:.6;}
+  .axis .text{font-size:clamp(16px,4.4vw,18px); line-height:1.62; color:#37352e; overflow-wrap:anywhere;}
+  .axis .text b{font-weight:700; color:var(--ink); border-bottom:2px solid var(--ul);}
+  ol.find{list-style:none; counter-reset:f; margin:16px 0 0; padding:0;}
+  ol.find li{position:relative; padding:8px 0 8px 26px; font-size:15px; color:#37352e; border-top:1px solid var(--line);}
+  ol.find li:first-child{border-top:none;}
+  ol.find li::before{counter-increment:f; content:counter(f); position:absolute; left:0; top:9px;
+    font-family:var(--mono); font-size:12px; font-weight:600; color:var(--a1-deep);}
+
+  details{border:1px solid var(--line); border-radius:8px; background:var(--panel); margin-bottom:10px; overflow:hidden;}
+  summary{cursor:pointer; list-style:none; padding:14px 16px; display:flex; align-items:center; gap:11px;
+    font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft);}
+  summary::-webkit-details-marker{display:none;}
+  summary .chev{width:8px; height:8px; border-right:2px solid var(--a2-deep); border-bottom:2px solid var(--a2-deep);
+    transform:rotate(-45deg); transition:.25s; flex:none; margin-left:2px;}
+  details[open] summary .chev{transform:rotate(45deg);}
+  summary:hover{color:var(--ink);}
+  .body{padding:2px 16px 18px; min-width:0;}
+  .section{margin:4px 0 18px;}
+  .section-title{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--a1-deep); margin:0 0 8px;}
+  .callout{border-left:2px solid var(--a2); background:#f2efe5; padding:11px 13px; color:#4a473f; margin:12px 0 16px;}
+  .content-grid{display:grid; grid-template-columns:1fr; gap:10px; margin:10px 0;}
+  .mini-card{border:1px solid var(--line); background:#f8f6ef; border-radius:8px; padding:12px 13px; min-width:0;}
+  .mini-card b{display:block; color:var(--ink); margin-bottom:5px;}
+  .mini-card p{margin:0;}
+  table{border-collapse:collapse; width:100%; max-width:100%; table-layout:fixed; font-size:13px; margin:4px 0 12px;}
+  th,td{border-bottom:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; overflow-wrap:anywhere; word-break:break-word;}
+  th{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:600;}
+  td:first-child{color:var(--a2-deep); font-weight:600; white-space:normal;}
+  .body p{color:var(--soft); overflow-wrap:anywhere;}
+  .body ul{margin:6px 0; padding-left:18px;} .body li{margin:5px 0;}
+  code{font-family:var(--mono); font-size:12px; background:#edeae0; padding:1px 6px; border-radius:3px; color:var(--a2-deep); overflow-wrap:anywhere; word-break:break-word;}
+  pre{white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; max-width:100%;}
+  a{color:var(--a2-deep); text-underline-offset:3px; overflow-wrap:anywhere; word-break:break-word;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .chip{font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; color:var(--soft); border:1px solid var(--line); border-radius:999px; padding:3px 10px;}
+  .foot{margin-top:30px; padding-top:15px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; font-family:var(--mono); font-size:10px;
+    letter-spacing:.13em; text-transform:uppercase; color:var(--faint);}
+
+  @media (min-width:720px){
+    .sheet{padding:48px 34px 46px;}
+    .eyebrow{letter-spacing:.18em;}
+    .eyebrow .status{margin-left:auto;}
+    .axis{padding-left:22px; margin-bottom:30px;}
+    .content-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:640px){
+    table,thead,tbody,tr,th,td{display:block; width:100%;}
+    thead{display:none;}
+    tr{border:1px solid var(--line); border-radius:8px; padding:9px 10px; margin:0 0 10px; background:#f8f6ef;}
+    td{border-bottom:0; padding:5px 0;}
+    td:first-child{font-family:var(--mono); font-size:11px; letter-spacing:.05em;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="eyebrow reveal">
+    <span class="dot"></span>
+    <span class="id">team-day-plan-20261202</span>
+    <span>운영 개선 기록</span>
+    <span class="status">적용 완료 · 정기 호출 확인</span>
+  </div>
+  <h1 class="reveal" style="animation-delay:.05s">일과 실행 명령 통합</h1>
+  <p class="dek reveal" style="animation-delay:.09s">상태 표현·동시 편집·재시도·긴 진행 기록 때문에 반복되던 감독 오류를 기존 Infinity 실행기 안에서 정리했습니다.</p>
+
+  <div class="hr reveal" style="animation-delay:.12s"></div>
+
+  <div class="axis ax1 reveal" style="animation-delay:.16s">
+    <div class="label"><span class="n">01</span> 무엇이 문제였나</div>
+    <div class="text">담당자들이 일정 파일을 직접 수정하면서 <b>기록과 실행기의 기준이 달랐습니다.</b> 긴 기록을 다시 읽고 충돌을 복구하는 동안 감독이 시간 제한에 걸렸습니다.</div>
+  </div>
+
+  <div class="axis ax2 reveal" style="animation-delay:.22s">
+    <div class="label"><span class="n">02</span> 어떻게 바꿨나</div>
+    <div class="text"><b>조회 → 기획·실행 인계 → 결과 검수 → 기록</b>을 공통 명령으로 연결했습니다. SAM은 전체 상태를 기록하고 담당자는 원문 결과와 다음 행동을 반환합니다.</div>
+    <!-- 선택: 핵심 항목 나열
+    <ol class="find"><li>...</li></ol> -->
+  </div>
+
+  <div class="reveal" style="animation-delay:.27s">
+  <details open>
+    <summary><span class="chev"></span> 핵심 내용 · 수정과 근거</summary>
+    <div class="body">
+      <div class="section">
+        <div class="section-title">핵심 발견</div>
+        <ol class="find">
+          <li>상태 정합성: 기존 in_progress 기록을 조회할 때 running으로 해석하고, 새 단계 기록은 정해진 상태만 허용합니다. 접수 영수증만으로 실행 중이나 완료로 만들지 않습니다.</li>
+          <li>동시 실행·복구: 같은 계획의 쓰기는 잠금과 revision으로 보호합니다. 같은 요청은 기존 영수증을 회수하며, 응답을 잃은 옛 요청이 나중 기록을 덮어쓰지 못하게 했습니다.</li>
+          <li>장기 작업·비용: 주간 계획의 JSON 7개 부모와 문서 13개 실행 단위를 기존 13개 leaf로 맞췄습니다. 긴 기록은 코드에서 보존하고 현재 상태만 짧게 읽습니다. 목표·마감·승인 범위는 유지합니다.</li>
+        </ol>
+      </div>
+
+      <div class="callout">다음 감독은 새 조사를 대신 수행하지 않고 실제 run과 결과를 검수한 뒤 필요한 후속 하나만 연결합니다. 명령 성공과 사업 목표 달성은 별도로 판정합니다.</div>
+
+      <div class="content-grid">
+        <div class="mini-card">
+          <b>근거 · 소스</b>
+          <p>기존 command_runner·team_day_control·native scratch·장기 작업 규칙을 재사용했습니다. 전체 Infinity 306개와 추가 상태 조회 회귀, probe 43개·trigger 25개 검사 및 독립 재검토가 통과했습니다.</p>
+        </div>
+        <div class="mini-card">
+          <b>다음 판단</b>
+          <p>13:30 정기 점검에서 실제 공통 명령 조회·기록 저장과 정상 종료를 확인했습니다. 밤 시작·마감, Windows 실행/보존 영수증, 조회수·앱 개수 성과는 해당 실제 실행에서 별도로 판정합니다.</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="chev"></span> 검증과 남은 관측</summary>
+    <div class="body"><table><thead><tr><th>구분</th><th>확인 결과</th></tr></thead><tbody>
+<tr><td>시작 오류</td><td>실제 입력으로 invalid_schedule_step을 재현했습니다. 조회 정규화 뒤 13:00 정기 점검이 정상 종료했습니다. 이 결과는 새 명령 연결 전의 복구 증거입니다.</td></tr>
+<tr><td>중복·충돌</td><td>동일 요청 재실행, 의미가 다른 ID 재사용, 오래된 revision, 다른 run 결과, 응답 유실 후 새 기록의 덮어쓰기 반례를 검사했습니다.</td></tr>
+<tr><td>진행 캐시</td><td>64,366바이트 원문을 모델에 펼치지 않고 현재 상태를 짧게 읽었습니다. 과거 work_watch를 현재 진척으로 갱신하지 않았습니다.</td></tr>
+<tr><td>예약 적용</td><td id="live-schedule">기존 45개 관련 예약의 payload를 교체했습니다. native 재조회로 시간표·모델·승인·도구 정책·전달 경로 보존과 본문 일치를 확인했습니다.</td></tr>
+<tr><td>실제 호출</td><td id="live-command">실제 native 진행 기록 저장·동일 요청 재시도 통과. 기존 데이터 전체를 보존하고 revision719→720으로 한 번만 저장됐습니다. 실제 업무 진척을 만들어 넣지 않았습니다. 13:30 정기 점검이 공통 조회·캐시 명령을 호출해 cursor를 revision721에 저장하고150초에 정상 종료했습니다.</td></tr>
+<tr><td>운영 한계</td><td>시험 통과가 하루 전체의 자율 수행이나 사업 성과를 보장하지 않습니다. 이번 수정은 상태·기록·재진입 경로를 검증하며, 담당자의 실제 결과 품질은 SAM이 계속 확인합니다.</td></tr>
+</tbody></table><p><a href="../../docs/command-execution.md">명령 실행 정본</a> · <a href="../../ARTIFACT_RULES.md">장기 작업 기준</a> · <a href="../../artifacts/team-week-focus-20261202-06/work/task-plan.md">주간 실행 계획</a></p></div>
+  </details>
+
+  <details>
+    <summary><span class="chev"></span> 실행 메타 · 산출물</summary>
+    <div class="body">
+      <div class="chips">
+        <span class="chip">2026-12-02 13:34 KST</span>
+        <span class="chip">사용자 요청</span>
+        <span class="chip">직접 편집·반복 충돌 → 공통 명령·영수증 기반 재진입</span>
+        <span class="chip">execution_mode: 기존 예약과 담당 세션 유지</span>
+      </div>
+      <ul>
+        <li>산출물 <code>docs/command-execution.md; scripts/command_runner.py; scripts/team_day_control.py; scripts/team_day_checkpoint.py</code></li>
+        <li>역할 서브에이전트 <code>기존 Planner·Developer·Marketer·Operator</code></li>
+        <li>Planner <code>daily_handoff_planner</code> · Developer <code>daily_handoff_developer</code></li>
+        <li>Marketer <code>daily_handoff_marketer</code> · Operator <code>daily_handoff_operator</code></li>
+        <li>역할 결과 요약 <code>Planner:13개 실행 단위 정렬; Developer:상태 전이·복구; Marketer:업무 결과 중심 표현; Operator:잠금·영수증 비용</code></li>
+        <li>지니 종합 <code>Codex root가 통합·검증; Windows 지니 업무 실행을 대신하지 않음</code></li>
+        <li>Red 검증 <code>PASS · 최종 checkpoint/adapter 16개 독립 확인</code> · <code>Knowledge Lab source/openclaw-system/data/red-reviews/2026-12.md</code></li>
+        <li>원격 반영 <code>소스 Infinity bac9b404, 운영 정본 Knowledge Lab 7c7692b 원격 반영 확인. 최종 리포트와 실제 실행 근거도 같은 기본 브랜치에 반영하며 경로별 verify_git_publish로 확인합니다.</code></li>
+      </ul>
+    </div>
+  </details>
+  </div>
+
+  <div class="foot reveal" style="animation-delay:.3s">
+    <span>Agent-First Heartbeat</span>
+    <span>Infinity · Intent Note</span>
+  </div>
+</div>
+</body>
+</html>

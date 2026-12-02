@@ -78,6 +78,14 @@ SAM만 일정 전체의 단계를 기록합니다. 각 담당자는 자신의 �
 
 진행 캐시는 `teamday.checkpoint`에 `manifest`, 해당 예약의 `job_id`를 주어 조회합니다. 쓰기는 조회된 `expected_revision`과 `patch`를 함께 넣고 `--apply`를 사용합니다. 허용 patch는 `slack_cursor/slack_cursors/handoff_receipts/work_watch/fingerprint`뿐입니다. 이전 notes·미상 필드는 보존하며, 잘린 응답을 재구성하거나 파일/DB 직접 쓰기로 우회하지 않습니다. 큰 원문은 모델에 출력하지 않습니다.
 
+```bash
+python3 scripts/command_runner.py --command teamday.checkpoint \
+  --intent-id team-day-plan-20261202 --command-id team-day-plan-20261202:checkpoint-read \
+  --args-json '{"manifest":"artifacts/team-day-plan-20261202/work/night-control.json","job_id":"82bca5ad-0b2e-4a31-a0c1-3dd24f23add4"}'
+```
+
+실제 당일 plan과 현재 job을 사용합니다. `action`은 `teamday.control`에만 있으며 checkpoint 조회에는 넣지 않습니다. 쓰기 command ID는 검수한 결과 버전마다 정하고 재시도할 때 유지합니다.
+
 같은 계획의 명령은 동시에 쓰지 않으며 다른 계획·dispatcher의 긴 작업은 별도로 진행합니다. 실행 원장 잠금은 영수증을 읽고 쓸 때만 잡습니다. checkpoint의 응답이 유실되면 기존 private receipt 영역에서 같은 요청의 결과를 회수합니다. 다른 요청이 뒤이어 저장된 경우 옛 patch를 최신 revision에 다시 적용하지 않고 `unconfirmed`로 남겨 현재 상태를 다시 검수합니다.
 
 [장기 작업 계획](../ARTIFACT_RULES.md#대형-작업-태스크-계획)의 작은 완료 단위·의존성·실제 근거·변경 이력·다음 행동 하나를 재사용합니다. task-plan의 `pending/active/done/skipped`는 계획 상태이고, schedule_steps의 `pending/running/completed`는 시간표 처리 상태입니다. 둘을 같은 필드로 쓰지 않습니다. 실행 영수증이나 단계 종료만으로 leaf를 done으로 바꾸지 않으며, JSON과 Markdown의 leaf ID·집계는 일치해야 합니다. 자동 확장에는 사용자가 명시한 유효 deadline이 필요하고, 일과에 50~60개 태스크를 일률적으로 강제하지 않습니다.
