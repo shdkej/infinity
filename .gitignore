@@ -18,6 +18,7 @@ DREAMS.md
 
 # Local dispatcher/runtime artifacts
 data/dispatcher-terminal-notifications.json
+data/command-runs.jsonl*.lock
 scripts/__pycache__/
 **/__pycache__/
 .watcher-runs/

@@ -928,7 +928,7 @@ class TeamDayControlTests(unittest.TestCase):
 
 
     def prepare_cli(self, *, apply=False):
-        argv = ["team_day_control", "prepare", "--manifest", str(self.manifest)]
+        argv = ["team_day_control", "prepare", "--manifest", str(self.manifest), "--state-dir", str(self.state)]
         if apply:
             argv.append("--apply")
         output = io.StringIO()
@@ -1017,6 +1017,205 @@ class TeamDayControlTests(unittest.TestCase):
         self.review_goal()
         self.assertEqual(self.run_control()["results"][0]["status"], "blocked")
         self.assertFalse(gateway.mutations())
+
+
+class StepRecordTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.path = self.root / "night-control.json"
+        self.state = self.root / "private"
+        self.now = datetime(2026, 12, 2, 3, tzinfo=timezone.utc)
+        self.doc = {"plan_id": "team-day-plan-20261202", "enabled": True,
+                    "approval_source": {"original": "preserve"}, "custom": ["keep"],
+                    "start_at": "2026-12-02T22:00:00+09:00", "end_at": "2026-12-03T08:00:00+09:00",
+                    "schedule_steps": [{"id": "market_research", "kind": "work", "status": "pending",
+                                        "due_at": "2026-12-02T10:00:00+09:00", "until": "2026-12-02T13:00:00+09:00"}]}
+        self.path.write_text(json.dumps(self.doc))
+        (self.root / "plan.md").write_text("User-owned plan text.\n")
+
+    def event(self, kind="started", operation="op-1", **changes):
+        value = {"operation_id": operation, "expected_revision": hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                 "step_id": "market_research", "event": kind, "observed_at": self.now.isoformat(),
+                 "evidence": "work/research.md#source-1", "next_action": "Check the next source."}
+        if kind != "accepted":
+            value["run_id"] = "run-current"
+        else:
+            value["handoff_id"] = "handoff-current"
+        value.update(changes)
+        return value
+
+    def record(self, event, apply=True):
+        return control.record_step(self.path, event, apply, state_dir=self.state, now=self.now)
+
+    def test_inspect_and_preview_are_read_only(self):
+        self.assertTrue(callable(getattr(control, "inspect_manifest", None)))
+        before = self.path.read_bytes()
+        view = control.inspect_manifest(self.path)
+        self.assertEqual(view["revision"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(view["stages"][0]["status"], "pending")
+        preview = self.record(self.event(), apply=False)
+        self.assertEqual(preview["command_status"], "planned")
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertFalse(self.state.exists())
+
+    def test_acceptance_does_not_claim_a_run_or_progress(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        result = self.record(self.event("accepted"))
+        step = json.loads(self.path.read_text())["schedule_steps"][0]
+        self.assertEqual(step["status"], "pending")
+        self.assertNotIn("run_id", step)
+        self.assertNotIn("updated_at", step)
+        self.assertEqual(step["acceptance"]["handoff_id"], "handoff-current")
+        self.assertEqual(result["work_status"], "pending")
+        self.assertEqual(json.loads(self.path.read_text())["custom"], ["keep"])
+
+    def test_replay_is_noop_and_changed_operation_conflicts(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        event = self.event()
+        self.record(event)
+        first = self.path.read_bytes()
+        event["expected_revision"] = "0" * 64
+        self.assertTrue(self.record(event)["replayed"])
+        self.assertEqual(self.path.read_bytes(), first)
+        with self.assertRaisesRegex(control.ControlError, "operation_conflict"):
+            self.record({**event, "evidence": "different evidence"})
+
+    def test_revision_conflict_can_retry_same_meaning_with_fresh_revision(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        event = self.event()
+        self.doc["custom"].append("new owner edit")
+        self.path.write_text(json.dumps(self.doc))
+        with self.assertRaisesRegex(control.ControlError, "revision_conflict"):
+            self.record(event)
+        event["expected_revision"] = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.assertEqual(self.record(event)["command_status"], "ok")
+        self.assertEqual(json.loads(self.path.read_text())["custom"][-1], "new owner edit")
+
+    def test_old_run_results_cannot_overwrite_new_run(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        self.record(self.event())
+        self.now += timedelta(minutes=1)
+        self.record(self.event(operation="op-new", run_id="run-new"))
+        for kind in ("progress", "completed"):
+            event = self.event(kind, operation="late-" + kind, outcome="partial")
+            if kind != "completed":
+                event.pop("outcome")
+            with self.assertRaisesRegex(control.ControlError, "run_mismatch"):
+                self.record(event)
+        self.assertEqual(json.loads(self.path.read_text())["schedule_steps"][0]["run_id"], "run-new")
+
+    def test_late_result_can_close_partial_without_starting_expired_work(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        self.record(self.event())
+        self.now += timedelta(hours=2)
+        with self.assertRaisesRegex(control.ControlError, "outside_step_window"):
+            self.record(self.event(operation="expired-start", run_id="new-run"))
+        result = self.record(self.event("completed", operation="close", outcome="partial"))
+        self.assertEqual(result["command_status"], "ok")
+        self.assertEqual(result["work_status"], "partial")
+        self.assertEqual(json.loads(self.path.read_text())["schedule_steps"][0]["status"], "completed")
+
+    def test_bad_scope_time_evidence_and_missing_run_are_rejected(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        variants = [{"plan_id": "another-plan"}, {"step_id": "unknown"}, {"run_id": ""},
+                    {"observed_at": (self.now + timedelta(minutes=1)).isoformat()}, {"evidence": ""},
+                    {"next_action": "x" * 501}, {"unexpected": "field"}, {"event": "in_progress"}]
+        original = self.path.read_bytes()
+        for change in variants:
+            with self.subTest(change=change), self.assertRaises(control.ControlError):
+                self.record(self.event(**change))
+        self.assertEqual(self.path.read_bytes(), original)
+        with self.assertRaises(control.ControlError):
+            self.record(self.event("completed", outcome="success"))
+
+    def test_view_failure_replay_repairs_only_managed_block(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        event = self.event()
+        real = control.sync_plan_view
+        with patch.object(control, "sync_plan_view", side_effect=OSError("disk unavailable")):
+            result = self.record(event)
+        self.assertEqual(result["command_status"], "partial")
+        applied = self.path.read_bytes()
+        self.assertEqual(json.loads(applied)["schedule_steps"][0]["status"], "running")
+        (self.root / "plan.md").write_text("User-owned plan text.\nNew user edit.\n")
+        with patch.object(control, "sync_plan_view", wraps=real):
+            self.assertEqual(self.record(event)["command_status"], "ok")
+        text = (self.root / "plan.md").read_text()
+        self.assertTrue(text.startswith("<!-- teamday:status:start -->"))
+        self.assertIn("User-owned plan text.\nNew user edit.\n", text)
+        self.assertEqual(text.count("<!-- teamday:status:start -->"), 1)
+        self.assertEqual(self.path.read_bytes(), applied)
+
+    def test_inspect_bounds_evidence_and_total_response(self):
+        step = self.doc["schedule_steps"][0]
+        self.doc["schedule_steps"] = [{**step, "id": "s" * 77 + f"{i:03}", "evidence": "가" * 2048,
+             "next_action": "나" * 500, "run_id": "r" * 256,
+             "acceptance": {"handoff_id": "h" * 256, "observed_at": self.now.isoformat(), "evidence": "private" * 500}}
+             for i in range(32)]
+        self.doc["next_action"] = "다" * 500
+        self.path.write_text(json.dumps(self.doc))
+        view = control.inspect_manifest(self.path)
+        self.assertLessEqual(len(json.dumps(view, ensure_ascii=False).encode()), 8192)
+        self.assertEqual(len(view["stages"]), 32)
+        self.assertEqual(view["stages"][0]["evidence_chars"], 2048)
+        self.assertEqual(view["stages"][0]["evidence_sha256"], hashlib.sha256(("가" * 2048).encode()).hexdigest())
+        self.assertNotIn("private", json.dumps(view))
+
+    def test_managed_view_is_first_and_preserves_legacy_body(self):
+        (self.root / "plan.md").write_text("# Work plan\n\n## 현재 단계\nOlder body stays.\n\n## Unknown section\nKeep this.\n")
+        self.record(self.event())
+        text = (self.root / "plan.md").read_text()
+        self.assertTrue(text.startswith("<!-- teamday:status:start -->"))
+        self.assertIn("## 이전 기록 — 현재 단계\nOlder body stays.", text)
+        self.assertIn("## Unknown section\nKeep this.", text)
+
+    def test_malformed_timestamp_is_a_safe_validation_error(self):
+        with self.assertRaises(Exception) as caught:
+            self.record(self.event(observed_at="not-a-time"))
+        self.assertIsInstance(caught.exception, control.ControlError)
+        self.assertEqual(str(caught.exception), "invalid_event_time")
+
+    def test_lost_manifest_write_reply_recovers_without_reapplying_event(self):
+        event = self.event()
+        save = control.atomic_save
+        def interrupted(path, value, **kwargs):
+            save(path, value, **kwargs)
+            if path == self.path:
+                raise OSError("manifest committed, response lost")
+        with patch.object(control, "atomic_save", side_effect=interrupted), self.assertRaises(OSError):
+            self.record(event)
+        original = self.path.read_bytes()
+        result = self.record(event)
+        self.assertTrue(result["replayed"])
+        self.assertEqual(result["command_status"], "ok")
+        self.assertEqual(self.path.read_bytes(), original)
+
+    def test_concurrent_commands_cannot_both_update_one_revision(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        barrier = Barrier(2)
+        first, second = self.event(operation="first"), self.event(operation="second")
+        def worker(event):
+            barrier.wait()
+            try:
+                return self.record(event)["command_status"]
+            except control.ControlError as exc:
+                return str(exc)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(worker, [first, second]))
+        self.assertEqual(results.count("ok"), 1, results)
+        self.assertTrue(any(r in {"target_busy", "revision_conflict"} for r in results), results)
+        self.assertEqual(control.inspect_manifest(self.path)["work_status"], "running")
+
+    def test_prepare_and_step_share_one_plan_lock(self):
+        self.assertTrue(callable(getattr(control, "record_step", None)))
+        with control.target_lock(self.state, "manifest", True):
+            with self.assertRaisesRegex(control.ControlError, "target_busy"):
+                self.record(self.event())
+            with self.assertRaisesRegex(control.ControlError, "target_busy"):
+                control.prepare_manifest(self.path, True, state_dir=self.state)
 
 
 if __name__ == "__main__":

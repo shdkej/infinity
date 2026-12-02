@@ -598,28 +598,280 @@ def schedule_steps(manifest):
             for key, due, until, kind in slots]
 
 
-def prepare_manifest(path, apply=False):
-    original = path.read_bytes()
-    manifest = read_json(path)
-    steps = schedule_steps(manifest)
-    if apply:
-        if path.read_bytes() != original:
-            raise ControlError("manifest_changed")
-        atomic_save(path, {**manifest, "schedule_steps": steps}, pretty=True)
-    return {"plan_id": manifest["plan_id"], "action": "prepare", "apply": apply,
-            "schedule_steps": steps}
+def manifest_snapshot(path):
+    path = Path(path)
+    if path.is_symlink():
+        raise ControlError("manifest_symlink")
+    raw = path.read_bytes()
+    manifest = json.loads(raw)
+    plan_id = manifest.get("plan_id", "")
+    if not isinstance(plan_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", plan_id):
+        raise ControlError("invalid_plan_id")
+    return manifest, hashlib.sha256(raw).hexdigest()
+
+
+def plan_directory(plan_id, state_dir=None):
+    return Path(state_dir).expanduser() if state_dir else Path.home() / ".local/state/openclaw/team-day" / plan_id
+
+
+def canonical_steps(manifest):
+    steps = manifest.get("schedule_steps", [])
+    if not isinstance(steps, list) or len(steps) > 32:
+        raise ControlError("invalid_schedule_steps")
+    result, seen = [], set()
+    for source in steps:
+        if not isinstance(source, dict):
+            raise ControlError("invalid_schedule_step")
+        step = dict(source)
+        if step.get("status") == "in_progress":
+            step["status"] = "running"
+        if (not isinstance(step.get("id"), str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", step["id"]) or
+                step["id"] in seen or step.get("status") not in {"pending", "running", "completed"} or
+                step.get("kind") not in {"work", "prepare", "review"}):
+            raise ControlError("invalid_schedule_step")
+        if parse_time(step["due_at"]) >= parse_time(step["until"]):
+            raise ControlError("invalid_schedule_window")
+        seen.add(step["id"])
+        result.append(step)
+    return result
+
+
+def inspect_manifest(path):
+    manifest, revision = manifest_snapshot(path)
+    steps = canonical_steps(manifest)
+    statuses = [step["status"] for step in steps]
+    work = "running" if "running" in statuses else "pending" if "pending" in statuses or not statuses else "completed"
+    if work == "completed":
+        work = "blocked" if any(s.get("outcome") == "blocked" for s in steps) else "partial" if any(s.get("outcome") == "partial" for s in steps) else work
+    view = {"command_status": "ok", "work_status": work, "plan_id": manifest["plan_id"], "revision": revision,
+            "summary": f"전체 {len(steps)}단계 중 종료 {statuses.count('completed')}개, 실행 중 {statuses.count('running')}개",
+            "next_action": str(manifest.get("next_action", ""))[:120]}
+    fields = ("id", "status", "kind", "due_at", "until", "run_id", "updated_at", "outcome")
+    for limit in (512, 128, 32, 0):
+        compact = []
+        for step in steps:
+            row = {key: step[key] for key in fields if key in step}
+            evidence = step.get("evidence", "")
+            if isinstance(evidence, str) and evidence:
+                row.update(evidence=evidence[:limit], evidence_chars=len(evidence),
+                           evidence_sha256=hashlib.sha256(evidence.encode()).hexdigest())
+            acceptance = step.get("acceptance") or {}
+            if isinstance(acceptance, dict):
+                row["acceptance"] = {k: acceptance[k] for k in ("handoff_id", "observed_at") if k in acceptance}
+                if not row["acceptance"]:
+                    row.pop("acceptance")
+            if limit == 0:
+                row = {k: v for k, v in row.items() if k in {"id", "status", "outcome", "evidence_chars", "evidence_sha256"}}
+            compact.append(row)
+        view["stages"] = compact
+        if limit < 512 or any(len(str(s.get("evidence", ""))) > limit for s in steps):
+            view["details_omitted"] = True
+        if len(json.dumps(view, ensure_ascii=False).encode()) <= 7600:
+            break
+    # Keep every stage identity/state even for an unusually large legacy plan.
+    for row in reversed(view["stages"]):
+        if len(json.dumps(view, ensure_ascii=False).encode()) <= 7600:
+            break
+        row.pop("evidence_sha256", None)
+        view["details_omitted"] = True
+    return view
+
+
+def sync_plan_view(path, view):
+    """Update one derived block; the manifest remains authoritative on failure."""
+    plan = Path(path).parent / "plan.md"
+    if not plan.exists():
+        return "absent"
+    if plan.is_symlink():
+        raise ControlError("plan_view_symlink")
+    original = plan.read_text(encoding="utf-8")
+    begin, end = "<!-- teamday:status:start -->", "<!-- teamday:status:end -->"
+    if original.count(begin) != original.count(end) or original.count(begin) > 1:
+        raise ControlError("plan_view_marker_conflict")
+    def line(value):
+        return " ".join(str(value).split()).replace("|", r"\|").replace("<", "&lt;")
+    rows = [begin, "현재 단계 (manifest 자동 표시)", "", "| 단계 | 상태 | 결과 |", "| --- | --- | --- |"]
+    rows += [f"| {line(s['id'])} | {line(s['status'])} | {line(s.get('outcome', ''))} |" for s in view["stages"]]
+    rows += ["", "다음 행동: " + line(view["next_action"]), end]
+    block = "\n".join(rows)
+    if begin in original:
+        left, right = original.index(begin), original.index(end)
+        if right < left:
+            raise ControlError("plan_view_marker_conflict")
+        text = original[:left] + block + original[right + len(end):]
+    else:
+        original_body = re.sub(r"(?m)^## 현재 단계[ \t]*$", "## 이전 기록 — 현재 단계", original)
+        text = block + "\n\n" + original_body
+    if text == original:
+        return "synced"
+    fd, temporary = tempfile.mkstemp(prefix=".teamday-view-", dir=plan.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            os.fchmod(stream.fileno(), plan.stat().st_mode & 0o777)
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if plan.read_text(encoding="utf-8") != original:
+            raise ControlError("plan_view_changed")
+        os.replace(temporary, plan)
+        descriptor = os.open(plan.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+    return "synced"
+
+
+def validate_step_event(event):
+    required = {"operation_id", "expected_revision", "step_id", "event", "observed_at", "evidence", "next_action"}
+    optional = {"run_id", "handoff_id", "outcome", "plan_id"}
+    if not isinstance(event, dict) or not required <= event.keys() or event.keys() - required - optional:
+        raise ControlError("invalid_step_event")
+    limits = {"operation_id": 128, "expected_revision": 64, "step_id": 80, "event": 16,
+              "observed_at": 64, "evidence": 2048, "next_action": 500, "run_id": 256,
+              "handoff_id": 256, "outcome": 16, "plan_id": 128}
+    for key, value in event.items():
+        if (not isinstance(value, str) or not value.strip() or len(value) > limits[key] or
+                any(ord(c) < 32 and c not in "\n\t" for c in value)):
+            raise ControlError("invalid_step_event_field")
+    if (not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", event["operation_id"]) or
+            not re.fullmatch(r"[a-f0-9]{64}", event["expected_revision"]) or
+            event["event"] not in {"accepted", "started", "progress", "completed"}):
+        raise ControlError("invalid_step_event")
+    if event["event"] == "accepted" and (not event.get("handoff_id") or event.get("run_id")):
+        raise ControlError("acceptance_requires_handoff_only")
+    if event["event"] in {"started", "progress"} and not event.get("run_id"):
+        raise ControlError("run_id_required")
+    if event["event"] == "completed":
+        if event.get("outcome") not in {"completed", "partial", "blocked"}:
+            raise ControlError("completion_outcome_required")
+    elif "outcome" in event:
+        raise ControlError("unexpected_outcome")
+    try:
+        parse_time(event["observed_at"])
+    except (ValueError, ControlError):
+        raise ControlError("invalid_event_time") from None
+    return hashlib.sha256(json.dumps({k: v for k, v in event.items() if k != "expected_revision"},
+                                     sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def record_step(path, event, apply=False, *, state_dir=None, now=None):
+    """Record supplied evidence, never dispatch work or infer native acceptance."""
+    path = Path(path)
+    meaning = validate_step_event(event)
+    manifest, _ = manifest_snapshot(path)
+    plan_id = manifest["plan_id"]
+    directory = plan_directory(plan_id, state_dir)
+    with target_lock(directory, "manifest", apply):
+        manifest, revision = manifest_snapshot(path)
+        if manifest["plan_id"] != plan_id or event.get("plan_id", plan_id) != plan_id:
+            raise ControlError("plan_scope_mismatch")
+        steps = canonical_steps(manifest)
+        matches = [i for i, s in enumerate(steps) if s["id"] == event["step_id"]]
+        if len(matches) != 1:
+            raise ControlError("step_scope_mismatch")
+        index, operation = matches[0], event["operation_id"]
+        step = steps[index]
+        record_path = directory / ("step-" + hashlib.sha256(operation.encode()).hexdigest() + ".json")
+        if record_path.is_symlink():
+            raise ControlError("receipt_symlink")
+        receipt = read_json(record_path) if record_path.exists() else None
+        if receipt and (receipt.get("event_hash") != meaning or receipt.get("manifest") != str(path.resolve())):
+            raise ControlError("operation_conflict")
+        marker = step.get("last_event") or {}
+        applied = bool(receipt and (receipt.get("status") == "committed" or revision == receipt.get("after_revision") or
+                       (marker.get("operation_id") == operation and marker.get("event_hash") == meaning)))
+        if not applied:
+            if revision != event["expected_revision"]:
+                raise ControlError("revision_conflict")
+            current = now or datetime.now(timezone.utc)
+            observed = parse_time(event["observed_at"])
+            if current.tzinfo is None or observed > current:
+                raise ControlError("invalid_event_time")
+            due, until = parse_time(step["due_at"]), parse_time(step["until"])
+            kind = event["event"]
+            if kind == "started" and not (due <= observed < until and due <= current < until):
+                raise ControlError("outside_step_window")
+            if kind != "accepted" and observed < due:
+                raise ControlError("event_before_step")
+            previous_time = step.get("updated_at")
+            if previous_time and observed < parse_time(previous_time):
+                raise ControlError("stale_step_event")
+            if kind in {"progress", "completed"} and step.get("run_id") and event.get("run_id") != step["run_id"]:
+                raise ControlError("run_mismatch")
+            if kind == "progress" and (step["status"] != "running" or not step.get("run_id")):
+                raise ControlError("progress_without_started_run")
+            if step["status"] == "completed":
+                raise ControlError("step_already_completed")
+            step["next_action"] = event["next_action"]
+            if kind == "accepted":
+                step["acceptance"] = {k: event[k] for k in ("operation_id", "handoff_id", "observed_at", "evidence")}
+            else:
+                step.update(status="completed" if kind == "completed" else "running",
+                            evidence=event["evidence"], updated_at=event["observed_at"])
+                if event.get("run_id"):
+                    step["run_id"] = event["run_id"]
+                if kind == "completed":
+                    step["outcome"] = event["outcome"]
+            step["last_event"] = {"operation_id": operation, "event_hash": meaning}
+            # Replace only the addressed step; preserve all unrelated/unknown fields.
+            manifest["schedule_steps"][index] = step
+            manifest["next_action"] = event["next_action"]
+            encoded = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+            receipt = {"plan_id": plan_id, "manifest": str(path.resolve()), "operation_id": operation,
+                       "event_hash": meaning, "before_revision": revision,
+                       "after_revision": hashlib.sha256(encoded).hexdigest(), "status": "prepared"}
+            if not apply:
+                return {"command_status": "planned", "work_status": step.get("outcome", step["status"]),
+                        "summary": "단계 기록을 검증했습니다. 아직 적용하지 않았습니다.", "next_action": event["next_action"],
+                        "revision": revision, "plan_id": plan_id, "operation_id": operation, "replayed": False}
+            atomic_save(record_path, receipt)
+            if manifest_snapshot(path)[1] != revision:
+                raise ControlError("revision_conflict")
+            atomic_save(path, manifest, pretty=True)
+        view = inspect_manifest(path)
+        result = {**view, "operation_id": operation, "replayed": applied,
+                  "work_status": step.get("outcome", step["status"]), "summary": "접수 기록만 저장했습니다." if event["event"] == "accepted" else "단계 실행 근거를 기록했습니다."}
+        if apply:
+            try:
+                result["plan_view"] = sync_plan_view(path, view)
+                atomic_save(record_path, {**receipt, "status": "committed"})
+            except (OSError, ControlError):
+                result.update(command_status="partial", summary="단계 기록은 반영했으며 상태 표시 갱신을 재시도해야 합니다.", plan_view="pending")
+        return result
+
+
+def prepare_manifest(path, apply=False, *, state_dir=None):
+    path = Path(path)
+    initial, _ = manifest_snapshot(path)
+    with target_lock(plan_directory(initial["plan_id"], state_dir), "manifest", apply):
+        manifest, revision = manifest_snapshot(path)
+        if manifest["plan_id"] != initial["plan_id"]:
+            raise ControlError("plan_scope_mismatch")
+        steps = schedule_steps(manifest)
+        if apply:
+            if manifest_snapshot(path)[1] != revision:
+                raise ControlError("manifest_changed")
+            atomic_save(path, {**manifest, "schedule_steps": steps}, pretty=True)
+        return {"plan_id": manifest["plan_id"], "action": "prepare", "apply": apply,
+                "schedule_steps": steps}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("prepare", "start", "stop", "status"))
+    parser.add_argument("action", choices=("prepare", "inspect", "start", "stop", "status"))
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--apply", action="store_true", help="apply mutations; default is read-only dry-run")
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            result = prepare_manifest(args.manifest, apply=args.apply)
+            result = prepare_manifest(args.manifest, apply=args.apply, state_dir=args.state_dir)
+        elif args.action == "inspect":
+            result = inspect_manifest(args.manifest)
         else:
             result = run_control(args.manifest, args.action, apply=args.apply, state_dir=args.state_dir)
     except Exception as exc:

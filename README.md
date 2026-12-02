@@ -85,25 +85,23 @@ dispatcher 점검은 exit 0만 보지 말고 JSON의 `invalid_state`를 확인�
 
 ## 기존 세션의 야간 Goal 제어
 
-`scripts/team_day_control.py`는 날짜별 단계표를 준비하고 기존 `agent:<agent_id>:main`의 야간 Goal을 시작·재개·종료합니다. SAM은 승인·기획·결과 회수를 맡습니다. 날짜별 부모의 `dispatcher_excluded: true`는 일반 dispatcher의 중복 배정을 막습니다. 전체 일과와 감독은 [일과 heartbeat](../knowledge-lab/source/openclaw-system/docs/runtime/SAM_TEAM_DAY_HEARTBEAT.md)가 소유합니다.
+에이전트는 [공통 명령 실행](docs/command-execution.md#일과장기-작업의-공통-절차)의 `teamday.control/step/checkpoint`를 호출합니다. 기존 `scripts/team_day_control.py`는 단계표와 기존 `agent:<agent_id>:main`의 야간 Goal 시작·재개·종료를 구현하며, 이미 등록된 시작·종료 예약과 호환됩니다. SAM은 승인·기획·검수와 전체 단계 기록을 맡습니다. 각 담당자는 자신의 원문 산출물을 보존하고 일정 파일을 직접 수정하지 않습니다. 날짜별 부모의 `dispatcher_excluded: true`는 일반 dispatcher의 중복 배정을 막습니다. 전체 일과와 감독은 [일과 heartbeat](../knowledge-lab/source/openclaw-system/docs/runtime/SAM_TEAM_DAY_HEARTBEAT.md)가 소유합니다.
 
 | 순서 | 담당 절차 | 완료 조건 |
 | --- | --- | --- |
-| 1. 당일 준비 | SAM이 승인 원장·manifest를 확인한 뒤 `prepare --apply` 실행 | `schedule_steps` 생성. 승인·Goal·예약은 생성하지 않음 |
+| 1. 당일 준비 | SAM이 승인 원장·manifest를 확인한 뒤 `teamday.control(action:prepare) --apply` 실행 | `schedule_steps` 생성. 승인·Goal·예약은 생성하지 않음 |
 | 2. 오후 기획·검수 | 기존 담당자의 조사·실험 결과로 Goal 작성, SAM이 완료 기준·범위·근거 검수 | 검수 대상 파일의 SHA와 검수 시각을 `goal_review`에 기록 |
-| 3. 야간 시작 | 예약이 `start --apply` 호출 | 활성 승인·허용 시간·주간 중지·검수 상태를 확인하고 실제 Goal/run 영수증 저장 |
-| 4. 마감 | 예약이 `stop --apply` 호출 | 소유 Goal pause, 실행 ID별 abort, 정지 재조회. 시작 계약이 미준비여도 마감은 수행 |
+| 3. 야간 시작 | 예약이 `teamday.control(action:start) --apply` 호출 | 활성 승인·허용 시간·주간 중지·검수 상태를 확인하고 실제 Goal/run 영수증 저장 |
+| 4. 마감 | 예약이 `teamday.control(action:stop) --apply` 호출 | 소유 Goal pause, 실행 ID별 abort, 정지 재조회. 시작 계약이 미준비여도 마감은 수행 |
 | 5. 익일 검수·계승 | SAM이 결과를 회수하고 이어갈 같은 Goal의 실제 영수증 연결 | 다음 날짜에 `resume_goal_id`와 `resume_receipt_file` 지정. 목적 변경은 이 재개 경로로 처리하지 않음 |
 
 ```bash
-python3 scripts/team_day_control.py prepare --manifest /absolute/path/night-control.json
-python3 scripts/team_day_control.py prepare --manifest /absolute/path/night-control.json --apply
-python3 scripts/team_day_control.py start --manifest /absolute/path/night-control.json --apply
-python3 scripts/team_day_control.py stop --manifest /absolute/path/night-control.json --apply
-python3 scripts/team_day_control.py status --manifest /absolute/path/night-control.json
+python3 scripts/command_runner.py --command teamday.control \
+  --intent-id team-day-plan-20261202 --command-id team-day-plan-20261202:inspect \
+  --args-json '{"manifest":"artifacts/team-day-plan-20261202/work/night-control.json","action":"inspect"}'
 ```
 
-기본값은 dry-run이며 `status`는 항상 조회만 합니다. `prepare`는 manifest의 시간대를 사용해 다음 단계표를 만듭니다. 각 단계는 `id`, `due_at`, `until`, `kind`, `status`를 가집니다. 같은 `id`·`due_at`의 상태·영수증은 보존하고, 새 단계만 `pending`으로 둡니다. 시각이 됐다는 이유로 승인이나 완료 상태를 만들지 않습니다.
+실제 plan ID·manifest를 사용합니다. 같은 형식의 `action`에 `prepare/start/stop/status`를 지정하며 변경은 `--apply`를 붙입니다. 기본값은 dry-run이고 `inspect/status`는 조회만 합니다. `prepare`는 manifest의 시간대를 사용해 다음 단계표를 만듭니다. 각 단계는 `id`, `due_at`, `until`, `kind`, `status`를 가집니다. 같은 `id`·`due_at`의 상태·영수증은 보존하고, 새 단계만 `pending`으로 둡니다. 시각이 됐다는 이유로 승인이나 완료 상태를 만들지 않습니다.
 
 | 단계 ID | 시작 → 처리 상한 | 종류 |
 | --- | --- | --- |
@@ -137,7 +135,7 @@ Manifest는 `plan_id`, 시간대가 있는 `start_at`·`end_at`, `approval_sourc
 
 재개 응답 유실 시에는 기존 소유 근거·고유 native note·현재 실행 ID를 대조한 `observed_resume_ownership`으로 마감을 수행할 수 있습니다. 이를 가짜 시작 영수증으로 바꾸지 않습니다. 새 Goal 시작의 응답이 끝내 유실된 경우에는 이 추정 복구를 적용하지 않습니다. 이미 종료를 검증한 날짜의 재호출은 `already_stopped`이며 이후 날짜의 실행을 끊지 않습니다. native API는 목적 revision의 원자적 비교를 제공하지 않으므로 SAM은 같은 Goal의 동시 수정을 피해야 합니다.
 
-검증은 `python3 -m unittest discover -s scripts -p 'test_team_day_control.py'`와 전체 `test_*.py` 테스트입니다. mock 검증과 미래 운영의 실제 착수·마감은 구분합니다.
+검증은 `python3 -m unittest discover -s scripts -p 'test_team_day*.py'`, `python3 -m unittest discover -s scripts -p 'test_command_runner.py'`와 전체 `test_*.py` 테스트입니다. 동시 기록·동일 ID의 입력 충돌·응답 유실·오래된 실행·마감·부분 저장 복구·큰 진행 기록의 보존을 확인합니다. mock 검증과 미래 운영의 실제 착수·마감은 구분합니다.
 
 ## 알려진 한계
 

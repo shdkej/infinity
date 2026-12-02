@@ -24,7 +24,15 @@ python3 scripts/command_runner.py plan.json
 python3 scripts/command_runner.py plan.json --apply
 ```
 
-첫 명령은 검증과 dry-run만 수행합니다. `--apply`는 등록된 명령만 실행하고 `data/command-runs.jsonl`에 결과를 기록합니다. 재실행 시 같은 `command_id`는 `noop/already_run`이 됩니다. Git push·공개 발송·비용·권한 변경·삭제는 이 레지스트리에 추가하기 전 별도 승인 계약을 만들어야 합니다.
+첫 명령은 검증과 dry-run만 수행합니다. `--apply`는 등록된 명령만 실행하고 `data/command-runs.jsonl`에 실행 전·후 영수증을 기록합니다. 같은 `command_id`와 같은 업무 입력은 이전 결과를 회수하며, ID만 같고 대상·업무 내용이 다르면 거절합니다. 응답 유실은 `unconfirmed`이며 복구가 명시된 명령만 같은 ID로 회수합니다. 실패는 nonzero로 반환합니다. Git push·공개 발송·비용·권한 변경·삭제는 기존 승인 경계를 따릅니다.
+
+명령 하나는 같은 검증 경로의 짧은 형식으로 호출할 수 있습니다. `command_id`는 임의 재시도마다 바꾸지 않고 해당 단계·결과 버전에서 유지합니다.
+
+```bash
+python3 scripts/command_runner.py --command teamday.control \
+  --intent-id team-day-plan-20261202 --command-id inspect-20261202 \
+  --args-json '{"manifest":"artifacts/team-day-plan-20261202/work/night-control.json","action":"inspect"}'
+```
 
 ## 명령 표면
 
@@ -36,6 +44,45 @@ python3 scripts/command_runner.py plan.json --apply
 - `context.pack.build`: 기존 Context Pack builder를 호출해 `zg` preflight·검색어·선택 경로를 생성하고 검증
 - `trace.execution.record`: 실제 Context Pack·검색어·Wiki/운영 로그·근거 경로를 표준 execution trace에 기록
 - `git.verify`: 로컬 HEAD와 `origin/main` SHA 비교
+- `teamday.control`: 기존 일과 manifest의 `inspect/prepare/status/start/stop`. 밤 시작·마감은 기존 `team_day_control.py`의 승인·기한·세션·영수증 검사를 재사용
+- `teamday.step`: 같은 manifest의 접수·실제 착수·진척·검수 결과를 잠금·revision 검사 후 기록하고 기존 `plan.md`의 현재 상태 표시 갱신
+- `teamday.checkpoint`: 지원되는 automation scratch API로 현재 상태를 짧게 조회하거나 같은 revision에 부분 병합. 전체 원문·이전 근거는 코드 안에서 보존
+
+## 일과·장기 작업의 공통 절차
+
+1. **조회:** `teamday.control`의 `inspect`로 단계·revision·다음 행동을 읽고 기존 native 경로로 승인·중지·실제 run을 확인합니다. 조회 성공은 업무 완료가 아닙니다.
+2. **기획·실행:** SAM이 질문·가설·완료 기준을 확인한 뒤 기존 담당자·세션에 한 번 인계합니다. `teamday.step`의 `accepted`는 접수 영수증만 남깁니다. 실제 run·첫 행동이 확인되면 `started`, 새 진척 근거가 있으면 `progress`를 기록합니다.
+3. **검수·이관:** 결과와 기준을 대조해 `completed`를 기록하고 `outcome`을 `completed/partial/blocked`로 구분합니다. 슬롯 종료는 목표 달성이 아닙니다. 미완료·남은 근거·다음 행동을 다음 단계로 넘기며 기한을 늘리지 않습니다.
+4. **기록·재진입:** `teamday.checkpoint`로 cursor·현재 검수 상태를 저장합니다. 다음 호출은 같은 기록과 실행 영수증부터 읽습니다. 긴 대화 전체·같은 실패를 반복 조회하지 않습니다.
+
+SAM만 일정 전체의 단계를 기록합니다. 각 담당자는 자신의 산출물·실행 근거·다음 행동을 제출하며 다른 담당자의 단계를 완료 처리하지 않습니다. 실행 ID·원문 근거의 진위와 결과의 품질 판정은 SAM의 검수 책임입니다. 명령은 이를 창작하거나 승인으로 바꾸지 않습니다.
+
+에이전트는 `night-control.json`과 `plan.md`의 현재 상태 영역을 인라인 Python·문자열 치환으로 고치지 않습니다. `teamday.step` 입력은 다음 형식입니다. `event`의 `operation_id`는 실행기가 `command_id`로 주입합니다.
+
+```json
+{
+  "manifest": "artifacts/team-day-plan-20261202/work/night-control.json",
+  "event": {
+    "expected_revision": "inspect가 반환한 실제 SHA256",
+    "step_id": "experiment",
+    "event": "started",
+    "run_id": "실제 착수한 기존 실행 ID",
+    "observed_at": "실제 첫 행동을 확인한 시간대 포함 시각",
+    "evidence": "검수한 원문·산출물 위치와 확인 결과",
+    "next_action": "같은 담당자가 할 다음 행동 하나"
+  }
+}
+```
+
+`accepted`에는 `run_id` 대신 실제 `handoff_id`를, `completed`에는 `outcome`을 추가합니다. 오래된 revision/run 결과는 덮어쓰지 않습니다. revision 충돌은 최신 상태를 다시 읽고 같은 의미·같은 command ID로 한 번만 재시도합니다. 입력 내용 자체를 바꾸는 판단은 새 operation입니다. manifest 저장 뒤 표시 갱신만 실패한 경우에도 같은 operation으로 회수하며 새 업무를 보내지 않습니다.
+
+진행 캐시는 `teamday.checkpoint`에 `manifest`, 해당 예약의 `job_id`를 주어 조회합니다. 쓰기는 조회된 `expected_revision`과 `patch`를 함께 넣고 `--apply`를 사용합니다. 허용 patch는 `slack_cursor/slack_cursors/handoff_receipts/work_watch/fingerprint`뿐입니다. 이전 notes·미상 필드는 보존하며, 잘린 응답을 재구성하거나 파일/DB 직접 쓰기로 우회하지 않습니다. 큰 원문은 모델에 출력하지 않습니다.
+
+같은 계획의 명령은 동시에 쓰지 않으며 다른 계획·dispatcher의 긴 작업은 별도로 진행합니다. 실행 원장 잠금은 영수증을 읽고 쓸 때만 잡습니다. checkpoint의 응답이 유실되면 기존 private receipt 영역에서 같은 요청의 결과를 회수합니다. 다른 요청이 뒤이어 저장된 경우 옛 patch를 최신 revision에 다시 적용하지 않고 `unconfirmed`로 남겨 현재 상태를 다시 검수합니다.
+
+[장기 작업 계획](../ARTIFACT_RULES.md#대형-작업-태스크-계획)의 작은 완료 단위·의존성·실제 근거·변경 이력·다음 행동 하나를 재사용합니다. task-plan의 `pending/active/done/skipped`는 계획 상태이고, schedule_steps의 `pending/running/completed`는 시간표 처리 상태입니다. 둘을 같은 필드로 쓰지 않습니다. 실행 영수증이나 단계 종료만으로 leaf를 done으로 바꾸지 않으며, JSON과 Markdown의 leaf ID·집계는 일치해야 합니다. 자동 확장에는 사용자가 명시한 유효 deadline이 필요하고, 일과에 50~60개 태스크를 일률적으로 강제하지 않습니다.
+
+사용자 알림은 `command_status` 대신 실제 `work_status`와 검수 근거로 작성합니다. `unknown`을 실패나 실행 중으로 단정하지 않고, 담당자·결과·남은 영향·다음 행동만 짧은 한국어로 전합니다. 상세 표현은 기존 [AGENT DAILY 채팅 가이드](../../knowledge-lab/source/openclaw-system/docs/projects/AGENT_DAILY_OPERATIONS_PRD.md#채팅보고인계-가이드)가 소유합니다.
 
 상태 원장은 계속 `INTENTS.yaml` 하나이며, 명령 실행기는 기존 dispatcher를 우회하지 않습니다. `role.fanout`은 네 역할의 공유 계약과 회수 지점을 고정하고, dispatcher/Genie가 네 역할을 실제로 병렬 인계한 뒤 synthesis·Red가 결과를 닫습니다.
 

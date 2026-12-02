@@ -55,3 +55,26 @@ commands:
     handler: git_verify
     required: []
     writes: []
+  teamday.control:
+    permission: L1
+    idempotency: none
+    recovery_safe: true
+    handler: teamday_execute
+    required: [manifest, action]
+    writes: [artifacts, native-owned-goal-receipts]
+  teamday.step:
+    permission: L1
+    idempotency: command_id
+    recovery_safe: true
+    retryable_results: [revision_conflict]
+    handler: teamday_execute
+    required: [manifest, event]
+    writes: [artifacts]
+  teamday.checkpoint:
+    permission: L1
+    idempotency: none
+    recovery_safe: true
+    retryable_results: [revision_conflict]
+    handler: teamday_execute
+    required: [manifest, job_id]
+    writes: [native-automation-scratch]
