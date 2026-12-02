@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 09:13 KST: 사용자가 지정한 주간 기간 승인은 유효하고 latest_stop_state=not_stopped; 원문 thread 확인(after 1796160000, hasMore=false)에서 새 중지 없음. 기존 12/2 row를 Waiting에서 Active로 전환했다. 고딘·피오·Windows의 첫 행동 증거를 받아 10:00 조사 인계와 정해진 종료시각 결과를 기록한다.
+      2026-12-02 10:15 KST: 12/2 only remains Active; source approval message 1796170349.208449 confirms the first displayed view count is the baseline for the existing approved organic action. Existing 09:15 reply and 09:23 post were recorded; do not duplicate. CMO first period/rebuttal research and PO One provisional candidate verified; both same-session followups are queued, not confirmed started. Continue existing runs and verify Windows exact execution ID/preservation receipt; day ends 18:00 KST.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
