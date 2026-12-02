@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 13:46 KST: keep the existing Pio main experiment run eb010582-dbf5-4e44-8e02-2767088c8c4c active through the existing 13:00–16:00 window. Actual first public-source search and official-store cross-check confirmed; report/receipt revision 38 JSON/hash verification PASS (report SHA 3f179e9c48836b0dd405674807a2387b3db9d392f9f4f35ac1ecd614c7ab0c9e; receipt SHA b4a4631305055c77891d0e248a01ae24690f3e8852082c49ca2f65f7f9bc9a5e), 0/10. This is progress, not stage completion; inspect final run/artifact before closing by 16:00 and record next step. Windows exact execution/preservation receipt remains unlinked; do not retry. Preserve the existing 18:00 day stop and unrelated stopped Threads experiment.
+      2026-12-02 13:59 KST: keep existing Pio main experiment run eb010582-dbf5-4e44-8e02-2767088c8c4c active through 16:00. Revision 41 report/receipt independently verified: JSON parse and hash match PASS (report SHA 7c42e83c46f50f1b182bc6f8f9bb9be8d965ecfe13b0c59c68851a384ac2843d; receipt SHA 7b517268a7b61c8595e1ead0ce60759872212dc60d567a977d6e51620b43a553), 0/10. FreeGraphPaper remains uncounted: first-public time/timezone unresolved despite maker-described browser flow and prior 11/13 exact-site listing. Report is still in_progress/active; this is not completion. Inspect latest terminal run/artifact and record C/A by 16:00. Preserve Windows unlinked receipt, no retry; do not resume stopped 11/28 Threads work; keep 18:00 day boundary.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
