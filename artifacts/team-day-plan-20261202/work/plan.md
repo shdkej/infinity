@@ -1,3 +1,8 @@
+## 현재 단계 · 15:06 KST — revision 59 검수·Pio run 지속
+- Same Pio session execution `99b12d20-1d34-4e0a-8e3d-ae686b9ee41e` completed a source-check batch in the continuing experiment. OpenTakeoff’s maker GitHub README says the existing browser/MCP product was migrating to a new format/hosted app on Dec 1 (“new app”), while old product existed earlier; repo history and Sep 19 privacy page provide earlier-public signals. New login gate; no install/signup or drawing upload. Excluded; 0/10.
+- Independently checked managed revision 59: report SHA `c0d37691e4e3e8e2956e814e772be593e3a9df8d3cce7222ae3d14b48296425d`, receipt SHA `8b5737455318f78189ffc262c7a6fd673b0ba250998345282bb661e4e86099c7`; JSON and embedded hash match PASS. Active/in_progress; cutoff remains 16:00 KST.
+- Windows remote run/preservation receipt remains unlinked; last view verified 21 at 13:51, later view unverified; no duplicate request/post.
+
 ## 현재 단계 · 15:05 KST — revisions 57–58 검수·Pio run 지속
 - Same Pio run `cad20bd5-6a3c-4396-bddc-b821f6f98e3b` remains active and has written managed revisions 57–58. Rev57 Toolfound/Xenmark: launch directory showed Dec 1, but maker docs/terms/changelog predate Dec 1; actual workflow requires login and a technical drawing upload, not attempted. Rev58 AromaPlatform: maker’s Dec 1 platform notice aggregates AromaController (since 2013) and AromaSearch (since 2024); no new component first launch/timezone, and web entry is login-gated. Both excluded; total 0/10.
 - Managed latest rev58 independently checked: report SHA `70917403e98e7b9cb0bf55e4c56d241b9521e30cb5368bce69db0659d4304028`, receipt SHA `78ad8befbdabe38647e55e56fb8af5681bee1e9d965e8dac6651359e369614fc`; JSON and embedded hash match PASS; in_progress/active. Cutoff remains 16:00 KST.
