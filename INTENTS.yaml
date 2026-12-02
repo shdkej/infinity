@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 14:59 KST: Pio same-session run 1efc25c2-b5de-472b-9d07-2cbd100df81a terminal. Revision 53: Newgrounds Tankmas is an annual event; Don't Kill the Wizard 12/1 11:23 EST converts to 12/2 01:23 KST. Both excluded; 0/10. Report SHA 4266dce78b6d469ac9b208c7a8ea59a5ae31b5b2d44c8cbe157ebd05563ffe70; receipt SHA 5021227e8800cfabeb728759c114b5685d268212a63560cdd9ac697f4f9626ca; JSON/hash PASS; status in_progress/active. Continue only if viable through 16:00. Windows latest verified view 21 at 13:51; exact run/preservation receipt and later view unlinked; no duplicate request/post. Keep 18:00 boundary; 11/28 stopped Threads stays stopped.
+      2026-12-02 15:00 KST: Pio same-session run cad20bd5-6a3c-4396-bddc-b821f6f98e3b actually started; first public lookup found InstantOwl and opened maker getting-started docs. This is start only; date/access/qualification and artifact unverified. Revision 53 remains 0/10. Keep running until 16:00 cutoff, verify result before claim. Windows last verified view 21 at 13:51; exact run/preservation receipt and subsequent count unlinked; no duplicate request/post. Preserve 18:00 boundary and 11/28 stop.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
