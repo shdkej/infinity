@@ -264,12 +264,13 @@ lanes:
   - id: team-day-plan-20261202
     title: 2026-12-02 날짜별 주간 실행 및 밤 제어
     task_name: 2026-12-02 날짜별 주간 실행 및 밤 제어
-    status: waiting
+    status: active
     waiting_on: agent
     waiting_reason: approved_scheduled_start
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
-    next_action: 2026-12-02 09:00 KST 기존 SAM 조정 세션에서 최신 승인·중지·종료 상태를 확인하고 당일만 Active로 전환해 기존 담당자에게 연결한다. 정해진 종료시각에 실제 종료 증거를 기록한다.
+    next_action: >-
+      2026-12-02 09:02 KST: focus active/not_stopped 및 source thread after 1796160000 hasMore=false 확인 후 기존 12/2 row만 Active로 전환. 기존 SAM 조정 세션 인계 accepted/queued(run be2da01f-cbfe-4046-ac15-61ce59bae56d); 실제 접수·첫 행동 회수 대기. 정해진 종료시각에 실제 종료 증거를 기록한다.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
@@ -562,7 +563,7 @@ lanes:
     detail: intents/active/team-day-plan-20261201.md
     artifact: artifacts/team-day-plan-20261201/work/plan.md
     next_action: >-
-      22:09 KST night-check: OS·Gateway UTC 13:09은 KST 22:09과 동일해 시계 불일치가 아니다. read-only controller status에서 기존 Marketing·Genie Goal 모두 active/run/receipt present 확인, 재전송은 하지 않았다. Marketing run의 실제 search 결과와 progress update에서 무료 공개 공식 공고 탐색·경험/대안 비교가 진행 중이다. Genie는 이전 저장 상태가 남은 managed Chrome 탭을 내용 열람 없이 닫고, fresh Playwright context에서 분석 동의 거부와 JSON 파일 검증을 진행한다고 보고했다; 로컬 기록은 빈 localStorage/분석 선택 화면까지 관측하며 최종 비교 receipt는 아직 미확인이다. direct Slack read는 context 오류로 불가; local mirror상 새 중지 표식은 없으나 live Slack 검증으로 표현하지 않는다. 승인된 existing Goal만 지속, 12/2 08:00 stop·08:10 review 유지. Windows 결과는 별도 미검증 대기.
+      12/2 07:45–07:46 KST recheck: approved night window remains valid through 08:00; live Slack reads of source and report threads after saved cursors both returned messages=[] and hasMore=false. No new stop, approval, or result. Marketing/Genie actual runs are done and SAM reviewed them; Windows exact execution result/preservation receipt remains unlinked. Keep existing stop at 08:00 and review at 08:10; no rerun or resend. The 12/2 period intent remains Waiting before 09:00 and can only be restored on that date within 09–18 after rereading approval and stop state.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지 잇는다.
@@ -645,15 +646,15 @@ lanes:
             goal_file: artifacts/team-day-plan-20261201/work/night-goals/genie.json
             goal_message_sha256: a5d4c4164590595f1a35b35b32a209f290eef8ba0a72b6b4bdb1dc9d42618947
             source_paths_verified: true
-        latest_stop_check: direct Slack read unavailable; visible local thread history contains no later user stop, but live marker remains unverified
+        latest_stop_check: '2026-12-02 07:45 KST live Slack read: source thread after saved cursor empty/hasMore=false; report thread after saved cursor empty/hasMore=false; no newer stop observed.'
         controller_status_at: '2026-12-01T20:13:07+09:00'
         controller_started: false
         active_runs: false
         start_receipts_present: false
         user_report_receipt: '1796123874.035099'
         user_report_sent_at: '2026-12-01T20:17:54+09:00'
-        latest_user_report_receipt: '1796124051.849139'
-        latest_user_report_sent_at: '2026-12-01T20:20:51+09:00'
+        latest_user_report_receipt: '1796165214.338519'
+        latest_user_report_sent_at: '2026-12-02T07:46:54+09:00'
         final_contract_commit: cef4c8b701638270a076761cf96cfe93fd3903ca
       night_execution_status: approved_contracts_ready_pending_2200_controller_start
       dispatcher_excluded: true

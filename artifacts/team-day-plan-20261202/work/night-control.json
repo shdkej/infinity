@@ -166,8 +166,10 @@
       "id": "morning_plan",
       "job_id": "21e84b11-645f-47db-8602-eac4dfbcab78",
       "kind": "prepare",
-      "status": "pending",
-      "until": "2026-12-02T10:00:00+09:00"
+      "status": "completed",
+      "until": "2026-12-02T10:00:00+09:00",
+      "updated_at": "2026-12-02T09:02:04+09:00",
+      "evidence": "2026-12-02T09:02 KST: focus active/not_stopped, source Slack thread queried after 1796160000 with hasMore=false; same day intent row transitioned to Active. Existing coordinator followup accepted/queued; actual handoff/first action not yet verified. prepare --apply completed; no approval or night goal fabricated."
     },
     {
       "due_at": "2026-12-02T10:00:00+09:00",

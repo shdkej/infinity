@@ -1,6 +1,6 @@
 # 2026-12-01 하루 계획 — 승인 실행 원장
 
-- 상태: Active / 고딘·피오의 기존 승인 야간 Goal은 완료, SAM 결과 검수 완료. Windows 원격 결과·보존 영수증은 별도 미확인. 다음 행동: 기존 12/2 08:00 종료 확인, 08:10 결과 검수; 승인·종료 시각은 유지.
+- 상태 (12/2 08:12 KST): 승인 야간 창 종료를 controller read-only로 재조회했다(고딘·피오 Goal complete, 활성 run 없음, receipt 있음). 두 기존 managed 원본·metadata/hash를 검수하고 CMO/Genie SAM 판정을 KL 12/2 review draft에 취합했다. source Slack thread 1796083410.407019는 after 1796131626.194039, report_thread 1796107649.481009는 after 1796166105.996319 조회, 모두 새 메시지 없음/hasMore=false; report thread 마지막 ts 1796166105.996319 (2026-12-01T23:01:45.996Z). KL 12/2 review 문서는 선택 경로만 commit/push했고 원격 main을 fetch해 SHA-256 일치 검증했다. `--record-published` 결과 원격 SHA/blob 영수증을 받았다. retention dry-run은 정리 후보 0건; `--apply`/삭제는 하지 않았다. shared checkout의 다른 변경은 건드리지 않았다. managed 결과 보존, 정리 안 함. Windows Genie 별도 실행 ID/보존 영수증 미확인. 오늘 판단: 신청 후 상태/다음 행동은 낮은 신뢰의 가설, n=5 실험은 별도 승인 전 금지; JSON export 검수는 파일 PASS이나 evidenceStatus UI 대조는 미확인 한계를 유지. 12/2 09:00 기간 업무는 승인 원문 확인 전 Waiting; 전날 Goal 재시작 금지.
 - 목적: 창업·사업자 지원정책을 찾는 사람이 실제로 겪는 문제, 현재 대안, 최근 시장 변화를 확인해 오늘 개선 후보를 고른다.
 - 이 파일은 승인된 하루 계획의 상세 원장이다. 09:03:30 KST Slack 발송 원문에 09:14:19.323 KST native block_action의 `approve` 선택이 확인됐다. 당시에는 ACK만 있었고 원장 row/dispatch 복구는 09:35 이후 시작해 09:47 KST 원격 반영했다. 기존 원본을 사용했으며 승인 버튼을 재요청하지 않았다.
 - 아래 출처 목록은 제안 작성 당시 조사 후보였다. 현재 직접 확인한 결과는 「12/1 승인 복구·착수」 로그에만 실제 조사 근거로 기록한다.
@@ -273,3 +273,17 @@
 - Genie run `5f2cba0a-ee5a-4e96-95c6-7e5d7d247e8a`은 첫 다운로드 실패 뒤 허용된 기존 Chrome/Playwright 등으로 원인을 좁히고 대체 다운로드·파일 열기 경로를 확인하며, 끝내 미해결인 항목만 근거와 함께 BLOCKED로 남기는 데 동의했다. 동일 export 기능에서 재현된 결함만 최소 수정·로컬 검증하며 추가 공개 배포·비용·권한 확대는 제외한다.
 - `night-goals/marketing.json`과 `night-goals/genie.json`은 controller 스키마에 맞게 `objective`, `success_criteria`, `scope`, `evidence` 각 필드를 비어 있지 않은 문자열 또는 문자열 목록으로 정리했다. `scripts/team_day_control.py`의 실제 `goal_message()` 검증에서 두 메시지가 생성되고 각 manifest source path 5개가 모두 존재했다. 최종 메시지 길이/SHA-256: Marketing 2,662자 / `9787dbf380cb4171b93800af7dc4c23cabb30567f9888bae1f3d7647e321b972`; Genie 3,448자 / `6a2e8d6d466b0b8315fd0c026d419511db869d4a62022f59b8ec3558e775c829`. JSON SHA-256: Marketing `8c19a73fe6f0d3114812289fae6c016ea95a082be2b7d8bc5b13d2a4de2db3ce`; Genie `5aea38aa9ae2867962afbc30d59c497fe020d7c78c4b1e57dca7b7a3e0374de7`.
 - 기존 plan과 INTENTS의 다음 행동·준비 상태를 위 결과에 맞춰 갱신한다. 12/1 22:00 KST 전까지 계약 준비만이며 실제 Goal/run 시작은 확인되지 않았다. cron·모델·권한·스킬·세션은 변경하지 않는다. 기존 22:00 controller 실행, 12/2 08:00 종료, 08:10 SAM 검수는 유지한다. 별도 주간 목표는 12/2 09:00부터다. 이 기록은 야간 본실행이나 완료 검증을 뜻하지 않는다.
+
+
+### 12/2 08:10 KST morning_review — 원본 검수·취합·다음 판단
+
+- **KL 게시/영수증:** 선택된 날짜별 검수 문서만 commit `e8fa06611821eb0c69a99a54ee9d80100c7671a0`으로 origin/main에 push. fetch 후 원격 본문 SHA-256 `5d6a5c267c07c65c99dab69ef9c9fcdbf3fade712755b6e7735a6199d84125e5`가 로컬과 일치했다. `agent_workspace_retention.py --record-published`가 remote SHA 및 blob SHA `8d96f1ca17dd2ad503a6373f873c522ca2d91973`을 확인했다(추가 stamped 산출물 없음). retention dry-run 결과 cleanup 0건; 삭제/격리 미실행.
+
+- controller status 재조회: 두 기존 Goal complete, 활성 run 없음, 기존 start/stop receipts 존재. 미종료 대상이 없어 controller stop 복구 불필요. 야간 시작/종료/검수 due_at·until과 처리 시각은 manifest `schedule_steps`에 기록.
+- 원본: 고딘 `teamday-cmo` r4 report/receipt/metadata hash 대조. 판정 PASS; 신청 후 결과/다음 행동 탐색은 단일 공개 자기보고 중심의 낮은 신뢰 가설이며 반복 수요·제품효과 미검증. 별도 사용자 모집 승인 전 제안된 실험은 실행 금지. 피오 `teamday-po` r3 report/live-export-check JSON·schema·해시 대조. 파일 검수 PASS, 세 필드가 파일 JSON에 있고 보고된 다운로드→재열기 증거가 있음. evidenceStatus는 상세 UI 값이 아니라 live data record와 비교했으므로 화면의 직접 대조는 미확인.
+- KL `agent_workspace_retention.py --prepare`는 두 output을 모아 12/2 review draft를 준비했으나 당시 둘 다 unreviewed로 감지했다. SAM 판정을 draft에 기록했다. 공유 KL checkout에 다수 무관 변경이 있어 remote publish/`--record-published` receipt를 만들지 않았다. 로컬 draft 편집은 남아 있으며 원격 게시 완료로 주장하지 않는다.
+- 보존/정리: CMO·Genie managed output은 followup/protected 상태로 보존. `--apply` 미실행. Windows Genie의 별도 Windows run ID, 정확한 결과 본문, 보존 영수증은 원격으로 확인되지 않아 WSL/서버 evidence와 분리해 미확인으로 유지.
+- 원문 확인: `channel=slack`, `accountId=default`, `target=channel:C0CE0DV9MM2`. 승인 source thread `1796083410.407019`는 1796131626.194039 이후 0건, `hasMore=false`; report thread `1796107649.481009` 최신 1796166105.996319 뒤 0건, `hasMore=false`. 두 조회 모두 이번 접근 가능 도구에서 성공했고 이후 새 중지/승인 메시지는 보이지 않았다.
+- 다음: 12/2 09:00 목표는 별도 기간 focus/승인 원문 및 실제 당일 허용창 검증 후 기존 행만 활성화한다. 이 단계에서 미래 승인을 선반영하거나 전날 Goal을 다시 열지 않는다.
+
+- 원문 결과 보고: source Slack thread `1796083410.407019`, 3줄 요약 발송 영수증 ts `1796166834.975529` (08:13:55 KST).

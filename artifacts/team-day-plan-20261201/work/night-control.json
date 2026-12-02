@@ -246,15 +246,19 @@
       "due_at": "2026-12-02T08:00:00+09:00",
       "id": "night_stop",
       "kind": "review",
-      "status": "pending",
-      "until": "2026-12-02T09:00:00+09:00"
+      "status": "completed",
+      "until": "2026-12-02T09:00:00+09:00",
+      "updated_at": "2026-12-02T08:00:18+09:00",
+      "evidence": "2026-12-02T08:00:18+09:00 read-only team_day_control.py status: Marketing and Genie goals complete, has_active_run=false, receipt_present=true; scheduled 08:00 stop condition confirmed by no active approved runs. No goal restart or new work."
     },
     {
       "due_at": "2026-12-02T08:10:00+09:00",
       "id": "morning_review",
       "kind": "review",
-      "status": "pending",
-      "until": "2026-12-02T09:00:00+09:00"
+      "status": "completed",
+      "until": "2026-12-02T09:00:00+09:00",
+      "updated_at": "2026-12-02T08:16:00+09:00",
+      "evidence": "08:10–08:12 KST: read-only controller status reconfirmed Marketing/Genie Goals complete, no active runs, receipts present. Source Slack thread 1796083410.407019 queried after 1796131626.194039: no newer messages, hasMore=false. Separate report_thread 1796107649.481009: latest message 1796166105.996319 (2026-12-01T23:01:45.996Z), then queried after it: no newer messages, hasMore=false. Reviewed both existing managed originals and metadata/hash evidence; KL retention --prepare created 2026-12-02 review draft. SAM PASS recorded for both with limits; managed outputs preserved. KL remote publish receipt unavailable (shared KL checkout has unrelated dirty changes); Windows Genie exact remote run/retention receipt unverified, not merged with WSL evidence. No cleanup or prior work restart. Three-line status sent to source Slack thread 1796083410.407019; receipt ts 1796166834.975529 (2026-12-02T08:13:55 KST)."
     }
   ]
 }
