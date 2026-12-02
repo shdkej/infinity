@@ -85,6 +85,7 @@ python3 scripts/command_runner.py --command teamday.checkpoint \
 ```
 
 실제 당일 plan과 현재 job을 사용합니다. `action`은 `teamday.control`에만 있으며 checkpoint 조회에는 넣지 않습니다. 쓰기 command ID는 검수한 결과 버전마다 정하고 재시도할 때 유지합니다.
+checkpoint 쓰기의 `--args-json`에는 `manifest`, `job_id`, `expected_revision`, `patch`만 넣습니다. 내부 함수용 `operation_id`를 추가하지 않습니다. 실행기가 CLI의 `--command-id`를 내부 operation으로 연결합니다.
 
 Windows 지니의 후속 요청은 모든 일과 예약이 중앙 15분 heartbeat의 위 `job_id`에 있는 `handoff_receipts.genie-remote`를 공유합니다. 담당자별 `plan_id/task_id/request_id`로 중복을 확인하며 다른 담당자의 실행은 지니 후속을 막지 않습니다. 전송을 확인한 `message_ts/requested_at`, 실제 응답·착수 시각, `status/next_check_at`을 남기고 15분 안에 오는 다음 기존 15분 예약 시각에 재확인합니다. 전송 응답이 불명확하면 원문 스레드에서 도착 여부부터 확인하며 자동 재전송하지 않습니다.
 
