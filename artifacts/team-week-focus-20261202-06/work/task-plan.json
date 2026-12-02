@@ -45,9 +45,7 @@
       "cycle_goal": "12/3 역할별 결과 회수와 다음 업무 연결",
       "estimated_minutes": 20,
       "max_minutes": 30,
-      "depends_on": [
-        "T1.2"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-day-plan-20261203/work/plan.md",
       "evidence_status": "planned",
       "validation": "해당 날짜의 역할별 실제 산출물·목표 격차·미확인을 원본 근거와 대조한다. 게시 조회·앱 개수·조사 완료를 접수만으로 인정하지 않는다.",
@@ -83,9 +81,7 @@
       "cycle_goal": "12/4 역할별 결과 회수와 다음 업무 연결",
       "estimated_minutes": 20,
       "max_minutes": 30,
-      "depends_on": [
-        "T2.2"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-day-plan-20261204/work/plan.md",
       "evidence_status": "planned",
       "validation": "해당 날짜의 역할별 실제 산출물·목표 격차·미확인을 원본 근거와 대조한다. 게시 조회·앱 개수·조사 완료를 접수만으로 인정하지 않는다.",
@@ -121,9 +117,7 @@
       "cycle_goal": "12/5 역할별 결과 회수와 다음 업무 연결",
       "estimated_minutes": 20,
       "max_minutes": 30,
-      "depends_on": [
-        "T3.2"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-day-plan-20261205/work/plan.md",
       "evidence_status": "planned",
       "validation": "해당 날짜의 역할별 실제 산출물·목표 격차·미확인을 원본 근거와 대조한다. 게시 조회·앱 개수·조사 완료를 접수만으로 인정하지 않는다.",
@@ -159,9 +153,7 @@
       "cycle_goal": "12/6 역할별 결과 회수와 다음 업무 연결",
       "estimated_minutes": 20,
       "max_minutes": 30,
-      "depends_on": [
-        "T4.2"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-day-plan-20261206/work/plan.md",
       "evidence_status": "planned",
       "validation": "해당 날짜의 역할별 실제 산출물·목표 격차·미확인을 원본 근거와 대조한다. 게시 조회·앱 개수·조사 완료를 접수만으로 인정하지 않는다.",
@@ -197,9 +189,7 @@
       "cycle_goal": "12/6 18:00 고딘 최종본·원문·체크리스트 검수",
       "estimated_minutes": 30,
       "max_minutes": 30,
-      "depends_on": [
-        "T5.2"
-      ],
+      "depends_on": [],
       "evidence": "고딘 최종본 경로를 실제 회수 후 기록",
       "evidence_status": "planned",
       "validation": "12/6 18:00 납품할 마케팅 플레이북의 당시 원문·성공/실패·반례와 현재 적용 조건·실행 절차·측정 지표를 실제 최종본으로 대조한다.",
@@ -216,10 +206,7 @@
       "cycle_goal": "23:55 주간 통합 및 23:59 종료 확인",
       "estimated_minutes": 20,
       "max_minutes": 30,
-      "depends_on": [
-        "T5.2",
-        "T6.1"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-week-focus-20261202-06/work/focus.json",
       "evidence_status": "planned",
       "validation": "12/6 23:55 주간 회수에서 Threads 비중복 실측 증가분, 고딘 최종본, 피오 날짜별 유효 앱 결과를 원본과 대조한다.",
@@ -236,9 +223,7 @@
       "cycle_goal": "23:55 주간 통합 및 23:59 종료 확인",
       "estimated_minutes": 10,
       "max_minutes": 30,
-      "depends_on": [
-        "T7.1"
-      ],
+      "depends_on": [],
       "evidence": "artifacts/team-day-plan-20261206/work/night-control.json",
       "evidence_status": "planned",
       "validation": "기존 12/6 23:59 종료 제어와 같은 서버/Windows 실행 대상을 확인한다. 예정된 시각·예약과 실제 종료 관측을 구분한다.",
@@ -264,6 +249,20 @@
         "T4.2",
         "T5.1",
         "T5.2",
+        "T6.1",
+        "T7.1",
+        "T7.2"
+      ]
+    },
+    {
+      "reason": "당일 독립 업무·고딘 납품·통합 마감·절대 종료가 전날/타 담당 미완료에 막히지 않게 전제 의존을 제거. 이전 결과는 참고 입력으로 회수하며 미완료도 부분 결과로 마감한다.",
+      "at": "2026-12-02T21:25:00+09:00",
+      "impact": "일별 독립 실행·납품·부분 결과 마감·절대 종료를 선행 작업의 완수와 분리한다. 실제 완료 상태와 기존 증거는 변경하지 않는다.",
+      "task_ids": [
+        "T2.1",
+        "T3.1",
+        "T4.1",
+        "T5.1",
         "T6.1",
         "T7.1",
         "T7.2"

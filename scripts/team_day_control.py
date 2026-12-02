@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timedelta, timezone
 import fcntl
 import hashlib
@@ -144,8 +144,8 @@ def parent_ready(repo_root, plan_id):
         "approved", "approved_night", "approved_day_and_night"}
 
 
-def check_start_contract(manifest, target, base, repo, now):
-    """Read current approval scope and reviewed Goal bytes before admission."""
+def check_weekly_scope(manifest, repo, now):
+    """Apply the same current weekly stop/deadline to preparation and admission."""
     focus_path = manifest.get("weekly_focus")
     if not focus_path and manifest.get("weekly_focus_required") is True:
         raise ControlError("weekly_focus_required")
@@ -165,6 +165,11 @@ def check_start_contract(manifest, target, base, repo, now):
             raise
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
             raise ControlError("weekly_focus_invalid") from None
+
+
+def check_start_contract(manifest, target, base, repo, now):
+    """Read current approval scope and reviewed Goal bytes before admission."""
+    check_weekly_scope(manifest, repo, now)
     if manifest.get("require_goal_review") is True:
         review = target.get("goal_review") or {}
         try:
@@ -577,7 +582,7 @@ def schedule_steps(manifest):
     close = (review or end) + timedelta(minutes=50)
     slots = [
         ("morning_plan", clock(9), clock(10), "prepare"),
-        ("market_research", clock(10), clock(13), "work"),
+        ("market_research", clock(9), clock(13), "work"),
         ("experiment", clock(13), clock(16), "work"),
         ("night_plan", clock(16), clock(17, 55), "prepare"),
         ("readiness", clock(17, 55), start, "prepare"),
@@ -593,9 +598,24 @@ def schedule_steps(manifest):
         if key in previous:
             raise ControlError("duplicate_schedule_step")
         previous[key] = step
-    return [{**previous.get((key, due.isoformat()), {"status": "pending"}),
-             "id": key, "due_at": due.isoformat(), "until": until.isoformat(), "kind": kind}
-            for key, due, until, kind in slots]
+    research = [step for step in previous.values() if step["id"] == "market_research" and
+                parse_time(step["due_at"]).astimezone(start.tzinfo).date() == start.date()]
+    if len(research) > 1:
+        raise ControlError("duplicate_schedule_step")
+    result = []
+    for key, due, until, kind in slots:
+        due_at = due.isoformat()
+        prior = previous.get((key, due_at), {"status": "pending"})
+        if key == "market_research" and research:
+            prior = research[0]
+            # Move only unused research windows. Native 10:00 checkpoint IDs and
+            # all prior evidence stay attached; receipt timestamps never move.
+            recorded = prior.get("status", "pending") != "pending" or any(field in prior for field in (
+                "acceptance", "receipt", "run_id", "last_event", "evidence", "updated_at", "started_at", "completed_at"))
+            if recorded:
+                due_at = prior["due_at"]
+        result.append({**prior, "id": key, "due_at": due_at, "until": until.isoformat(), "kind": kind})
+    return result
 
 
 def manifest_snapshot(path):
@@ -844,20 +864,110 @@ def record_step(path, event, apply=False, *, state_dir=None, now=None):
         return result
 
 
-def prepare_manifest(path, apply=False, *, state_dir=None):
+def check_refresh_scope(manifest, repo, now):
+    if manifest.get("enabled") is not True:
+        raise ControlError("disabled")
+    if not manifest.get("approval_source") or not parent_ready(repo, manifest["plan_id"]):
+        raise ControlError("parent_not_approved_active")
+    if now.tzinfo is None:
+        raise ControlError("timezone_required")
+    if now >= parse_time(manifest["end_at"]):
+        raise ControlError("outside_refresh_window")
+    check_weekly_scope(manifest, repo, now)
+
+
+def refreshed_binding(target, directory, rpc):
+    """Resolve an unused, idle incarnation of the exact approved main key.
+
+    This never migrates a Goal or recovers a lost execution receipt. The start
+    command still verifies the pinned incarnation before any native mutation.
+    The caller holds this target's controller lock until the manifest is saved.
+    """
+    agent = target.get("agent_id")
+    if (not isinstance(agent, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", agent) or
+            target.get("session_key") != "agent:" + agent + ":main" or
+            not isinstance(target.get("session_id"), str) or not target["session_id"]):
+        raise ControlError("existing_main_target_required")
+    response = retry_rpc(rpc, "sessions.describe", {"key": target["session_key"], "agentId": agent})
+    session = response.get("session") if isinstance(response, dict) else None
+    if (not isinstance(session, dict) or session.get("key") != target["session_key"] or
+            session.get("agentId") != agent or not isinstance(session.get("sessionId"), str) or
+            not re.fullmatch(r"[A-Za-z0-9_.:-]{1,256}", session["sessionId"])):
+        raise ControlError("session_identity_unconfirmed")
+    if session["sessionId"] == target["session_id"]:
+        return target
+    key = hashlib.sha256(target["session_key"].encode()).hexdigest()[:16]
+    receipt = directory / (key + ".json")
+    if receipt.is_symlink() or receipt.exists():
+        raise ControlError("session_binding_has_receipt")
+    if "resume_goal_id" in target or "resume_receipt_file" in target:
+        raise ControlError("session_binding_has_resume")
+    if session.get("isMain") is not True or session.get("subagentRole") or session.get("spawnedBy"):
+        raise ControlError("hidden_subagent")
+    runtime = session.get("agentRuntime")
+    if runtime and (not isinstance(runtime, dict) or runtime.get("id") not in {"codex", "pi"}):
+        raise ControlError("unsupported_runtime")
+    if active(session):
+        raise ControlError("session_busy")
+    if (session.get("hasActiveRun") is not False or session.get("activeRunIds") != [] or
+            session.get("status") not in {"idle", "done", "killed", "error", "aborted", "completed"}):
+        raise ControlError("session_idle_unconfirmed")
+    goal = session.get("goal")
+    if goal is not None and (not isinstance(goal, dict) or goal.get("status") != "complete"):
+        raise ControlError("existing_goal")
+    return {**target, "session_id": session["sessionId"]}
+
+
+def prepare_manifest(path, apply=False, *, state_dir=None, refresh_sessions=False,
+                     rpc=call_rpc, repo_root=None, now=None):
     path = Path(path)
     initial, _ = manifest_snapshot(path)
-    with target_lock(plan_directory(initial["plan_id"], state_dir), "manifest", apply):
+    directory = plan_directory(initial["plan_id"], state_dir)
+    repo = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    if not isinstance(refresh_sessions, bool):
+        raise ControlError("invalid_refresh_sessions")
+    def observed_now():
+        return now if now is not None else datetime.now(timezone.utc)
+    with target_lock(directory, "manifest", apply), ExitStack() as locks:
         manifest, revision = manifest_snapshot(path)
         if manifest["plan_id"] != initial["plan_id"]:
             raise ControlError("plan_scope_mismatch")
         steps = schedule_steps(manifest)
+        result = {"plan_id": manifest["plan_id"], "action": "prepare", "apply": apply,
+                  "schedule_steps": steps}
+        prepared = {**manifest, "schedule_steps": steps}
+        if refresh_sessions:
+            check_refresh_scope(manifest, repo, observed_now())
+            targets = manifest.get("targets")
+            if (not isinstance(targets, list) or not targets or
+                    any(not isinstance(t, dict) or not isinstance(t.get("session_key"), str) for t in targets) or
+                    len({t["session_key"] for t in targets}) != len(targets)):
+                raise ControlError("invalid_targets")
+            prepared["targets"], bindings = [], []
+            for target in targets:
+                row = {"agent_id": target.get("agent_id")}
+                updated = target
+                try:
+                    key = hashlib.sha256(target["session_key"].encode()).hexdigest()[:16]
+                    locks.enter_context(target_lock(directory, key, apply))
+                    updated = refreshed_binding(target, directory, rpc)
+                    row["status"] = "unchanged" if updated is target else "refreshed" if apply else "planned"
+                    if updated is not target:
+                        row.update(previous_session_id=target["session_id"], session_id=updated["session_id"])
+                except ControlError as exc:
+                    row.update(status="unconfirmed" if str(exc) == "rpc_unconfirmed" else "blocked", reason=str(exc))
+                prepared["targets"].append(updated)
+                bindings.append(row)
+            failed = any(r["status"] in {"blocked", "unconfirmed"} for r in bindings)
+            result.update(session_bindings=bindings, command_status="partial" if failed else "ok" if apply else "planned",
+                          work_status="unknown", summary="기존 담당자 세션 연결을 확인했습니다. 업무를 새로 시작하지 않았습니다.")
         if apply:
             if manifest_snapshot(path)[1] != revision:
                 raise ControlError("manifest_changed")
-            atomic_save(path, {**manifest, "schedule_steps": steps}, pretty=True)
-        return {"plan_id": manifest["plan_id"], "action": "prepare", "apply": apply,
-                "schedule_steps": steps}
+            if refresh_sessions:
+                check_refresh_scope(manifest, repo, observed_now())
+            atomic_save(path, prepared, pretty=True)
+        return result
 
 
 def main():
@@ -866,10 +976,15 @@ def main():
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--apply", action="store_true", help="apply mutations; default is read-only dry-run")
+    parser.add_argument("--refresh-sessions", action="store_true",
+                        help="prepare only: refresh unused, idle approved main session bindings")
     args = parser.parse_args()
     try:
+        if args.refresh_sessions and args.action != "prepare":
+            raise ControlError("refresh_requires_prepare")
         if args.action == "prepare":
-            result = prepare_manifest(args.manifest, apply=args.apply, state_dir=args.state_dir)
+            result = prepare_manifest(args.manifest, apply=args.apply, state_dir=args.state_dir,
+                                      refresh_sessions=args.refresh_sessions)
         elif args.action == "inspect":
             result = inspect_manifest(args.manifest)
         else:
@@ -880,7 +995,8 @@ def main():
     failed = {"error", "unconfirmed", "mismatch"}
     if args.apply and args.action == "start":
         failed.update({"pending", "blocked"})
-    return int(result.get("status") == "error" or any(x["status"] in failed for x in result.get("results", [])))
+    return int(result.get("status") == "error" or result.get("command_status") == "partial" or
+               any(x["status"] in failed for x in result.get("results", [])))
 
 
 if __name__ == "__main__":

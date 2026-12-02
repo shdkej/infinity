@@ -48,6 +48,32 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(result['work_watch']['checked_at'], self.args['patch']['work_watch']['checked_at'])
         self.assertEqual(result['content_sha256'], hashlib.sha256(self.writes[-1]['content'].encode()).hexdigest())
 
+    def test_worker_summary_exposes_bounded_completion_and_next_action_evidence(self):
+        fields = {'remaining_work': False, 'completion_scope': 'approved_goal',
+                  'check_act_evidence': 'work/result.md#check-act', 'next_action': '다음 승인 목표를 확인한다.',
+                  'reason': '승인된 목표의 완료 기준을 검수함', 'evidence': 'work/result.md',
+                  'resume_condition': '다음 승인 구간 시작', 'wait_kind': 'scheduled'}
+        self.content['work_watch']['workers'] = {'pio': {
+            'state': 'complete', **fields, 'notes': 'PRIVATE42', 'raw_response': 'PRIVATE42'}}
+        before = copy.deepcopy(self.content)
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        self.assertEqual({key: result['workers']['pio'][key] for key in fields}, fields)
+        self.assertEqual(result['workers']['pio']['state'], 'complete')
+        self.assertNotIn('PRIVATE42', json.dumps(result))
+        self.assertEqual(self.content, before)
+        self.assertFalse(self.writes)
+
+        self.content['work_watch']['workers'] = {
+            f'worker-{index}': {key: '긴근거' * 1000 for key in fields} for index in range(12)}
+        before = copy.deepcopy(self.content)
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        self.assertEqual(len(result['workers']), 8)
+        for worker in result['workers'].values():
+            for key in fields:
+                self.assertEqual(worker[key], before['work_watch']['workers']['worker-0'][key][:256])
+        self.assertEqual(self.content, before)
+        self.assertFalse(self.writes)
+
     def test_lost_write_response_is_recovered_without_second_write(self):
         def lost(method, params):
             result = self.rpc(method, params)

@@ -368,7 +368,7 @@ def git_verify(_: dict[str, Any]) -> dict[str, Any]:
 
 def teamday_arguments(name, args, intent_id, command_id):
     """Bind every daily operation to the existing manifest of this plan."""
-    allowed = {"teamday.control": {"manifest", "action"},
+    allowed = {"teamday.control": {"manifest", "action", "refresh_sessions"},
                "teamday.step": {"manifest", "event"},
                "teamday.checkpoint": {"manifest", "job_id", "patch", "expected_revision"}}
     if name not in allowed or not isinstance(args, dict) or args.keys() - allowed[name]:
@@ -383,6 +383,9 @@ def teamday_arguments(name, args, intent_id, command_id):
         raise ValueError("plan_scope_mismatch")
     if name == "teamday.control" and args.get("action") not in {"inspect", "prepare", "status", "start", "stop"}:
         raise ValueError("invalid_control_action")
+    if name == "teamday.control" and "refresh_sessions" in args and (
+            args["action"] != "prepare" or not isinstance(args["refresh_sessions"], bool)):
+        raise ValueError("invalid_refresh_sessions")
     if name == "teamday.step":
         from team_day_control import ControlError, validate_step_event
         event = {**args.get("event", {}), "operation_id": command_id}
@@ -414,9 +417,12 @@ def teamday_execute(args):
         elif supplied["action"] == "inspect":
             result = inspect_manifest(path)
         elif supplied["action"] == "prepare":
-            prepare_manifest(path, apply=apply)
+            options = {"refresh_sessions": supplied["refresh_sessions"]} if "refresh_sessions" in supplied else {}
+            prepared = prepare_manifest(path, apply=apply, **options)
             result = inspect_manifest(path)
-            if not apply:
+            result.update({key: prepared[key] for key in (
+                "session_bindings", "command_status", "work_status", "summary") if key in prepared})
+            if not apply and prepared.get("command_status") != "partial":
                 result["command_status"] = "dry_run"
         else:
             result = run_control(path, supplied["action"], apply=apply)

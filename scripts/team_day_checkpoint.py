@@ -102,7 +102,9 @@ def summarize(job_id, revision, raw, current):
                                  ('plan_id', 'phase', 'checked_at', 'fingerprint')}
         workers = watch.get('workers') or {}
         summary['workers'] = {str(key)[:80]: {field: short(value.get(field)) for field in
-                                   ('state', 'execution_id', 'progress_version', 'progress_due_at', 'recheck_at')}
+                                   ('state', 'execution_id', 'progress_version', 'progress_due_at', 'recheck_at',
+                                    'remaining_work', 'completion_scope', 'check_act_evidence', 'next_action',
+                                    'reason', 'evidence', 'resume_condition', 'wait_kind')}
                               for key, value in list(workers.items())[:8]
                               if isinstance(value, dict)} if isinstance(workers, dict) else {}
     return summary

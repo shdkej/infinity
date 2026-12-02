@@ -39,7 +39,7 @@ class Gateway:
         self.sessions[f"agent:{agent}:main"] = {
             "key": f"agent:{agent}:main", "agentId": agent,
             "sessionId": f"session-{agent}", "status": "done",
-            "hasActiveRun": False, "activeRunIds": [], "goal": None,
+            "hasActiveRun": False, "activeRunIds": [], "goal": None, "isMain": True,
         }
 
     def __call__(self, method, params):
@@ -950,7 +950,7 @@ class TeamDayControlTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
         expected = [
             ("morning_plan", "2026-12-02T09:00:00+09:00", "2026-12-02T10:00:00+09:00", "prepare"),
-            ("market_research", "2026-12-02T10:00:00+09:00", "2026-12-02T13:00:00+09:00", "work"),
+            ("market_research", "2026-12-02T09:00:00+09:00", "2026-12-02T13:00:00+09:00", "work"),
             ("experiment", "2026-12-02T13:00:00+09:00", "2026-12-02T16:00:00+09:00", "work"),
             ("night_plan", "2026-12-02T16:00:00+09:00", "2026-12-02T17:55:00+09:00", "prepare"),
             ("readiness", "2026-12-02T17:55:00+09:00", "2026-12-02T22:00:00+09:00", "prepare"),
@@ -998,6 +998,278 @@ class TeamDayControlTests(unittest.TestCase):
         stop = next(s for s in result["schedule_steps"] if s["id"] == "night_stop")
         self.assertEqual(stop["until"], "2026-12-07T00:49:00+09:00")
         self.assertEqual(stop["kind"], "review")
+
+    def test_prepare_opens_unstarted_research_at_nine_and_keeps_ten_checkpoint(self):
+        self.document.update(start_at="2026-12-03T22:00:00+09:00", end_at="2026-12-04T08:00:00+09:00")
+        self.document["schedule_steps"] = [{
+            "id": "market_research", "due_at": "2026-12-03T10:00:00+09:00",
+            "until": "2026-12-03T13:00:00+09:00", "kind": "work", "status": "pending",
+            "job_id": "existing-ten-am-checkpoint", "custom": "preserve"}]
+        self.save()
+        control.prepare_manifest(self.manifest, True, state_dir=self.state)
+        prepared = json.loads(self.manifest.read_text())
+        step = next(s for s in prepared["schedule_steps"] if s["id"] == "market_research")
+        self.assertEqual(step["due_at"], "2026-12-03T09:00:00+09:00")
+        self.assertEqual(step["job_id"], "existing-ten-am-checkpoint")
+        self.assertEqual(step["custom"], "preserve")
+        self.assertEqual(prepared["approval_source"], self.document["approval_source"])
+        observed = "2026-12-03T09:07:00+09:00"
+        result = control.record_step(self.manifest, {
+            "operation_id": "approved-morning-research", "expected_revision": hashlib.sha256(self.manifest.read_bytes()).hexdigest(),
+            "step_id": "market_research", "event": "started", "run_id": "existing-main-run",
+            "observed_at": observed, "evidence": "work/research.md#first-source", "next_action": "두 번째 출처 검수"},
+            True, state_dir=self.state, now=datetime.fromisoformat(observed))
+        self.assertEqual(result["work_status"], "running")
+        self.assertFalse(self.gateway.calls)
+
+    def test_prepare_preserves_research_execution_completion_and_acceptance_time(self):
+        self.document.update(start_at="2026-12-02T22:00:00+09:00", end_at="2026-12-03T08:00:00+09:00")
+        base = {"id": "market_research", "due_at": "2026-12-02T10:00:00+09:00",
+                "until": "2026-12-02T13:00:00+09:00", "kind": "work", "job_id": "ten-am-checkpoint"}
+        records = [{"status": "running", "run_id": "real-run", "evidence": "work/research.md"},
+                   {"status": "completed", "outcome": "partial", "run_id": "real-run", "evidence": "work/check-act.md"},
+                   {"status": "pending", "acceptance": {"handoff_id": "native-receipt", "observed_at": "2026-12-02T09:15:00+09:00"}},
+                   {"status": "pending", "receipt": {"run_id": "legacy-receipt"}}]
+        for record in records:
+            with self.subTest(record=record):
+                source = {**base, **record}
+                self.document["schedule_steps"] = [source]
+                self.save()
+                control.prepare_manifest(self.manifest, True, state_dir=self.state)
+                saved = json.loads(self.manifest.read_text())
+                self.assertEqual(next(s for s in saved["schedule_steps"] if s["id"] == "market_research"), source)
+        previous_day = {**base, "due_at": "2026-12-01T10:00:00+09:00", **records[1]}
+        self.document["schedule_steps"] = [previous_day]
+        fresh = next(s for s in control.schedule_steps(self.document) if s["id"] == "market_research")
+        self.assertEqual(fresh["due_at"], "2026-12-02T09:00:00+09:00")
+        self.assertEqual(fresh["status"], "pending")
+        self.assertNotIn("run_id", fresh)
+
+    def refresh_sessions(self, *, apply=True, now=START, rpc=None):
+        return control.prepare_manifest(
+            self.manifest, apply=apply, state_dir=self.state, refresh_sessions=True,
+            rpc=rpc or self.gateway, repo_root=self.repo, now=now)
+
+    def rollover(self):
+        self.gateway.sessions["agent:marketing:main"]["sessionId"] = "new-marketing-session"
+
+    def test_prepare_repairs_idle_main_rollover_then_start_uses_new_identity(self):
+        self.rollover()
+        self.assertEqual(self.run_control()["results"][0]["reason"], "session_changed")
+        original = copy.deepcopy(self.document)
+        result = self.refresh_sessions(now=START - timedelta(hours=1))
+        self.assertEqual(result["session_bindings"][0]["status"], "refreshed")
+        self.assertFalse(self.gateway.mutations())
+        saved = json.loads(self.manifest.read_text())
+        original["targets"][0]["session_id"] = "new-marketing-session"
+        self.assertEqual({k: v for k, v in saved.items() if k != "schedule_steps"}, original)
+        self.assertEqual(self.run_control()["results"][0]["status"], "started")
+        self.assertEqual(self.gateway.mutations("chat.send")[0][1]["sessionId"], "new-marketing-session")
+
+    def test_prepare_rollover_preview_writes_nothing_and_does_not_review_goal(self):
+        self.rollover()
+        self.document["require_goal_review"] = True
+        self.save()
+        (self.repo / "marketing-goal.json").unlink()
+        before = self.manifest.read_bytes()
+        result = self.refresh_sessions(apply=False)
+        self.assertEqual(result["session_bindings"][0]["status"], "planned")
+        self.assertEqual(self.manifest.read_bytes(), before)
+        self.assertFalse(self.state.exists())
+        self.assertFalse(self.gateway.mutations())
+        self.refresh_sessions()
+        self.assertNotIn("goal_review", json.loads(self.manifest.read_text())["targets"][0])
+        self.assertEqual(self.run_control()["results"][0]["reason"], "goal_review_not_ready")
+
+    def test_rollover_rejects_identity_busy_goal_and_unknown_session_states(self):
+        self.rollover()
+        session = copy.deepcopy(self.gateway.sessions["agent:marketing:main"])
+        variants = [
+            {"key": "agent:other:main"}, {"agentId": "other"}, {"agentId": None},
+            {"isMain": False}, {"isMain": None}, {"spawnedBy": "other"}, {"subagentRole": "worker"},
+            {"agentRuntime": {"id": "unsupported"}}, {"sessionId": ""},
+            {"hasActiveRun": True}, {"activeRunIds": ["existing-run"]},
+            {"status": "queued"}, {"status": "unknown"}, {"hasActiveRun": None},
+            {"goal": {"id": "ongoing", "status": "paused"}}, {"goal": "invalid"}]
+        for change in variants:
+            with self.subTest(change=change):
+                self.save()
+                self.gateway.sessions["agent:marketing:main"] = {**session, **change}
+                result = self.refresh_sessions()
+                self.assertEqual(result["session_bindings"][0]["status"], "blocked")
+                self.assertEqual(json.loads(self.manifest.read_text())["targets"][0]["session_id"], "session-marketing")
+        self.assertFalse(self.gateway.mutations())
+
+    def test_rollover_never_retargets_started_or_unconfirmed_receipts(self):
+        self.start()
+        key = hashlib.sha256(b"agent:marketing:main").hexdigest()[:16]
+        receipt = self.state / (key + ".json")
+        started = json.loads(receipt.read_text())
+        self.rollover()
+        self.gateway.sessions["agent:marketing:main"].update(
+            status="done", hasActiveRun=False, activeRunIds=[], goal=None)
+        for state in (started, {k: v for k, v in started.items() if k != "start_receipt"}, {}):
+            with self.subTest(state_keys=list(state)):
+                receipt.write_text(json.dumps(state))
+                before = receipt.read_bytes()
+                result = self.refresh_sessions()
+                self.assertEqual(result["session_bindings"][0]["reason"], "session_binding_has_receipt")
+                self.assertEqual(receipt.read_bytes(), before)
+                self.assertEqual(json.loads(self.manifest.read_text())["targets"][0]["session_id"], "session-marketing")
+
+    def test_rollover_preserves_pending_resume_target(self):
+        self.rollover()
+        self.document["targets"][0].update(resume_goal_id="previous", resume_receipt_file="previous.json")
+        self.save()
+        result = self.refresh_sessions()
+        self.assertEqual(result["session_bindings"][0]["reason"], "session_binding_has_resume")
+        self.assertEqual(json.loads(self.manifest.read_text())["targets"], self.document["targets"])
+        self.assertFalse(self.gateway.mutations())
+
+    def test_rollover_one_busy_target_does_not_block_other_idle_target(self):
+        self.add_target("genie")
+        self.rollover()
+        self.gateway.sessions["agent:marketing:main"].update(status="running", hasActiveRun=True)
+        self.gateway.sessions["agent:genie:main"]["sessionId"] = "new-genie-session"
+        result = self.refresh_sessions()
+        self.assertEqual([s["status"] for s in result["session_bindings"]], ["blocked", "refreshed"])
+        self.assertEqual(result["command_status"], "partial")
+        self.assertEqual([t["session_id"] for t in json.loads(self.manifest.read_text())["targets"]],
+                         ["session-marketing", "new-genie-session"])
+
+    def test_rollover_respects_approval_deadline_and_weekly_stop(self):
+        self.rollover()
+        before = self.manifest.read_bytes()
+        for status, approval in [("waiting", "approved_day_and_night"), ("active", "pending")]:
+            self.write_plan(status, approval)
+            with self.assertRaisesRegex(control.ControlError, "parent_not_approved_active"):
+                self.refresh_sessions()
+            self.assertEqual(self.manifest.read_bytes(), before)
+        self.write_plan()
+        with self.assertRaisesRegex(control.ControlError, "outside_refresh_window"):
+            self.refresh_sessions(now=END)
+        focus = self.set_weekly_focus()
+        focus["latest_stop_state"]["state"] = "stopped_by_user"
+        (self.repo / "focus.json").write_text(json.dumps(focus))
+        with self.assertRaisesRegex(control.ControlError, "weekly_focus_stopped_or_closed"):
+            self.refresh_sessions()
+        self.assertFalse(self.gateway.calls)
+
+    def test_rollover_rechecks_manifest_and_approval_after_native_read(self):
+        self.rollover()
+        gateway = self.gateway
+        for change in ("manifest", "approval"):
+            with self.subTest(change=change):
+                self.save()
+                self.write_plan()
+                def rpc(method, params):
+                    result = gateway(method, params)
+                    if change == "manifest":
+                        updated = json.loads(self.manifest.read_text())
+                        updated["user_note"] = "preserve concurrent edit"
+                        self.manifest.write_text(json.dumps(updated))
+                    else:
+                        self.write_plan(approval="pending")
+                    return result
+                with self.assertRaises(control.ControlError):
+                    self.refresh_sessions(rpc=rpc)
+                saved = json.loads(self.manifest.read_text())
+                self.assertEqual(saved["targets"][0]["session_id"], "session-marketing")
+                if change == "manifest":
+                    self.assertEqual(saved["user_note"], "preserve concurrent edit")
+
+    def test_rollover_holds_target_lock_through_manifest_save(self):
+        self.rollover()
+        save = control.atomic_save
+        key = hashlib.sha256(b"agent:marketing:main").hexdigest()[:16]
+        observed = []
+        def saving(path, value, **kwargs):
+            if path == self.manifest:
+                with self.assertRaisesRegex(control.ControlError, "target_busy"):
+                    with control.target_lock(self.state, key, True):
+                        pass
+                observed.append(True)
+            return save(path, value, **kwargs)
+        with patch.object(control, "atomic_save", side_effect=saving):
+            self.refresh_sessions()
+        self.assertEqual(observed, [True])
+
+    def test_same_incarnation_keeps_busy_owned_goal_unchanged(self):
+        self.start()
+        receipts = {p.name: p.read_bytes() for p in self.state.glob("*.json")}
+        self.gateway.calls.clear()
+        result = self.refresh_sessions()
+        self.assertEqual(result["session_bindings"][0]["status"], "unchanged")
+        self.assertEqual(receipts, {p.name: p.read_bytes() for p in self.state.glob("*.json")})
+        self.assertFalse(self.gateway.mutations())
+
+    def test_rollover_completed_goal_is_allowed_but_a_second_rollover_is_still_blocked_at_start(self):
+        self.rollover()
+        session = self.gateway.sessions["agent:marketing:main"]
+        session["goal"] = {"id": "done-goal", "status": "complete"}
+        self.assertEqual(self.refresh_sessions()["session_bindings"][0]["status"], "refreshed")
+        session["sessionId"] = "third-marketing-session"
+        self.assertEqual(self.run_control()["results"][0]["reason"], "session_changed")
+        self.assertFalse(self.gateway.mutations())
+
+    def test_rollover_ambiguous_or_foreign_targets_are_never_queried(self):
+        original = copy.deepcopy(self.document)
+        self.document["targets"].append(copy.deepcopy(self.document["targets"][0]))
+        self.save()
+        with self.assertRaisesRegex(control.ControlError, "invalid_targets"):
+            self.refresh_sessions()
+        self.document = original
+        self.document["targets"][0]["session_key"] = "agent:marketing:subagent:other"
+        self.save()
+        self.assertEqual(self.refresh_sessions()["session_bindings"][0]["reason"], "existing_main_target_required")
+        self.assertFalse(self.gateway.calls)
+
+    def test_rollover_unavailable_native_state_is_unconfirmed_without_retargeting(self):
+        self.rollover()
+        self.gateway.fail_describe.add("agent:marketing:main")
+        result = self.refresh_sessions()
+        self.assertEqual(result["session_bindings"][0]["status"], "unconfirmed")
+        self.assertEqual(result["command_status"], "partial")
+        self.assertEqual(json.loads(self.manifest.read_text())["targets"], self.document["targets"])
+        self.assertFalse(self.gateway.mutations())
+
+    def test_rollover_cannot_pass_live_target_lock(self):
+        self.rollover()
+        key = hashlib.sha256(b"agent:marketing:main").hexdigest()[:16]
+        with control.target_lock(self.state, key, True):
+            result = self.refresh_sessions()
+        self.assertEqual(result["session_bindings"][0]["reason"], "target_busy")
+        self.assertFalse(self.gateway.calls)
+        self.assertEqual(json.loads(self.manifest.read_text())["targets"], self.document["targets"])
+
+    def test_rollover_weekly_stop_during_native_read_prevents_save(self):
+        self.rollover()
+        focus = self.set_weekly_focus()
+        before = self.manifest.read_bytes()
+        def rpc(method, params):
+            result = self.gateway(method, params)
+            focus["latest_stop_state"]["state"] = "stopped_by_user"
+            (self.repo / "focus.json").write_text(json.dumps(focus))
+            return result
+        with self.assertRaisesRegex(control.ControlError, "weekly_focus_stopped_or_closed"):
+            self.refresh_sessions(rpc=rpc)
+        self.assertEqual(self.manifest.read_bytes(), before)
+
+    def test_cli_partial_refresh_fails_and_refresh_cannot_be_added_to_start(self):
+        self.rollover()
+        self.gateway.sessions["agent:marketing:main"]["hasActiveRun"] = True
+        prepare = control.prepare_manifest
+        def preparing(path, **kwargs):
+            return prepare(path, **kwargs, rpc=self.gateway, repo_root=self.repo, now=START)
+        for action, reason in [("prepare", "session_busy"), ("start", "refresh_requires_prepare")]:
+            argv = ["team_day_control", action, "--manifest", str(self.manifest),
+                    "--state-dir", str(self.state), "--refresh-sessions", "--apply"]
+            output = io.StringIO()
+            with patch.object(sys, "argv", argv), redirect_stdout(output), patch.object(control, "prepare_manifest", side_effect=preparing):
+                self.assertEqual(control.main(), 1)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["session_bindings"][0]["reason"] if action == "prepare" else result["reason"], reason)
+        self.assertFalse(self.gateway.mutations())
 
 
     def test_changed_reviewed_goal_does_not_replay_an_old_start_payload(self):

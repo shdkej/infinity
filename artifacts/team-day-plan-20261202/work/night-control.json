@@ -30,10 +30,12 @@
       "agent_id": "marketing",
       "goal_file": "night-goals/marketing.json",
       "goal_review": {
-        "reason": "당일 조사·실험 뒤 SAM이 실제 입력과 완료 기준을 검수하고 reviewed_at/goal_sha256을 기록한다.",
-        "status": "draft"
+        "status": "ready",
+        "goal_sha256": "af158067b689cb884fa02af2ab856e89a19c79a38590bd3467d4d757c95f426e",
+        "reviewed_at": "2026-12-02T21:18:32+09:00",
+        "reason": "사용자 12/2 운영 복구 요청에 따라 Codex가 실제 낮 보고서·주간 승인·기존 야간 창과 대조해 목표 축소를 복구하고 입력·완료 기준·제약을 검수함. 실제 착수는 기존22시 제어에서 확인."
       },
-      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "session_id": "6a566572-cccc-45cc-8461-6cc51e30318f",
       "session_key": "agent:marketing:main",
       "source_artifacts": [
         "plan.md",
@@ -46,8 +48,10 @@
       "agent_id": "genie",
       "goal_file": "night-goals/genie.json",
       "goal_review": {
-        "reason": "당일 조사·실험 뒤 SAM이 실제 입력과 완료 기준을 검수하고 reviewed_at/goal_sha256을 기록한다.",
-        "status": "draft"
+        "status": "ready",
+        "goal_sha256": "32e59d964713fc4eedb783bde90a2da2eab3ad4bebf37a9a9d1d25bdeaa97e8a",
+        "reviewed_at": "2026-12-02T21:18:32+09:00",
+        "reason": "사용자 12/2 운영 복구 요청에 따라 Codex가 실제 낮 보고서·주간 승인·기존 야간 창과 대조해 목표 축소를 복구하고 입력·완료 기준·제약을 검수함. 실제 착수는 기존22시 제어에서 확인."
       },
       "session_id": "f731b339-91bc-40e3-bbf3-53b81fdebd38",
       "session_key": "agent:genie:main",

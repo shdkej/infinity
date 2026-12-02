@@ -89,6 +89,54 @@ class TeamDayCommandTests(unittest.TestCase):
         self.assertEqual(result['status'], 'fail')
         self.assertEqual(result['results'][0]['command_status'], 'unconfirmed')
 
+    def test_prepare_refresh_option_reaches_controller_and_preserves_binding_result(self):
+        request = self.plan('teamday.control', {'manifest': self.relative, 'action': 'prepare',
+                                              'refresh_sessions': True})
+        binding = {'agent_id': 'marketing', 'status': 'refreshed',
+                   'previous_session_id': 'old', 'session_id': 'current'}
+        with patch.object(team_day_control, 'prepare_manifest', return_value={
+                'session_bindings': [binding], 'command_status': 'ok',
+                'work_status': 'unknown', 'summary': '세션 연결을 확인했습니다.'}) as prepare:
+            result = command_runner.run(request, True)
+        self.assertEqual(result['status'], 'pass')
+        row = result['results'][0]
+        self.assertEqual(row['session_bindings'], [binding])
+        self.assertEqual(row['command_status'], 'succeeded')
+        self.assertEqual(row['work_status'], 'unknown')
+        prepare.assert_called_once_with(self.path, apply=True, refresh_sessions=True)
+
+    def test_partial_refresh_is_not_hidden_by_successful_inspect(self):
+        for apply in (False, True):
+            with self.subTest(apply=apply):
+                request = self.plan('teamday.control', {'manifest': self.relative, 'action': 'prepare',
+                                                      'refresh_sessions': True}, operation=f'refresh-{apply}')
+                with patch.object(team_day_control, 'prepare_manifest', return_value={
+                        'session_bindings': [{'agent_id': 'marketing', 'status': 'blocked', 'reason': 'session_busy'}],
+                        'command_status': 'partial', 'work_status': 'unknown'}):
+                    result = command_runner.run(request, apply)
+                self.assertEqual(result['status'], 'fail')
+                self.assertEqual(result['results'][0]['command_status'], 'unconfirmed')
+                self.assertEqual(result['results'][0]['session_bindings'][0]['reason'], 'session_busy')
+
+    def test_refresh_option_requires_boolean_and_prepare_action(self):
+        cases = [('prepare', 'true'), ('prepare', 1), ('prepare', None),
+                 ('start', True), ('status', False), ('stop', True), ('inspect', True)]
+        with patch.object(team_day_control, 'prepare_manifest') as prepare:
+            for action, refresh in cases:
+                with self.subTest(action=action, refresh=refresh):
+                    result = command_runner.run(self.plan('teamday.control', {
+                        'manifest': self.relative, 'action': action, 'refresh_sessions': refresh}), True)
+                    self.assertEqual(result['status'], 'rejected')
+        prepare.assert_not_called()
+
+    def test_prepare_without_refresh_retains_existing_offline_path(self):
+        request = self.plan('teamday.control', {'manifest': self.relative, 'action': 'prepare'})
+        with patch.object(team_day_control, 'prepare_manifest', return_value={}) as prepare:
+            result = command_runner.run(request, False)
+        self.assertEqual(result['status'], 'pass')
+        self.assertEqual(result['results'][0]['command_status'], 'dry_run')
+        prepare.assert_called_once_with(self.path, apply=False)
+
 
 if __name__ == '__main__':
     unittest.main()

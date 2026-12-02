@@ -57,6 +57,8 @@ python3 scripts/command_runner.py --command teamday.control \
 
 SAM만 일정 전체의 단계를 기록합니다. 각 담당자는 자신의 산출물·실행 근거·다음 행동을 제출하며 다른 담당자의 단계를 완료 처리하지 않습니다. 실행 ID·원문 근거의 진위와 결과의 품질 판정은 SAM의 검수 책임입니다. 명령은 이를 창작하거나 승인으로 바꾸지 않습니다.
 
+`teamday.control`의 `action:prepare`에 `refresh_sessions:true`를 주면 같은 승인 담당자의 현재 main 세션 연결을 확인합니다. 승인 Active 계획에서 실제 idle·미완료 Goal 없음·해당 계획 시작/종료/재개 영수증 없음이 확인된 대상만 갱신합니다. 실행이나 Goal을 새로 시작하지 않으며, 이미 시작된 대상·미확정 영수증·재개 연결은 보존합니다. 대상별 `session_bindings`와 `command_status`를 확인하고, 일부 차단을 전체 성공으로 보고하지 않습니다. 기본 prepare는 세션 조회 없이 기존 단계표만 준비합니다.
+
 에이전트는 `night-control.json`과 `plan.md`의 현재 상태 영역을 인라인 Python·문자열 치환으로 고치지 않습니다. `teamday.step` 입력은 다음 형식입니다. `event`의 `operation_id`는 실행기가 `command_id`로 주입합니다.
 
 ```json
