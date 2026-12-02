@@ -192,12 +192,12 @@
       "kind": "work",
       "status": "running",
       "until": "2026-12-02T16:00:00+09:00",
-      "run_id": "eb010582-dbf5-4e44-8e02-2767088c8c4c",
+      "run_id": "22465268-75ab-4bf8-9058-4a011b6d5773",
       "handoff_id": "a01b5fc3-43af-488a-ba08-ef4c64127686",
-      "handoff_status": "same_owner_execution_confirmed_active",
+      "handoff_status": "same_owner_continuation_actual_execution_confirmed",
       "handoff_accepted_at": "2026-12-02T13:09:00+09:00",
-      "updated_at": "2026-12-02T13:59:00+09:00",
-      "evidence": "2026-12-02 13:59 KST: same Pio main execution eb010582-dbf5-4e44-8e02-2767088c8c4c remains active; managed revision 41 independently checked: report SHA-256 7c42e83c46f50f1b182bc6f8f9bb9be8d965ecfe13b0c59c68851a384ac2843d, receipt SHA-256 7b517268a7b61c8595e1ead0ce60759872212dc60d567a977d6e51620b43a553; JSON parse and embedded report hash match PASS. FreeGraphPaper maker describes a public browser flow, but exact same-site public listing predates the claimed Dec 1 date and first-release timezone/time are unresolved, so it is not counted. New qualifiers 0, cumulative 0/10. Receipt remains in_progress/active, not complete. Continue unchanged experiment window to 16:00; inspect terminal run/latest artifact and handoff C/A by cutoff. No new workers/sessions/Goals/crons or prohibited actions; Windows exact receipt remains unlinked; stopped 11/28 Threads experiment remains stopped."
+      "updated_at": "2026-12-02T14:20:00+09:00",
+      "evidence": "2026-12-02 14:20 KST: prior Pio experiment run eb010582-dbf5-4e44-8e02-2767088c8c4c terminal run-failed-before-reply timeout after its 30-minute sleep; this is not completion. Continued within same existing agent:genie:main only. New actual run 22465268-75ab-4bf8-9058-4a011b6d5773 began and its first discovery check selected AltoPaint from free Daily Launch 2026-12-01 ranking; official Daily Launch product timeline/App Store history dates first v1.0 Oct 23 and later updates, so excluded. Managed revision 42 report SHA-256 6d4d532e22b2bd3d1a03a4b4238b6ec8650550c7473c433a0bce680a2f8b0f70; receipt SHA-256 6fdd9e23f78aac4253ea03f16298b13470fa4bed545c156d84908704dd39c983; JSON parse and embedded report hash match PASS; count 0/10, in_progress/active. Continue through existing 16:00 cutoff and inspect final result/C-A. Windows thread history shows 13:51 view 21 and SAM 14:15 request; current direct Slack read failed provider/account context, so later reply/view unverified. Reactions do not prove execution. No duplicate Windows request or post; exact Windows run/preservation receipt stays unlinked. 11/28 stopped Threads work remains stopped."
     },
     {
       "due_at": "2026-12-02T16:00:00+09:00",
