@@ -1,9 +1,10 @@
-## 현재 단계 · 11:32 KST — PO revision 15 검수 및 다음 run 대기
-- **승인·창:** 12/2 direct-period approval 유지. 제공된 11:30 감독 인계의 source/report 원문 조회는 각각 성공·`hasMore=false`, 새 중지 보고 없음. `market_research` 10:00–13:00, 일과 09:00–18:00 KST. Windows exact remote run/result/preservation receipt 미연결, 재요청·재실행 금지.
-- **피오 하위 run:** `ca7efcc1-a567-437b-9e89-eae3063f5d3b` 종료 확인. Managed report revision 15, 신규 통과 0건·최종 0/10. Fivo는 10/24 공식 문서 및 X 원문 403/실사용 미검증으로 미계수, Citeora는 10/10 공식 리소스 기록으로 제외. 보고서 SHA `a9897075a4e1e655f49cd0bc5c4b5313f51ae3835ccca6f07fdc64ecdfd7e5b7`, receipt SHA `64b5c8fd1e4d21e16508da7f4ddc07c97fb087962042aebe4407264b2eeeec87`; transcript/local report·receipt 검증 일치.
-- **다음 행동:** 기존 `agent:genie:main`에 남은 13:00 전 무료 공개 출처 탐색과 공식 날짜·가용성·실사용 흐름 검증을 요청. 기존 `agent:genie:main`의 새 actual run `36cc46e3-33ff-44de-8e6a-3126b0e1f470`은 11:36 KST에 신규 공개 출처 대상 검색 도구 호출을 시작함. 첫 쿼리는 British Accent Generator 출시/공식 기능 및 Scrapewise 관련 lead; 검색 결과·후보 판정은 아직 미확인. 기존 lead 반복·기준 완화 금지.
-- **다음 확인:** 첫 실제 도구 호출로 run 시작은 확인했으며 검색 결과·공식 원문·managed revision/해시는 아직 미확인. 해당 run 결과를 확인해 13:00 cutoff 내 검수. 13:00까지 시작 증거가 없거나 source yield가 포화면 실제 미달/대기 상태를 기록해 다음 기존 승인 단계에 인계.
-- **운영 기록 한계:** 기존 heartbeat `work_watch` scratch 접근은 owner authority 거부를 반환함. 권한 우회나 DB 직접 변경 없이 이 plan 및 night-control에만 관측 사실을 남김.
+## 현재 단계 · 11:38 KST — market_research 조기 종료·C/A 완료
+- **승인·창:** 12/2 direct-period approval 유지; 11:30 감독 인계의 source/report 원문 조회 성공, `hasMore=false`, 새 중지 보고 없음. 10:00–13:00 market_research 안에서 조사 배치를 11:37에 조기 종료. 다음 기존 일정은 13:00 `experiment`; 일과 종료 18:00 KST.
+- **피오 실제 실행:** 기존 `agent:genie:main` run `36cc46e3-33ff-44de-8e6a-3126b0e1f470` 종료 확인(terminal transcript, 11:35–11:37 KST 조사). 새 무료 출처 AsioLaunch의 날짜 배정/자기작성·비검증 약관을 확인하고 6개 lead를 공식 날짜·과거 공개·사용 조건에 대조. 신규 통과 0건, 최종 **0/10**. 기존 잠정 후보는 재검토/변경하지 않음.
+- **산출물:** Genie workspace report revision 17; report SHA-256 `8f705f5ea0276718047b9964e099c999a3658d6d19a5e21ec89f26eda3414ec7`; receipt SHA-256 `54c39a39baf8708a5310e4a62ea05a36c857d637df87a800689adcac77af35e5`. SAM이 실제 파일 해시와 receipt JSON을 재검증했고, report hash 일치.
+- **C/A:** 날짜형 launch directory는 최초 공개·품질을 입증하지 않는다는 근거를 추가. 후보들이 과거 출시/기존 공개/인덱스 불일치로 확인되어 weak lead를 더 늘리지 않고 이 조사 배치를 조기 종료. 이것은 당일/주간의 10개/50개 목표 전체 완료가 아님. 새로운 Goal/session/cron이나 지출·계정·설치·외부 접촉은 없음.
+- **남은 한계:** report의 current managed state는 `in_progress/active=true`; final 수 0/10이며 시장 전체 커버리지를 뜻하지 않음. Windows exact remote run/result/preservation receipt는 미연결, 재요청·재실행 금지.
+- **운영 기록 한계:** heartbeat `work_watch` scratch는 owner 권한 거부로 접근 불가. 권한 우회/DB 직접 수정 없이 날짜별 plan/manifest/Intent만 갱신.
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
@@ -149,3 +150,10 @@
 - 같은 `agent:genie:main` 후속은 run `36cc46e3-33ff-44de-8e6a-3126b0e1f470`으로 실행 중이며, 11:36 KST 신규 후보 공개 검색의 첫 도구 호출을 관측. 검색 결과 및 managed artifact 갱신은 아직 미확인.
 - Windows run/result/preservation receipt는 여전히 미연결.
 - Heartbeat `work_watch` scratch 접근은 owner 권한 거부로 실패. 직접 수정·우회하지 않았고, plan/manifest만 갱신.
+
+
+## 11:38 KST — market_research C/A
+- 기존 Pio main run `36cc46e3-33ff-44de-8e6a-3126b0e1f470`이 종료됐다. AsioLaunch 12/1 board 및 공식/이전 공개 근거 검증 결과, 신규 적격 후보 0건·최종 0/10.
+- managed revision 17 report/receipt의 JSON 및 report SHA 일치를 독립 재검증했다. C/A는 날짜 배정 directory listing을 출시 근거로 삼지 않고 저수율 경로를 종료하는 것.
+- market_research schedule step 완료(11:37 KST 조기 종료). 다음은 기존 13:00 `experiment` 단계이며, 일과/주간 전체는 미완료.
+- Windows 실행·보존 영수증 미연결은 별도 유지.

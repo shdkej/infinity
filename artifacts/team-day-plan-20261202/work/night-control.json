@@ -176,13 +176,14 @@
       "id": "market_research",
       "job_id": "7c464fbc-aa00-4c7a-9844-eb816e762443",
       "kind": "work",
-      "status": "running",
+      "status": "completed",
       "until": "2026-12-02T13:00:00+09:00",
-      "updated_at": "2026-12-02T11:36:00+09:00",
-      "evidence": "2026-12-02 11:36 KST: prior run ca7efcc1-a567-437b-9e89-eae3063f5d3b terminal; revision 15 report/receipt hashes and JSON verified. New same-owner agent:genie:main run 36cc46e3-33ff-44de-8e6a-3126b0e1f470 has an actual web search tool call for a new launch lead (British Accent Generator) and Scrapewise; result/candidate verification/artifact update not yet observed. Stage remains open until 13:00 KST. Windows exact run/result/preservation receipt unlinked; no retry.",
+      "updated_at": "2026-12-02T11:38:00+09:00",
+      "evidence": "2026-12-02 11:37 KST: existing Pio main run 36cc46e3-33ff-44de-8e6a-3126b0e1f470 terminal transcript confirms AsioLaunch 12/1 source-policy and six lead checks; new qualifiers 0, final 0/10. Managed report revision 17 SHA 8f705f5ea0276718047b9964e099c999a3658d6d19a5e21ec89f26eda3414ec7; receipt SHA 54c39a39baf8708a5310e4a62ea05a36c857d637df87a800689adcac77af35e5; SAM verified JSON and report hash match. Research batch intentionally ended early after date-slot/older-product lead saturation; this is not whole day/week completion. Next existing plan step is 13:00 experiment. Windows exact run/result/preservation receipt remains unlinked; no retry.",
       "run_id": "36cc46e3-33ff-44de-8e6a-3126b0e1f470",
       "handoff_id": "36cc46e3-33ff-44de-8e6a-3126b0e1f470",
-      "handoff_status": "started_first_search_observed"
+      "handoff_status": "completed",
+      "completed_at": "2026-12-02T11:37:00+09:00"
     },
     {
       "due_at": "2026-12-02T13:00:00+09:00",

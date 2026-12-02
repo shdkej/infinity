@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 11:36 KST: 12/2 only Active. PO run ca7efcc1-a567-437b-9e89-eae3063f5d3b terminal; revision 15 report/receipt verified, new passes 0, final 0/10. Same Pio main actual followup run 36cc46e3-33ff-44de-8e6a-3126b0e1f470 has begun: first observed search checks a new British Accent Generator launch lead and Scrapewise. Search output, candidate validation, and new artifact revision remain pending; continue only until 13:00 KST. No OAuth/account/payment/expense/permissions/deployment. Windows exact execution/preservation receipt remains unlinked; no retry. Heartbeat work_watch access denied due missing owner authority; no bypass/database edit. Day ends 18:00 KST.
+      2026-12-02 11:38 KST: 12/2 only Active. Existing Pio main run 36cc46e3-33ff-44de-8e6a-3126b0e1f470 terminal; AsioLaunch 12/1 board terms and six leads checked, new qualifiers 0, final 0/10. Managed revision 17 report SHA 8f705f5ea0276718047b9964e099c999a3658d6d19a5e21ec89f26eda3414ec7 and receipt SHA 54c39a39baf8708a5310e4a62ea05a36c857d637df87a800689adcac77af35e5 independently verified (JSON/report hash match). Market_research closed early after weak date-slot leads saturated; this is not full day/week completion. Continue at the existing 13:00 experiment step. Windows exact execution/preservation receipt remains unlinked; no retry. Heartbeat work_watch access denied for lack of owner authority; no bypass/database edit. Day ends 18:00 KST.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
