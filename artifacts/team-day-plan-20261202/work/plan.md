@@ -1,3 +1,8 @@
+## 현재 단계 · 15:05 KST — revisions 57–58 검수·Pio run 지속
+- Same Pio run `cad20bd5-6a3c-4396-bddc-b821f6f98e3b` remains active and has written managed revisions 57–58. Rev57 Toolfound/Xenmark: launch directory showed Dec 1, but maker docs/terms/changelog predate Dec 1; actual workflow requires login and a technical drawing upload, not attempted. Rev58 AromaPlatform: maker’s Dec 1 platform notice aggregates AromaController (since 2013) and AromaSearch (since 2024); no new component first launch/timezone, and web entry is login-gated. Both excluded; total 0/10.
+- Managed latest rev58 independently checked: report SHA `70917403e98e7b9cb0bf55e4c56d241b9521e30cb5368bce69db0659d4304028`, receipt SHA `78ad8befbdabe38647e55e56fb8af5681bee1e9d965e8dac6651359e369614fc`; JSON and embedded hash match PASS; in_progress/active. Cutoff remains 16:00 KST.
+- Windows task remains separate: latest verified views 21 at 13:51; no exact remote run/preservation receipt and later view unverified. Reactions are not execution evidence; no duplicate post/request.
+
 ## 현재 단계 · 15:00 KST — 다음 Pio run 실제 착수
 - Same Pio session followup `cad20bd5-6a3c-4396-bddc-b821f6f98e3b` 실제 run ID 확인. 첫 행동은 신규 공개 제품의 출시일을 찾는 무료 검색에서 InstantOwl 후보를 발견하고 제작사 문서(`instantowl.com/docs/getting-started`)를 여는 것이었습니다. 현재는 조사 착수만 확인; 날짜, 일반 공개 여부, 실제 흐름, 적격 판정 및 산출물은 미검증입니다. revision 53의 0/10은 변경하지 않았습니다.
 - 새 run 결과·artifact를 확인한 뒤 판단을 기록하며, 16:00 KST cutoff를 지킵니다. Windows는 last verified view 21 at 13:51; exact remote run/preservation receipt와 이후 조회는 여전히 미연결·미확인입니다.

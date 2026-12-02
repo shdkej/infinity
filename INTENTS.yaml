@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 15:00 KST: Pio same-session run cad20bd5-6a3c-4396-bddc-b821f6f98e3b actually started; first public lookup found InstantOwl and opened maker getting-started docs. This is start only; date/access/qualification and artifact unverified. Revision 53 remains 0/10. Keep running until 16:00 cutoff, verify result before claim. Windows last verified view 21 at 13:51; exact run/preservation receipt and subsequent count unlinked; no duplicate request/post. Preserve 18:00 boundary and 11/28 stop.
+      2026-12-02 15:05 KST: same Pio run cad20bd5-6a3c-4396-bddc-b821f6f98e3b active. Managed rev57 Toolfound/Xenmark shows maker docs/terms/changelog pre-Dec 1 and login/drawing upload gate; excluded. Rev58 AromaPlatform Dec 1 aggregates pre-existing AromaController (2013) and AromaSearch (2024), no timezone, login gate; excluded. Count 0/10. Report SHA 70917403e98e7b9cb0bf55e4c56d241b9521e30cb5368bce69db0659d4304028; receipt SHA 78ad8befbdabe38647e55e56fb8af5681bee1e9d965e8dac6651359e369614fc; JSON/hash PASS, in_progress/active. Continue within 16:00 cutoff. Windows latest verified view 21 at 13:51; exact remote run/preservation receipt and later views unlinked; no duplicate request/post. Preserve day boundary and 11/28 stop.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
