@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -44,6 +45,8 @@ class CheckpointTests(unittest.TestCase):
         self.assertLess(len(json.dumps(result)), 2000)
         self.assertNotIn('notes', result)
         self.assertEqual(result['revision'], 8)
+        self.assertEqual(result['work_watch']['checked_at'], self.args['patch']['work_watch']['checked_at'])
+        self.assertEqual(result['content_sha256'], hashlib.sha256(self.writes[-1]['content'].encode()).hexdigest())
 
     def test_lost_write_response_is_recovered_without_second_write(self):
         def lost(method, params):

@@ -43,6 +43,29 @@ def merge(current, patch):
     return result
 
 
+def summarize(job_id, revision, raw, current):
+    summary = {
+        'command_status': 'succeeded', 'work_status': 'unknown',
+        'job_id': job_id, 'revision': revision, 'content_bytes': len(raw.encode()),
+        'content_sha256': hashlib.sha256(raw.encode()).hexdigest(),
+        'slack_cursor': short(current.get('slack_cursor')),
+        'slack_cursors': {str(key)[:80]: short(value) for key, value in
+                          list((current.get('slack_cursors') or {}).items())[:8]}
+                         if isinstance(current.get('slack_cursors'), dict) else {},
+        'summary': '진행 기록을 확인했습니다.',
+    }
+    watch = current.get('work_watch') or {}
+    if isinstance(watch, dict):
+        summary['work_watch'] = {key: short(watch.get(key)) for key in
+                                 ('plan_id', 'phase', 'checked_at', 'fingerprint')}
+        workers = watch.get('workers') or {}
+        summary['workers'] = {str(key)[:80]: {field: short(value.get(field)) for field in
+                                   ('state', 'execution_id', 'progress_version', 'progress_due_at', 'recheck_at')}
+                              for key, value in list(workers.items())[:8]
+                              if isinstance(value, dict)} if isinstance(workers, dict) else {}
+    return summary
+
+
 def checkpoint(args, *, apply=False, rpc=checkpoint_rpc):
     # Technical operation receipts share the controller's private receipt area.
     # A lost reply must not become an old patch replayed over a newer operation.
@@ -89,25 +112,7 @@ def _checkpoint(args, *, apply=False, rpc=checkpoint_rpc, receipt_path=None):
     if not isinstance(current, dict):
         raise ControlError('checkpoint_content_invalid')
     updated = merge(current, patch)
-    summary = {
-        'command_status': 'succeeded', 'work_status': 'unknown',
-        'job_id': job_id, 'revision': revision, 'content_bytes': len(raw.encode()),
-        'content_sha256': hashlib.sha256(raw.encode()).hexdigest(),
-        'slack_cursor': short(current.get('slack_cursor')),
-        'slack_cursors': {str(key)[:80]: short(value) for key, value in
-                          list((current.get('slack_cursors') or {}).items())[:8]}
-                         if isinstance(current.get('slack_cursors'), dict) else {},
-        'summary': '진행 기록을 확인했습니다.',
-    }
-    watch = current.get('work_watch') or {}
-    if isinstance(watch, dict):
-        summary['work_watch'] = {key: short(watch.get(key)) for key in
-                                 ('plan_id', 'phase', 'checked_at', 'fingerprint')}
-        workers = watch.get('workers') or {}
-        summary['workers'] = {str(key)[:80]: {field: short(value.get(field)) for field in
-                                   ('state', 'execution_id', 'progress_version', 'progress_due_at', 'recheck_at')}
-                              for key, value in list(workers.items())[:8]
-                              if isinstance(value, dict)} if isinstance(workers, dict) else {}
+    summary = summarize(job_id, revision, raw, current)
     if not patch:
         return summary
     operation = args.get('operation_id')
@@ -150,6 +155,6 @@ def _checkpoint(args, *, apply=False, rpc=checkpoint_rpc, receipt_path=None):
                 'revision': result.get('currentRevision'), 'retryable': True,
                 'summary': '진행 기록이 바뀌어 저장하지 않았습니다. 최신 상태를 다시 확인해야 합니다.'}
     atomic_save(receipt_path, {'request_sha256': digest, 'state': 'committed', 'revision': result.get('currentRevision')})
-    return {**summary, 'revision': result.get('currentRevision'),
-            'content_bytes': len(content.encode()), 'changed_fields': sorted(patch),
+    return {**summarize(job_id, result.get('currentRevision'), content, updated),
+            'changed_fields': sorted(patch),
             'summary': '진행 기록을 저장했습니다.'}
