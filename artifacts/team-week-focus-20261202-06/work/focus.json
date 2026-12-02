@@ -358,8 +358,8 @@
     "agent_id": "main",
     "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
     "session_id": "835a6673-2206-4eef-ad86-75aa9e61fee9",
-    "report_thread_id": "1796083410.407019",
-    "daily_routing": "Daily conversation uses only the relevant daily_plan.thread_id, including weekly progress and night closeout. Refresh this report_thread_id mirror at the 09:00 daily binding; never use it instead of the verified daily plan. Historical weekly/approval threads are read-only evidence. Existing parent SAM coordinates internally and does not publish automatic channel-level final replies.",
+    "report_thread_id": "1796195849.914839",
+    "daily_routing": "Each work date has its own YYYY-MM-DD daily thread, created once at09:00 KST. Use the verified daily_plan.thread_id/thread_date for that plan only. Future dates remain unbound until actual creation. Historical weekly/source/approval records are evidence only. Internal parent SAM remains unchanged and public replies go explicitly to the daily thread.",
     "source_thread_id": "1796083410.407019",
     "execution_channel_id": "C0CE0DV9MM2"
   },

@@ -18,11 +18,12 @@
   "day_close_at": "2026-12-03T18:00:00+09:00",
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
   "coordinator": {
-    "report_thread": "1796107649.481009",
-    "routing_note": "Internal supervision uses the existing parent SAM channel session. slack_thread/report_thread remain the original user report destination; no thread-target permission expansion.",
+    "report_thread": null,
+    "routing_note": "Use only the verified thread for this plan date. A different date never reuses the thread; pending future dates are bound once at 09:00 KST. Approval and historical handoff threads are evidence only.",
     "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
     "slack_channel": "C0CE0DV9MM2",
-    "slack_thread": "1796083410.407019"
+    "slack_thread": null,
+    "thread_date": null
   },
   "targets": [
     {
@@ -65,8 +66,9 @@
     "handoff_message_id": "1796107577.760219",
     "name": "Windows Genie",
     "reply_status": "lookup_unconfirmed_provider_account_context_error_not_nonresponse",
-    "thread": "1796083410.407019",
-    "user_id": "U0CHX8QA7S8"
+    "thread": null,
+    "user_id": "U0CHX8QA7S8",
+    "handoff_thread": "1796083410.407019"
   },
   "scheduled_jobs": [
     {

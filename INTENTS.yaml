@@ -289,14 +289,15 @@ lanes:
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
+      thread_id: null
+      thread_date: null
+      report_thread_id: null
       day_start_at: '2026-12-03T09:00:00+09:00'
       day_end_at: '2026-12-03T18:00:00+09:00'
       night_start_at: '2026-12-03T22:00:00+09:00'
       night_end_at: '2026-12-04T08:00:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
+      coordinator_thread_id: null
       approval_ledger: artifacts/team-day-plan-20261203/work/approval-values.json
       night_control: artifacts/team-day-plan-20261203/work/night-control.json
       night_start_job_id: 2fb23c1e-ea3c-4855-bfaf-bc6fd9368787
@@ -330,14 +331,15 @@ lanes:
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
+      thread_id: null
+      thread_date: null
+      report_thread_id: null
       day_start_at: '2026-12-04T09:00:00+09:00'
       day_end_at: '2026-12-04T18:00:00+09:00'
       night_start_at: '2026-12-04T22:00:00+09:00'
       night_end_at: '2026-12-05T08:00:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
+      coordinator_thread_id: null
       approval_ledger: artifacts/team-day-plan-20261204/work/approval-values.json
       night_control: artifacts/team-day-plan-20261204/work/night-control.json
       night_start_job_id: 86f3fa81-acc7-45ac-900b-055a0015fa3c
@@ -371,14 +373,15 @@ lanes:
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
+      thread_id: null
+      thread_date: null
+      report_thread_id: null
       day_start_at: '2026-12-05T09:00:00+09:00'
       day_end_at: '2026-12-05T18:00:00+09:00'
       night_start_at: '2026-12-05T22:00:00+09:00'
       night_end_at: '2026-12-06T08:00:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
+      coordinator_thread_id: null
       approval_ledger: artifacts/team-day-plan-20261205/work/approval-values.json
       night_control: artifacts/team-day-plan-20261205/work/night-control.json
       night_start_job_id: 8764de9a-e9c9-480d-8cc8-139914ae869e
@@ -412,14 +415,15 @@ lanes:
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
+      thread_id: null
+      thread_date: null
+      report_thread_id: null
       day_start_at: '2026-12-06T09:00:00+09:00'
       day_end_at: '2026-12-06T18:00:00+09:00'
       night_start_at: '2026-12-06T22:00:00+09:00'
       night_end_at: '2026-12-06T23:59:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
+      coordinator_thread_id: null
       approval_ledger: artifacts/team-day-plan-20261206/work/approval-values.json
       night_control: artifacts/team-day-plan-20261206/work/night-control.json
       night_start_job_id: f73626b4-6cab-4c83-a543-be73aa45d8a7
@@ -646,14 +650,15 @@ lanes:
       source_kind: direct_codex_user_instruction
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796083410.407019'
+      thread_id: '1796195849.914839'
+      thread_date: '2026-12-02'
+      report_thread_id: '1796195849.914839'
       day_start_at: '2026-12-02T09:00:00+09:00'
       day_end_at: '2026-12-02T18:00:00+09:00'
       night_start_at: '2026-12-02T22:00:00+09:00'
       night_end_at: '2026-12-03T08:00:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796083410.407019'
+      coordinator_thread_id: '1796195849.914839'
       approval_ledger: artifacts/team-day-plan-20261202/work/approval-values.json
       night_control: artifacts/team-day-plan-20261202/work/night-control.json
       night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
