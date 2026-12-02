@@ -812,10 +812,14 @@ def record_step(path, event, apply=False, *, state_dir=None, now=None):
             if current.tzinfo is None or observed > current:
                 raise ControlError("invalid_event_time")
             due, until = parse_time(step["due_at"]), parse_time(step["until"])
+            # Daytime research/experiments can advance after the morning plan;
+            # their due_at remains the checkpoint, not a dispatch permission.
+            earliest = (due.replace(hour=9, minute=0, second=0, microsecond=0)
+                        if step["kind"] == "work" and step["id"] in {"market_research", "experiment"} else due)
             kind = event["event"]
-            if kind == "started" and not (due <= observed < until and due <= current < until):
+            if kind == "started" and not (earliest <= observed < until and earliest <= current < until):
                 raise ControlError("outside_step_window")
-            if kind != "accepted" and observed < due:
+            if kind != "accepted" and observed < earliest:
                 raise ControlError("event_before_step")
             previous_time = step.get("updated_at")
             if previous_time and observed < parse_time(previous_time):

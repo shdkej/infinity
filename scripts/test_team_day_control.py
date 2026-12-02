@@ -1389,6 +1389,57 @@ class StepRecordTests(unittest.TestCase):
         self.assertEqual(result["work_status"], "partial")
         self.assertEqual(json.loads(self.path.read_text())["schedule_steps"][0]["status"], "completed")
 
+    def test_daytime_experiment_can_start_progress_and_finish_before_checkpoint(self):
+        step = self.doc["schedule_steps"][0]
+        step.update(id="experiment", due_at="2026-12-02T13:00:00+09:00", until="2026-12-02T16:00:00+09:00")
+        self.path.write_text(json.dumps(self.doc))
+        self.now = datetime.fromisoformat("2026-12-02T10:30:00+09:00")
+        self.assertEqual(self.record(self.event(step_id="experiment"))["work_status"], "running")
+        self.now += timedelta(minutes=5)
+        with self.assertRaisesRegex(control.ControlError, "run_mismatch"):
+            self.record(self.event("progress", operation="wrong-run", step_id="experiment", run_id="old-run"))
+        self.assertEqual(self.record(self.event("progress", operation="progress", step_id="experiment"))["work_status"], "running")
+        self.now += timedelta(minutes=5)
+        result = self.record(self.event("completed", operation="done", step_id="experiment", outcome="completed"))
+        self.assertEqual(result["work_status"], "completed")
+        saved = json.loads(self.path.read_text())
+        self.assertEqual(saved["schedule_steps"][0]["due_at"], step["due_at"])
+        self.assertEqual(saved["schedule_steps"][0]["until"], step["until"])
+        self.assertEqual(saved["approval_source"], self.doc["approval_source"])
+
+    def test_legacy_research_accepts_nine_am_evidence_without_moving_checkpoint(self):
+        self.now = datetime.fromisoformat("2026-12-02T09:30:00+09:00")
+        self.assertEqual(self.record(self.event())["work_status"], "running")
+        self.assertEqual(json.loads(self.path.read_text())["schedule_steps"][0]["due_at"], "2026-12-02T10:00:00+09:00")
+
+    def test_early_daytime_records_do_not_open_prework_or_night_windows(self):
+        cases = [("market_research", "work", 10, 13, "08:30"),
+                 ("experiment", "work", 13, 16, "08:30"),
+                 ("night_start", "work", 22, 23, "21:00"),
+                 ("day_close", "review", 18, 22, "17:00")]
+        for step_id, kind, due, until, at in cases:
+            for event in ("started", "progress", "completed"):
+                with self.subTest(step_id=step_id, event=event):
+                    self.doc["schedule_steps"] = [{"id": step_id, "kind": kind, "status": "running", "run_id": "run-current",
+                        "due_at": f"2026-12-02T{due:02}:00:00+09:00", "until": f"2026-12-02T{until:02}:00:00+09:00"}]
+                    self.path.write_text(json.dumps(self.doc))
+                    before = self.path.read_bytes()
+                    self.now = datetime.fromisoformat(f"2026-12-02T{at}:00+09:00")
+                    changes = {"step_id": step_id, **({"outcome": "partial"} if event == "completed" else {})}
+                    with self.assertRaisesRegex(control.ControlError, "outside_step_window|event_before_step"):
+                        self.record(self.event(event, **changes))
+                    self.assertEqual(self.path.read_bytes(), before)
+
+    def test_early_experiment_start_still_respects_current_time_and_deadline(self):
+        self.doc["schedule_steps"][0].update(id="experiment", due_at="2026-12-02T13:00:00+09:00", until="2026-12-02T16:00:00+09:00")
+        self.path.write_text(json.dumps(self.doc))
+        self.now = datetime.fromisoformat("2026-12-02T10:30:00+09:00")
+        with self.assertRaisesRegex(control.ControlError, "invalid_event_time"):
+            self.record(self.event(step_id="experiment", observed_at="2026-12-02T10:31:00+09:00"))
+        self.now = datetime.fromisoformat("2026-12-02T16:01:00+09:00")
+        with self.assertRaisesRegex(control.ControlError, "outside_step_window"):
+            self.record(self.event(step_id="experiment", observed_at="2026-12-02T10:30:00+09:00"))
+
     def test_bad_scope_time_evidence_and_missing_run_are_rejected(self):
         self.assertTrue(callable(getattr(control, "record_step", None)))
         variants = [{"plan_id": "another-plan"}, {"step_id": "unknown"}, {"run_id": ""},
