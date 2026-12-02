@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 14:56 KST: Pio same-session run 6fbde673-c83f-4cf4-9114-ba761cf7200e terminal. Revision 52: JustLaunched VastuReport Dec 1 listing vs official calculator and legal pages; terms/refund dated Oct 9 imply possible prior operation, maker first-public timezone absent, no calculator interaction; excluded, 0/10. Report SHA 9e95f3fd3906cf3f1aa90e3567323f18041946ad1575ce9aa492f5e94886e806; receipt SHA 74c2c80f58dcd43cb70d4658ace2a1955e69f5150a8dd926c09aac34e2e2ac78; JSON/hash PASS; in_progress/active. Continue only if viable through 16:00. Windows latest verified view 21 at 13:51; exact run/preservation receipt and later view unlinked; no duplicate request/post. Keep 18:00 boundary; 11/28 stopped Threads stays stopped.
+      2026-12-02 14:59 KST: Pio same-session run 1efc25c2-b5de-472b-9d07-2cbd100df81a terminal. Revision 53: Newgrounds Tankmas is an annual event; Don't Kill the Wizard 12/1 11:23 EST converts to 12/2 01:23 KST. Both excluded; 0/10. Report SHA 4266dce78b6d469ac9b208c7a8ea59a5ae31b5b2d44c8cbe157ebd05563ffe70; receipt SHA 5021227e8800cfabeb728759c114b5685d268212a63560cdd9ac697f4f9626ca; JSON/hash PASS; status in_progress/active. Continue only if viable through 16:00. Windows latest verified view 21 at 13:51; exact run/preservation receipt and later view unlinked; no duplicate request/post. Keep 18:00 boundary; 11/28 stopped Threads stays stopped.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
