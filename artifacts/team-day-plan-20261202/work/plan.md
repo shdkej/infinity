@@ -1,5 +1,10 @@
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 최신 stage · 10:18 KST 후속 조사 결과 재검수
+- 고딘 기존 run followup `d54c8c68-cd1d-457d-ad2c-3f271e213368`에서 Reuters Institute의 당시 사례 보고를 확인. 2018년 12개 뉴스조직의 12주 전후 비교에서 게시 빈도 확대와 상호작용 변화는 일관되지 않았음(TGCOM24 +33% post/+10% interaction, ITV +13%/-13%). 보편적 게시 빈도 처방은 기각, 같은 기간·채널·사업목표 지표를 묶어 측정하는 틀만 조건부 차용. 보고서/receipt 최신 SHA `a573b546…139d49f`, `5534ada1…ab943`; local metadata hash check PASS. 조사 phase receipt clear 확인; 콘텐츠는 뉴스 조직 소표본의 관찰 자료라 자사 효과·현재 시장 성과로 확대하지 않음.
+- 피오 기존 run followup `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`에서 12/1 출시 앱 일반 검색 후 App Store의 `Nysa for Bluesky & Mastodon` 및 2026-12-01 예상 출시일 단서를 찾아 상세 검색 중. 이는 아직 공식 12/1 사용 가능 시각·직접 공개 흐름·정성판정이 확인되지 않은 lead, count 미확정. Product Hunt 우회 후 대체 출처를 시험했고 조사 중이며 managed report/receipt는 아직 첫 결과 버전 그대로(잠정 One 1건, final 0/10).
+- Windows exact execution/preservation reply를 10:13:33 KST에 기존 source thread에 요청했으나 이 세션의 direct read는 provider/account-context 오류로 확인 불가. 새로운 Windows 답변을 받은 것처럼 추정하지 않음. 첫 post/reply 및 0→5 관측은 기존 원장 증거로만 유지; 재게시 금지.
+
 ## 최신 stage · 10:15 KST 실제 후속 행동 확인
 - 고딘 followup `d54c8c68-cd1d-457d-ad2c-3f271e213368`: `agent:marketing:main`에서 실제 공개 검색 도구 결과가 남음. 10:14 KST경 Reuters Institute PDF 원문 경로 검색을 추가 확인함. status는 진행 중이며 결과물에 반례 이후의 실행 가능한 전술/성과·실패 지표가 더 들어왔는지는 아직 검수 전.
 - 피오 followup `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`: `agent:genie:main`에서 실제 공개 검색 도구 호출로 Launch Archive 및 Stet 후보를 탐색하기 시작함. 접수만이 아닌 첫 검색 행동 증거는 있음. 신규 후보의 12/1 공식 공개일·실제 사용흐름/품질·제외 판정 및 수정 receipt는 아직 확인 전.

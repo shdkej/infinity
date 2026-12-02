@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 10:15 KST: 12/2 only remains Active; source approval message 1796170349.208449 confirms first displayed view is baseline. Existing 09:15 reply and 09:23 post are recorded; do not duplicate. CMO run d54c8c68-cd1d-457d-ad2c-3f271e213368 and PO run a8d2e0d2-307d-46ec-8e7e-e15a026bdeec are existing-session followups with first actual public search calls observed; results/managed receipts still need review. Windows exact run ID/preservation receipt requested in source thread 1796174013.662739; no rerun. Day ends 18:00 KST.
+      2026-12-02 10:18 KST: 12/2 only remains Active. CMO same-session run d54c8c68-cd1d-457d-ad2c-3f271e213368 added measured 2018 publisher cases and rejected a universal posting-frequency prescription; managed hashes verified. PO run a8d2e0d2-307d-46ec-8e7e-e15a026bdeec found a Nysa App Store lead but date, actual use and final inclusion are unverified; continue existing run. Windows exact run/preservation receipt requested in source thread 1796174013.662739; direct Slack read currently provider/account-context blocked, so no new reply inferred. Do not duplicate organic actions. Day ends 18:00 KST.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
