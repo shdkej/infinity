@@ -1,12 +1,16 @@
-## 현재 단계 · 10:22 KST 시장조사 후속
-- **승인·창:** 12/2 동일 날짜 행만 Active, 기간 승인 `approved_direct_period_instruction`; focus active, 09:00–18:00 KST. 시장조사 due 10:00–13:00이며 실제 처리 10:22 KST. night-control 22:00–12/3 08:00, 검수 08:10은 변경 없음.
-- **질문/가설/기준:** 고딘은 2016–19 당시 근거와 현재 전이 조건을 비교해 보편적 빈도 처방의 유효성을 검증; 12개 뉴스조직 결과 혼재로 일괄 처방은 기각. 피오는 12/1 최초 공개 앱의 공식 출시일·일반 사용 가능성·실제 흐름·정성 기준을 검증; 날짜 미확인/베타/중복/업데이트는 제외, 10건 미달도 그대로 보고.
-- **고딘:** 기존 main run `51b81347-6ac0-4b72-9f5a-c447e81e4cae` 실제 공식 Meta 검색/문서 검토 및 managed r4 산출물 완료. 계정별 목적·기간·분모의 측정 원칙만 조건부 채택, 빈도/형식 보편 처방 기각. Report SHA `202531802e602fde7c10d0f590a99c4b08b00f1cf9c32500ef547b9e6f74ee2f`, receipt SHA `9e620ae8fa28d03ecbb10189cfc4f1b29976a4d241bbef82e1c78c68dd154074` metadata와 일치. 오늘 적용 가능한 독립 SMB/자사 계정 결과는 아직 없고 전체 기간 결과는 진행 중.
-- **피오:** 기존 main run `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`의 r3를 검수: 7 lead 검토, 신규 통과 0, final 0/10; One 1건은 잠정 유지. Report SHA `8119d1bdac113689c2cb006b7e9848b166d8310df5168149ae08da13ef3ba884`, metadata receipt SHA `f95416351e21d90a07ee60b88e816ef68ff222f5c7b77a4bdd3f832b5b6d7c4e` 일치. 기존 main의 새 run `2c180624-69dc-4a8e-a846-55a2db728ac9`에서 Apple 공개 iTunes lookup을 실제 호출해 첫 행동 확인; 조사/검증은 계속 실행 중이며 이 호출만으로 결과를 확정하지 않음.
-- **원문/중지 확인:** source `1796083410.407019` read at 10:20 KST after `1796174013.662739`, latest `1796174380.427529`, `hasMore=false`; report `1796107649.481009` read after `1796173716.421569`, latest `1796174286.838609`, `hasMore=false`. Exact Windows execution/run and preservation receipt remain unlinked; do not re-execute.
-- **다음 행동:** 피오의 현재 run 결과·공식 원문·managed artifact/receipt를 회수 후 SAM 검수하고, allow_new_work=true인 동일 시간창에서 실행 가능한 승인 후속을 바로 연결한다. 전체 조사 완료를 앞당기거나 0/10 수량을 부풀리지 않는다.
+## 현재 단계 · 10:29 KST 시장조사 후속
+- **승인·창:** 12/2 직접 기간 승인, 같은 날짜 행만 Active. day 09:00–18:00 KST, market_research 10:00–13:00. 야간 22:00–12/3 08:00 및 08:10 검수는 유지.
+- **질문/가설/완료 기준:** 피오 질문은 12/1 처음 공개·일반 사용 가능 앱 중 정성 요건 충족 제품 식별. 공식 출시일·원래 시간대·일반 가용성·실제 사용흐름·문제/대안·한계의 교차검증이 오탐을 줄인다는 가설. 기준은 10개 정성 검증; 미달은 검증 수 그대로 보고.
+- **고딘:** 기존 main run 51b81347-6ac0-4b72-9f5a-c447e81e4cae와 r4 원문/receipt 검수 완료. 측정 규율만 조건부 적용, 고정 빈도 처방 기각; 현재 SMB/자사 계정 독립 근거는 부족. 전체 기간 결과 진행 중.
+- **피오:** r4 검수 완료: 신규 pass 0, One 1 잠정, final 0/10. 보고서 SHA 6841634b1a69541e2e40ad5dbe99e41b1867bc3be56ea2280bcd0d99d1f16737, receipt SHA 0e11639b7882b12627e6731238eb99f9a14485ad26b3a8fe35725e83a036b442. 이전 run 2c180624는 끝남. 동일 승인 범위 후속은 receipt cd19eca0-5b82-4e77-a926-0578f8dac44a로 접수, 실제 run 953f3c23-3ab5-4fca-99f9-4a925b9985f2가 시작되어 browser snapshot action 관측됨; 신규 산출물 아직 없음.
+- **원문/중지:** source thread 1796083410.407019 at 10:26 KST after 1796174380.427529, latest 1796174604.702489, hasMore=false. 별도 report_thread 1796107649.481009 after 1796174286.838609, latest 1796174698.622599, hasMore=false.
+- **Windows 지니:** exact remote execution/result/preservation receipt 미연결. 상태 유지, 게시 반복·재실행 없음.
+- **다음 행동:** 실제 run 953f3c23…의 검색/산출물을 같은 승인 창에서 이어 검수. 결과/원문 해시가 생기기 전 완료로 기록하지 않는다.
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
+
+## 10:28 KST alternate-source followup — first dated lead, not counted
+- PO run `953f3c23-3ab5-4fca-99f9-4a925b9985f2` started after a distinct followup within `agent:genie:main`; actual Show HN search/tool response captured a first-public `Howdunnit` submission timestamped `2026-12-01T16:21:26Z`, with the maker saying Windows x64 source install was the first public release. This is Dec 1 UTC but Dec 2 KST; eligibility under the 12/1 target is timezone-sensitive, and the actual Windows app/use/quality have not been independently exercised. Record as an uncounted lead only until first-party page/GitHub/source and runnable-flow checks are verified. The run remains active; managed report is still rev4 at the last independent read, so no artifact/result completion is claimed yet.
 
 ## 10:25 KST — revision 4 및 send 실패 판정
 - **CMO run 51b81347-6ac0-4b72-9f5a-c447e81e4cae:** 공식 Meta 2025 추천 변경, 2024 Best Practices, 2023 ranking 설명, 2026 플랫폼 자기보고 지표를 추가 비교. 전이할 것은 게시량/형식 처방이 아니라 자사 목표별 동일 기간·채널·분모를 정한 측정틀로 제한; 자기보고·뉴스조직 표본을 초기 사업자 효과로 일반화하지 않음. managed revision 4, 보고서 SHA `202531802e602fde7c10d0f590a99c4b08b00f1cf9c32500ef547b9e6f74ee2f`, receipt SHA `9e620ae8fa28d03ecbb10189cfc4f1b29976a4d241bbef82e1c78c68dd154074`; JSON/hash PASS. Goal은 `in_progress` 유지.
