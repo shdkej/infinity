@@ -86,6 +86,10 @@ python3 scripts/command_runner.py --command teamday.checkpoint \
 
 실제 당일 plan과 현재 job을 사용합니다. `action`은 `teamday.control`에만 있으며 checkpoint 조회에는 넣지 않습니다. 쓰기 command ID는 검수한 결과 버전마다 정하고 재시도할 때 유지합니다.
 
+Windows 지니의 후속 요청은 모든 일과 예약이 중앙 15분 heartbeat의 위 `job_id`에 있는 `handoff_receipts.genie-remote`를 공유합니다. 담당자별 `plan_id/task_id/request_id`로 중복을 확인하며 다른 담당자의 실행은 지니 후속을 막지 않습니다. 전송을 확인한 `message_ts/requested_at`, 실제 응답·착수 시각, `status/next_check_at`을 남기고 15분 안에 오는 다음 기존 15분 예약 시각에 재확인합니다. 전송 응답이 불명확하면 원문 스레드에서 도착 여부부터 확인하며 자동 재전송하지 않습니다.
+
+조회에는 요청 본문·긴 근거를 제외한 담당자별 인계 정보가 포함됩니다. 지니를 우선하여 최대 8명·6KiB만 표시하며, 잘린 경우 `handoff_receipts_truncated`를 반환합니다. 잘린 식별자로 중복·완료를 판정하지 않고 해당 원문을 확인합니다. 이 요약은 새 원장이 아니라 기존 native scratch의 제한된 조회입니다.
+
 같은 계획의 명령은 동시에 쓰지 않으며 다른 계획·dispatcher의 긴 작업은 별도로 진행합니다. 실행 원장 잠금은 영수증을 읽고 쓸 때만 잡습니다. checkpoint의 응답이 유실되면 기존 private receipt 영역에서 같은 요청의 결과를 회수합니다. 다른 요청이 뒤이어 저장된 경우 옛 patch를 최신 revision에 다시 적용하지 않고 `unconfirmed`로 남겨 현재 상태를 다시 검수합니다.
 
 [장기 작업 계획](../ARTIFACT_RULES.md#대형-작업-태스크-계획)의 작은 완료 단위·의존성·실제 근거·변경 이력·다음 행동 하나를 재사용합니다. task-plan의 `pending/active/done/skipped`는 계획 상태이고, schedule_steps의 `pending/running/completed`는 시간표 처리 상태입니다. 둘을 같은 필드로 쓰지 않습니다. 실행 영수증이나 단계 종료만으로 leaf를 done으로 바꾸지 않으며, JSON과 Markdown의 leaf ID·집계는 일치해야 합니다. 자동 확장에는 사용자가 명시한 유효 deadline이 필요하고, 일과에 50~60개 태스크를 일률적으로 강제하지 않습니다.

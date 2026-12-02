@@ -9,6 +9,8 @@ from team_day_control import ControlError, atomic_save, call_rpc, target_lock
 
 PATCH_FIELDS = {'slack_cursor', 'slack_cursors', 'handoff_receipts', 'work_watch', 'fingerprint'}
 RECEIPT_ROOT = Path.home() / '.local/state/openclaw/team-day/checkpoints'
+HANDOFF_FIELDS = ('plan_id', 'task_id', 'request_id', 'message_ts', 'requested_at',
+                  'accepted_at', 'started_at', 'next_check_at', 'status', 'reply_ts')
 
 
 def checkpoint_rpc(method, params):
@@ -43,7 +45,44 @@ def merge(current, patch):
     return result
 
 
+def handoff_summary(receipts):
+    """Expose bounded routing metadata, never the retained message/evidence."""
+    result, truncated = {}, False
+    if not isinstance(receipts, dict):
+        return result, truncated
+    # The remote follow-up must not disappear behind old coordinator receipts.
+    keys = (['genie-remote'] if 'genie-remote' in receipts else [])
+    keys.extend(key for key in receipts if key != 'genie-remote')
+    for key in keys:
+        receipt = receipts[key]
+        if not isinstance(receipt, dict):
+            continue  # Legacy top-level status/evidence is not a worker receipt.
+        if len(result) >= 8 or len(key.encode()) > 80:
+            truncated = True
+            continue
+        item = {}
+        for field in HANDOFF_FIELDS:
+            if field not in receipt:
+                continue
+            value = receipt[field]
+            if isinstance(value, str):
+                encoded = value.encode()
+                truncated |= len(encoded) > 256
+                item[field] = encoded[:256].decode('utf-8', errors='ignore')
+            elif value is None or type(value) is bool or (type(value) is int and -(2**63) <= value < 2**63):
+                item[field] = value
+        if not item:
+            continue
+        candidate = {**result, key: item}
+        if len(json.dumps(candidate, ensure_ascii=False).encode()) > 6144:
+            truncated = True
+            continue
+        result = candidate
+    return result, truncated
+
+
 def summarize(job_id, revision, raw, current):
+    handoffs, handoffs_truncated = handoff_summary(current.get('handoff_receipts'))
     summary = {
         'command_status': 'succeeded', 'work_status': 'unknown',
         'job_id': job_id, 'revision': revision, 'content_bytes': len(raw.encode()),
@@ -52,8 +91,11 @@ def summarize(job_id, revision, raw, current):
         'slack_cursors': {str(key)[:80]: short(value) for key, value in
                           list((current.get('slack_cursors') or {}).items())[:8]}
                          if isinstance(current.get('slack_cursors'), dict) else {},
+        'handoff_receipts': handoffs,
         'summary': '진행 기록을 확인했습니다.',
     }
+    if handoffs_truncated:
+        summary['handoff_receipts_truncated'] = True
     watch = current.get('work_watch') or {}
     if isinstance(watch, dict):
         summary['work_watch'] = {key: short(watch.get(key)) for key in

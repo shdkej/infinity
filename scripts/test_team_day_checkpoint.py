@@ -116,6 +116,80 @@ class CheckpointTests(unittest.TestCase):
             checkpoint({**self.args, 'patch': {'notes': 'replace'}}, apply=True, rpc=self.rpc)
         self.assertFalse(self.writes)
 
+    def test_handoff_summary_recovers_remote_request_without_exposing_source(self):
+        receipt = {'plan_id': 'team-day-plan-20261202', 'task_id': 'measure-threads-1',
+                   'request_id': 'windows-followup-1', 'message_ts': '100.20',
+                   'requested_at': '2026-12-02T13:30:00+09:00', 'accepted_at': None,
+                   'started_at': None, 'next_check_at': '2026-12-02T13:45:00+09:00',
+                   'status': 'requested', 'reply_ts': None}
+        self.content['handoff_receipts'] = {'genie-remote': {
+            **receipt, 'evidence': 'PRIVATE42', 'notes': 'PRIVATE42',
+            'message': {'text': 'PRIVATE42'}, 'raw_response': 'PRIVATE42'}}
+        before = copy.deepcopy(self.content)
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        self.assertEqual(result['handoff_receipts']['genie-remote'], receipt)
+        self.assertNotIn('PRIVATE42', json.dumps(result))
+        self.assertEqual(self.content, before)
+        self.assertFalse(self.writes)
+        self.assertFalse(list(Path(self.temp.name).iterdir()))
+
+    def test_handoff_summary_is_bounded_and_keeps_remote_receipt_first(self):
+        fields = ('plan_id', 'task_id', 'request_id', 'message_ts', 'requested_at',
+                  'accepted_at', 'started_at', 'next_check_at', 'status', 'reply_ts')
+        self.content['handoff_receipts'] = {
+            f'worker-{index}': {field: '큰문자' * 1000 for field in fields}
+            for index in range(20)}
+        self.content['handoff_receipts']['genie-remote'] = {
+            'plan_id': 'team-day-plan-20261202', 'request_id': 'windows-followup-1',
+            'next_check_at': '2026-12-02T13:45:00+09:00', 'status': 'requested'}
+        before = copy.deepcopy(self.content)
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        receipts = result['handoff_receipts']
+        self.assertLessEqual(len(receipts), 8)
+        self.assertEqual(receipts['genie-remote'], before['handoff_receipts']['genie-remote'])
+        self.assertTrue(result['handoff_receipts_truncated'])
+        self.assertLessEqual(len(json.dumps(receipts, ensure_ascii=False).encode()), 6144)
+        for receipt in receipts.values():
+            for value in receipt.values():
+                if isinstance(value, str):
+                    self.assertLessEqual(len(value.encode()), 256)
+        self.assertEqual(self.content, before)
+        self.assertFalse(self.writes)
+
+        self.content['handoff_receipts'] = {
+            f'worker-{index}': {'status': 'requested'} for index in range(20)}
+        self.content['handoff_receipts']['genie-remote'] = {'status': 'requested'}
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        self.assertEqual(len(result['handoff_receipts']), 8)
+        self.assertIn('genie-remote', result['handoff_receipts'])
+        self.assertTrue(result['handoff_receipts_truncated'])
+
+    def test_legacy_and_non_scalar_handoff_content_is_not_promoted_to_receipt(self):
+        for legacy in ({'status': 'legacy', 'evidence': 'PRIVATE42'}, [], 'PRIVATE42', None):
+            with self.subTest(legacy_type=type(legacy).__name__):
+                self.content['handoff_receipts'] = legacy
+                result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+                self.assertEqual(result['handoff_receipts'], {})
+                self.assertNotIn('PRIVATE42', json.dumps(result))
+        self.content['handoff_receipts'] = {'genie-remote': {
+            'request_id': {'text': 'PRIVATE42'}, 'status': ['PRIVATE42'], 'message_ts': '100.20'}}
+        result = checkpoint({'job_id': 'existing-job'}, rpc=self.rpc)
+        self.assertEqual(result['handoff_receipts']['genie-remote'], {'message_ts': '100.20'})
+        self.assertNotIn('PRIVATE42', json.dumps(result))
+
+    def test_saved_handoff_summary_uses_new_value_and_preserves_history(self):
+        self.content['handoff_receipts'] = {'genie-remote': {
+            'request_id': 'windows-followup-1', 'status': 'requested', 'notes': 'PRIVATE42'}}
+        before = copy.deepcopy(self.content)
+        args = {**self.args, 'patch': {'handoff_receipts': {
+            'genie-remote': {'status': 'accepted', 'accepted_at': '2026-12-02T13:31:00+09:00'}}}}
+        result = checkpoint(args, apply=True, rpc=self.rpc)
+        self.assertEqual(result['handoff_receipts']['genie-remote']['status'], 'accepted')
+        self.assertEqual(result['handoff_receipts']['genie-remote']['request_id'], 'windows-followup-1')
+        self.assertEqual(self.content['notes'], before['notes'])
+        self.assertEqual(self.content['handoff_receipts']['genie-remote']['notes'], 'PRIVATE42')
+        self.assertNotIn('PRIVATE42', json.dumps(result))
+
 
 if __name__ == '__main__':
     unittest.main()
