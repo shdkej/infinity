@@ -7,6 +7,13 @@
 - Managed revision 53 independently checked: report SHA `4266dce78b6d469ac9b208c7a8ea59a5ae31b5b2d44c8cbe157ebd05563ffe70`; receipt SHA `5021227e8800cfabeb728759c114b5685d268212a63560cdd9ac697f4f9626ca`; JSON parse and embedded hash match PASS; status in_progress/active. 16:00 cutoff remains.
 - Windows exact remote execution/preservation receipt remains unlinked; last verified view 21 at 13:51, no subsequent verified count. No duplicate request or post; reactions do not establish execution.
 
+## 지니 14:58–14:59 KST — _archivenoh 정확성 예시 원글 1건
+- 기존 네 역할 독립검토 `deleg_f410a990`·교차검토 `deleg_1eeeb2ca`를 재사용. 18:00 KST 종료 경계 안에서 Ego Lite 별도 agent-owned TaskSpace 12의 계정 전용 `_archivenoh`/`프로필 편집`을 확인했고, 최근 7개 원글에 동일 문안·견적서/검토/비용 미정 예시가 없음을 대조했다. 14:03 DgbwjndD1xs의 가입 전 추상 질문과 달리, 가상 업무 메모의 없는 정보는 ‘미정’으로 남기는 정확성 판단을 질문했다. 고객 테스트나 특정 AI 도구 기능 성공을 주장하지 않는다.
+- 작성창 본문 전체 존댓말·줄바꿈, 답글/인용 `모든 사람`, 함께 공유할 위치 해제 확인 후 게시 버튼 **한 번**. 즉시 결과가 모호하여 재발송하지 않고 프로필 새로고침과 정확한 라이브 URL을 확인: `https://www.threads.com/@_archivenoh/post/Dgb27GqD43W`, 작성자 `_archivenoh`, HTML 시각 **2026-12-02 14:58:44 KST**. 게시 시점 외부 답글 영역 `아직 답글이 없습니다`=0건; 별도 답글·재게시·홍보성 댓글 응답 없음.
+- 새 원글 상세 인사이트의 첫 실제 숫자 `조회수 0`(Windows 증거 화면 파일 시각 **14:59:24.855 KST**); 목록 `—`는 null. 후속 독립 숫자와 이후 증가분은 **미측정**, 답변 선호도 **미검증**. 14:03 글의 14:45:52.914 기준선 43과 14:46:07 표시 44는 이 글 증가분에 합산하지 않음. 새 예약·cron·광고·DM·다른 계정 행동 없음.
+- 근거 `/home/sam/workspace/outputs/managed/2026-12-02/team-week-focus-20261202-06/threads-loop-1458.md`, `loop04-composer-before.png`, `loop04-public-original.png`, `loop04-insight-rendered-first.png`; Windows `C:/Users/msi/ego/threads-20261202/` 원본과 WSL 사본 SHA-256 각각 대조 일치. `.managed-output.json` revision 4에 기존 내역 보존하며 추가. TaskSpace 12 종료. Windows native run ID·원격 보존 receipt는 여전히 미확인; 로컬 화면과 이 Git 기록을 대체 영수증으로 보지 않음. 기존 Pio 16:00 cutoff와 다른 작업 기록은 그대로 유지.
+
+
 ## 현재 단계 · 14:56 KST — revision 52 검수
 - Same-session Pio followup `6fbde673-c83f-4cf4-9114-ba761cf7200e` produced terminal execution `6fbde673-c83f-4cf4-9114-ba761cf7200e`. JustLaunched's VastuReport listing showed a Dec 1 directory date, while official calculator documentation shows a no-signup flow; the maker's terms/refund pages are dated Oct 9, suggesting pre-existing operation. First-public timestamp/timezone remains unverified; no file upload or calculator interaction was performed. Excluded, 0/10.
 - Independently verified managed revision 52 report SHA `9e95f3fd3906cf3f1aa90e3567323f18041946ad1575ce9aa492f5e94886e806`, receipt SHA `74c2c80f58dcd43cb70d4658ace2a1955e69f5150a8dd926c09aac34e2e2ac78`; JSON and embedded report hash match PASS. Status remains in_progress/active.
