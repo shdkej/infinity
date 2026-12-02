@@ -9,6 +9,11 @@
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 10:32 KST followup 도구 경계·미검증 lead
+- Existing run `953f3c23-3ab5-4fca-99f9-4a925b9985f2`의 Show HN data는 Howdunnit creator submission에서 first public release라고 주장하고 Windows x64 source distribution으로 안내한다. Timestamp 2026-12-01 16:21:26 UTC는 KST 12/2 01:21:26이므로 12/1 KST cohort로는 미포함. 실행파일 설치·외부 코드 실행은 하지 않았고, first-party repo/release와 실제 공개 flow 검증 전까지 후보 수 제외.
+- Kilter demo browser snapshot은 로그인/계정 생성 게이트 및 “automated browser” 거부 메시지를 보임. 인증이나 우회 시도하지 않음; 실제 익명 흐름이 확인되지 않아 제외 보류.
+- Hacker News item permalink의 일반 web-open 3건은 tool-level Internal Error로 접근 불가. Agent가 다른 무료 공개 경로로 확인 중이며, 이 에러를 전체 탐색 불가로 확대하지 않음. Managed output은 마지막 독립 확인상 rev4; 이 추가 lead/errors는 새 artifact revision을 확인할 때 반영.
+
 ## 10:28 KST alternate-source followup — first dated lead, not counted
 - PO run `953f3c23-3ab5-4fca-99f9-4a925b9985f2` started after a distinct followup within `agent:genie:main`; actual Show HN search/tool response captured a first-public `Howdunnit` submission timestamped `2026-12-01T16:21:26Z`, with the maker saying Windows x64 source install was the first public release. This is Dec 1 UTC but Dec 2 KST; eligibility under the 12/1 target is timezone-sensitive, and the actual Windows app/use/quality have not been independently exercised. Record as an uncounted lead only until first-party page/GitHub/source and runnable-flow checks are verified. The run remains active; managed report is still rev4 at the last independent read, so no artifact/result completion is claimed yet.
 
