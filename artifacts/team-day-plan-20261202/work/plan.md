@@ -1,3 +1,8 @@
+## 지니 13:51 KST — _archivenoh 원글 후속 실측
+- 원글 `https://www.threads.com/@_archivenoh/post/DgbQltqj8X0`의 상세 인사이트 `조회수`는 2026-12-02 13:51:38 KST 현재 **21회**. 첫 실제 표시 09:24:22=0에서 누적 **+21회**, 09:28:51=5에서 추가 +16회이며 같은 원글은 한 번만 계상. `조회한 사람 20`·기존 글·답글·30일 합계 제외. 계정 전용 프로필의 `_archivenoh`/`프로필 편집` 확인.
+- 원글 외부 댓글은 `debu_goo` 한 건(09:29 KST, `https://www.threads.com/@debu_goo/post/DgbRMCOo06n`). 확인 기준 세 가지를 제시하지만 도구 가입 링크·추천 코드·48시간 입력 안내를 포함해 홍보성 유도가 섞임. 홍보 증폭을 피하여 이번 공개 발송 **없음**(답글 0, 신규 원글 0); 조회수만으로 선호 판정 또는 게시 강행 안 함. 다음 읽기 전용 점검 제안은 17:00 KST, 별도 예약 없음.
+- 근거 `/home/sam/workspace/outputs/managed/2026-12-02/team-week-focus-20261202-06/threads-followup-1351.md` 및 `original-insight-1351.png`(Windows 원본과 SHA-256 일치). 이는 이 단발 관측 기록이며 Windows native run ID·원격 보존 영수증이나 18:00 가드 종료 영수증을 추정하지 않음. 기존 네 역할 검토/교차 검토만 재사용하고 중복 생성 없음.
+
 ## 현재 단계 · 13:46 KST — 피오 기존 실험 run 실제 진행 확인
 - 승인·시간창: 12/2 direct-period approval의 오늘 09:00–18:00 KST 범위와 experiment 13:00–16:00 KST 창을 유지합니다. 최신 Slack 재조회는 앞선 감독 인계가 완료한 source thread 1796083410.407019(마지막 ts 1796184216.987029, hasMore=false) 및 별도 report thread 1796107649.481009(마지막 ts 1796182412.342919, hasMore=false)입니다. 이 조회 결과를 다시 조회하지 않았고, 다른 thread의 읽기/오류를 대신 쓰지 않습니다.
 - 기존 피오 담당자 `agent:genie:main`의 후속 실행은 실제 tool transcript의 `runId=eb010582-dbf5-4e44-8e02-2767088c8c4c`로 확인됩니다. 첫 실제 행동은 무료 공개 후보 발굴과 공식 Google Play/Apple·제작자 원문 대조였고, AppInsider의 ‘위클리 - 무지출 챌린지’는 공식 App Store 버전 이력상 10월 버전이 있어 신규가 아닌 것으로 제외했습니다. 이어 AppFinder, IndieTower, The Fresh Bake, AppFinder, Itch.io, 공식 제작사 페이지, Debuts·LetsLaunch·LaunchFree·TrendingApps 등 서로 다른 무료 공개 출처를 시험했습니다. 앞선 후보 중 다수는 이전 출시/업데이트였고, 신규 후보도 최초 공개 시각·원 시간대, 일반 공개 여부 또는 무로그인 실제 흐름이 확인되지 않아 미계수로 남았습니다. 13:45 revision 38 시점까지 신규 적격 0, 누적 0/10입니다.
