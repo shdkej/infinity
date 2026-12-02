@@ -1,3 +1,8 @@
+## 현재 단계 · 14:46 KST — revision 48 검수·실험 지속
+- 같은 기존 Pio 세션의 실제 run `e79c6690-7897-42e3-b7b4-dba7c1b65b71` terminal transcript에서 무료 공개 조사와 결과를 확인했습니다. Google Play의 ZeroPix는 12/1 첫 Android 출시 문구가 있었으나, 제작자 사이트는 이미 운영 중인 웹 사진 소셜 서비스였고 개인정보 정책은 9/28 최초 발행으로 기록돼 Android platform expansion 가능성이 높습니다. 날짜 원 시간대가 없고 게시/팔로우는 계정 필요라 신규 앱으로 계수하지 않았습니다. 신규 적격 0건, 총 0/10.
+- Managed report revision 48: report SHA-256 `725f15cbf0fda4eb0bd77f4767cb07605d9788f68c04b51b9db61f830fe523e5`; receipt SHA-256 `b5251f4f54af47af3d0d941bd5559caac1bc3346d02e12bfdf99a4b5f73f94ba`. JSON parsing과 embedded report-hash 일치 PASS. 같은 실험은 기존 승인 16:00 KST cutoff까지 열려 있으며, 다음 진행은 미검토 무료 출처가 실제로 유의미할 때만 계속합니다.
+- Windows 상태는 별도입니다. 기존 인계의 마지막 확인은 13:51 view 21; 이후 직접 실행 ID·보존 영수증과 최신 view는 확인되지 않았습니다. 시스템 반응은 실행 증거가 아니며, 재게시·중복 요청은 하지 않습니다. 11/28 중지 Threads는 계속 중지.
+
 ## 현재 단계 · 14:44 KST — revision 47 검수·다음 후속 대기
 - 기존 Pio main 실행 `46540fe2-325c-40dd-ae2b-91ea399a5ebc`의 terminal transcript와 결과를 확인했습니다. Google Play 공식 목록의 Material & Cost Calculator는 “First release”/12/1 날짜가 표시됐지만 원 timezone·정확한 시각은 없고, 제작자 사이트가 열리지 않았으며 실제 흐름은 앱 설치가 필요해 미계수했습니다. 신규 적격 0건, 총 0/10.
 - Managed report revision 47: `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-12-02/teamday-po/first-research-evidence-2026-12-01.md`; report SHA-256 `a080e4289dfa7669a65dce9e096ad1a1ea60d6da0b0185171ea0139cbf3af779`; receipt SHA-256 `08e281af7b8181b61a034c7e175fe041b9d96f9f42293e88e7a0590e0de23b0c`. JSON parse and embedded report hash match PASS; managed status remains in_progress/active.
