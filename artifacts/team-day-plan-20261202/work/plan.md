@@ -1,8 +1,8 @@
 ## 현재 단계 · 11:32 KST — PO revision 15 검수 및 다음 run 대기
 - **승인·창:** 12/2 direct-period approval 유지. 제공된 11:30 감독 인계의 source/report 원문 조회는 각각 성공·`hasMore=false`, 새 중지 보고 없음. `market_research` 10:00–13:00, 일과 09:00–18:00 KST. Windows exact remote run/result/preservation receipt 미연결, 재요청·재실행 금지.
 - **피오 하위 run:** `ca7efcc1-a567-437b-9e89-eae3063f5d3b` 종료 확인. Managed report revision 15, 신규 통과 0건·최종 0/10. Fivo는 10/24 공식 문서 및 X 원문 403/실사용 미검증으로 미계수, Citeora는 10/10 공식 리소스 기록으로 제외. 보고서 SHA `a9897075a4e1e655f49cd0bc5c4b5313f51ae3835ccca6f07fdc64ecdfd7e5b7`, receipt SHA `64b5c8fd1e4d21e16508da7f4ddc07c97fb087962042aebe4407264b2eeeec87`; transcript/local report·receipt 검증 일치.
-- **다음 행동:** 기존 `agent:genie:main`에 남은 13:00 전 무료 공개 출처 탐색과 공식 날짜·가용성·실사용 흐름 검증을 요청. SAM handoff receipt `36cc46e3-33ff-44de-8e6a-3126b0e1f470`은 `accepted/queued`일 뿐 새 worker run/첫 행동은 아직 확인되지 않음. 확인 전 착수로 기록하지 않으며 기존 lead 반복·기준 완화 금지.
-- **다음 확인:** 실제 run ID·첫 도구/원문 결과·managed revision/해시를 확인하고 13:00 cutoff 내 검수. 13:00까지 시작 증거가 없거나 source yield가 포화면 실제 미달/대기 상태를 기록해 다음 기존 승인 단계에 인계.
+- **다음 행동:** 기존 `agent:genie:main`에 남은 13:00 전 무료 공개 출처 탐색과 공식 날짜·가용성·실사용 흐름 검증을 요청. 기존 `agent:genie:main`의 새 actual run `36cc46e3-33ff-44de-8e6a-3126b0e1f470`은 11:36 KST에 신규 공개 출처 대상 검색 도구 호출을 시작함. 첫 쿼리는 British Accent Generator 출시/공식 기능 및 Scrapewise 관련 lead; 검색 결과·후보 판정은 아직 미확인. 기존 lead 반복·기준 완화 금지.
+- **다음 확인:** 첫 실제 도구 호출로 run 시작은 확인했으며 검색 결과·공식 원문·managed revision/해시는 아직 미확인. 해당 run 결과를 확인해 13:00 cutoff 내 검수. 13:00까지 시작 증거가 없거나 source yield가 포화면 실제 미달/대기 상태를 기록해 다음 기존 승인 단계에 인계.
 - **운영 기록 한계:** 기존 heartbeat `work_watch` scratch 접근은 owner authority 거부를 반환함. 권한 우회나 DB 직접 변경 없이 이 plan 및 night-control에만 관측 사실을 남김.
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
@@ -146,6 +146,6 @@
 
 ## 11:32 KST — revision 15 실제 종료와 후속 인계
 - 피오 하위 run `ca7efcc1-a567-437b-9e89-eae3063f5d3b`는 terminal transcript/결과 및 revision 15 파일로 완료 확인. 이는 market_research 단계 전체 완료가 아니다. 신규 통과 0, 최종 0/10.
-- 같은 `agent:genie:main`에 남은 시간의 후속을 접수; receipt `36cc46e3-33ff-44de-8e6a-3126b0e1f470`, `accepted/queued`. 실제 새 worker run/첫 조사 행동 미확인.
+- 같은 `agent:genie:main` 후속은 run `36cc46e3-33ff-44de-8e6a-3126b0e1f470`으로 실행 중이며, 11:36 KST 신규 후보 공개 검색의 첫 도구 호출을 관측. 검색 결과 및 managed artifact 갱신은 아직 미확인.
 - Windows run/result/preservation receipt는 여전히 미연결.
 - Heartbeat `work_watch` scratch 접근은 owner 권한 거부로 실패. 직접 수정·우회하지 않았고, plan/manifest만 갱신.

@@ -178,11 +178,11 @@
       "kind": "work",
       "status": "running",
       "until": "2026-12-02T13:00:00+09:00",
-      "updated_at": "2026-12-02T11:32:00+09:00",
-      "evidence": "2026-12-02 11:32 KST: exact prior worker run ca7efcc1-a567-437b-9e89-eae3063f5d3b is terminal. Managed revision 15 report SHA a9897075a4e1e655f49cd0bc5c4b5313f51ae3835ccca6f07fdc64ecdfd7e5b7 and receipt SHA 64b5c8fd1e4d21e16508da7f4ddc07c97fb087962042aebe4407264b2eeeec87 verified in run transcript and local files. New pass 0, final 0/10; Fivo uncounted/excluded, Citeora excluded. Remaining-window follow-up admitted to existing agent:genie:main; receipt 36cc46e3-33ff-44de-8e6a-3126b0e1f470 is accepted/queued only, not actual execution. Stage remains open to 13:00 KST; do not record new run start until observed. Windows exact run/result/preservation receipt unlinked; no retry.",
-      "run_id": "ca7efcc1-a567-437b-9e89-eae3063f5d3b",
+      "updated_at": "2026-12-02T11:36:00+09:00",
+      "evidence": "2026-12-02 11:36 KST: prior run ca7efcc1-a567-437b-9e89-eae3063f5d3b terminal; revision 15 report/receipt hashes and JSON verified. New same-owner agent:genie:main run 36cc46e3-33ff-44de-8e6a-3126b0e1f470 has an actual web search tool call for a new launch lead (British Accent Generator) and Scrapewise; result/candidate verification/artifact update not yet observed. Stage remains open until 13:00 KST. Windows exact run/result/preservation receipt unlinked; no retry.",
+      "run_id": "36cc46e3-33ff-44de-8e6a-3126b0e1f470",
       "handoff_id": "36cc46e3-33ff-44de-8e6a-3126b0e1f470",
-      "handoff_status": "accepted_queued_not_started"
+      "handoff_status": "started_first_search_observed"
     },
     {
       "due_at": "2026-12-02T13:00:00+09:00",
