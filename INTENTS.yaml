@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 10:22 KST: 12/2 only remains Active. CMO 2018 sample cases reject a universal posting-frequency prescription; hashes verified. PO rev3 has seven leads, zero new pass; One remains provisional, final 0/10. Same-session followup 2c180624-69dc-4a8e-a846-55a2db728ac9 has an actual App Store date/listing search result; releaseDate alone is not proof and no result artifact revision yet. Windows exact run/preservation receipt requested; Slack read remains provider/account-context blocked, no reply inferred and no rerun. Day ends 18:00 KST.
+      2026-12-02 10:25 KST: 12/2 only Active. CMO run 51b81347-6ac0-4b72-9f5a-c447e81e4cae produced rev4 with measured historical/counterexample/current context; hashes verified. PO run 2c180624-69dc-4a8e-a846-55a2db728ac9 produced rev4, no new qualifying app; One remains provisional, final 0/10. A separate sessions_send delivery timeout to marketing was inspected; its payload is not recoverable in visible history, later CMO results are not attributed to it, and no retry was made. Windows white_check_mark is only acknowledgment; exact run/preservation receipt not confirmed; Slack read error, no rerun. Day ends 18:00 KST.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM

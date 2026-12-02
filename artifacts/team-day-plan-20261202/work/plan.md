@@ -1,4 +1,18 @@
+## 현재 단계 · 10:22 KST 시장조사 후속
+- **승인·창:** 12/2 동일 날짜 행만 Active, 기간 승인 `approved_direct_period_instruction`; focus active, 09:00–18:00 KST. 시장조사 due 10:00–13:00이며 실제 처리 10:22 KST. night-control 22:00–12/3 08:00, 검수 08:10은 변경 없음.
+- **질문/가설/기준:** 고딘은 2016–19 당시 근거와 현재 전이 조건을 비교해 보편적 빈도 처방의 유효성을 검증; 12개 뉴스조직 결과 혼재로 일괄 처방은 기각. 피오는 12/1 최초 공개 앱의 공식 출시일·일반 사용 가능성·실제 흐름·정성 기준을 검증; 날짜 미확인/베타/중복/업데이트는 제외, 10건 미달도 그대로 보고.
+- **고딘:** 기존 main run `51b81347-6ac0-4b72-9f5a-c447e81e4cae` 실제 공식 Meta 검색/문서 검토 및 managed r4 산출물 완료. 계정별 목적·기간·분모의 측정 원칙만 조건부 채택, 빈도/형식 보편 처방 기각. Report SHA `202531802e602fde7c10d0f590a99c4b08b00f1cf9c32500ef547b9e6f74ee2f`, receipt SHA `9e620ae8fa28d03ecbb10189cfc4f1b29976a4d241bbef82e1c78c68dd154074` metadata와 일치. 오늘 적용 가능한 독립 SMB/자사 계정 결과는 아직 없고 전체 기간 결과는 진행 중.
+- **피오:** 기존 main run `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`의 r3를 검수: 7 lead 검토, 신규 통과 0, final 0/10; One 1건은 잠정 유지. Report SHA `8119d1bdac113689c2cb006b7e9848b166d8310df5168149ae08da13ef3ba884`, metadata receipt SHA `f95416351e21d90a07ee60b88e816ef68ff222f5c7b77a4bdd3f832b5b6d7c4e` 일치. 기존 main의 새 run `2c180624-69dc-4a8e-a846-55a2db728ac9`에서 Apple 공개 iTunes lookup을 실제 호출해 첫 행동 확인; 조사/검증은 계속 실행 중이며 이 호출만으로 결과를 확정하지 않음.
+- **원문/중지 확인:** source `1796083410.407019` read at 10:20 KST after `1796174013.662739`, latest `1796174380.427529`, `hasMore=false`; report `1796107649.481009` read after `1796173716.421569`, latest `1796174286.838609`, `hasMore=false`. Exact Windows execution/run and preservation receipt remain unlinked; do not re-execute.
+- **다음 행동:** 피오의 현재 run 결과·공식 원문·managed artifact/receipt를 회수 후 SAM 검수하고, allow_new_work=true인 동일 시간창에서 실행 가능한 승인 후속을 바로 연결한다. 전체 조사 완료를 앞당기거나 0/10 수량을 부풀리지 않는다.
+
 # 2026-12-02 하루 계획 — 주간 집중 목표
+
+## 10:25 KST — revision 4 및 send 실패 판정
+- **CMO run 51b81347-6ac0-4b72-9f5a-c447e81e4cae:** 공식 Meta 2025 추천 변경, 2024 Best Practices, 2023 ranking 설명, 2026 플랫폼 자기보고 지표를 추가 비교. 전이할 것은 게시량/형식 처방이 아니라 자사 목표별 동일 기간·채널·분모를 정한 측정틀로 제한; 자기보고·뉴스조직 표본을 초기 사업자 효과로 일반화하지 않음. managed revision 4, 보고서 SHA `202531802e602fde7c10d0f590a99c4b08b00f1cf9c32500ef547b9e6f74ee2f`, receipt SHA `9e620ae8fa28d03ecbb10189cfc4f1b29976a4d241bbef82e1c78c68dd154074`; JSON/hash PASS. Goal은 `in_progress` 유지.
+- **PO run 2c180624-69dc-4a8e-a846-55a2db728ac9:** official App Store API/listing과 Google Play/developer history를 기존 7건과 다른 경로로 대조. App Store listings의 `Expected Dec 1`만으로 출시 인정하지 않고, Deskling은 11/26 최초 release 후 12/1 update, Money Tracker도 12/1 update여서 제외. 신규 통과 0, 기존 One 잠정 1, final 0/10. report SHA `6841634b1a69541e2e40ad5dbe99e41b1867bc3be56ea2280bcd0d99d1f16737`, receipt SHA `0e11639b7882b12627e6731238eb99f9a14485ad26b3a8fe35725e83a036b442`; JSON/hash PASS. Goal `in_progress`이며, 추가 free public-source exploration은 기준을 낮추지 않고 이어갈 수 있음.
+- **send delivery failure:** 10:04 UTC에 CMO로의 `sessions_send` delivery timeout 알림이 이 세션에 도착했다. 현재 검색으로 해당 원 operation payload를 찾지 못했고 CMO transcript 검색은 archived transcript 1건 제외 경고를 반환했다. 현재 CMO main에서 별도 실제 research run 51b81347…와 revision 4 결과는 검증했으나, 이것이 실패한 메시지를 수신해 발생한 결과라고 귀속하지 않는다. 실패한 send는 재시도하지 않으며, 이 상태를 failure로 보고한다. 이후 CMO run/results는 independently observed evidence로만 사용.
+- **Windows:** 10:13:33 KST SAM의 run ID/receipt 요청(1796174013.662739)에 Genie의 `white_check_mark` 반응은 수신 확인일 뿐 실행·보존 receipt가 아니다. 직접 읽기는 account/provider context 오류를 반환해 payload 응답 미검증. 재게시나 resend 없음.
 
 ## 10:22 KST PO followup — 실제 검색 시작
 - run `2c180624-69dc-4a8e-a846-55a2db728ac9`의 첫 실제 결과는 App Store 관련 날짜별 신규 앱 검색 결과와 `releaseDate/currentVersionReleaseDate` 필드가 있는 여러 listing이었다(예: Checkaday 2026-12-01T08:00:00Z). 날짜 필드 단독으로 최초 공개·가용성을 확정하지 않고, listing 상태·버전 이력·개발자 원문을 교차확인해야 한다. 아직 산출물 revision/hash 변경은 확인되지 않았고 통과 후보 수에 포함하지 않음.
