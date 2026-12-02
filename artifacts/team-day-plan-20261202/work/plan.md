@@ -1,11 +1,9 @@
-## 현재 단계 · 10:29 KST 시장조사 후속
-- **승인·창:** 12/2 직접 기간 승인, 같은 날짜 행만 Active. day 09:00–18:00 KST, market_research 10:00–13:00. 야간 22:00–12/3 08:00 및 08:10 검수는 유지.
-- **질문/가설/완료 기준:** 피오 질문은 12/1 처음 공개·일반 사용 가능 앱 중 정성 요건 충족 제품 식별. 공식 출시일·원래 시간대·일반 가용성·실제 사용흐름·문제/대안·한계의 교차검증이 오탐을 줄인다는 가설. 기준은 10개 정성 검증; 미달은 검증 수 그대로 보고.
-- **고딘:** 기존 main run 51b81347-6ac0-4b72-9f5a-c447e81e4cae와 r4 원문/receipt 검수 완료. 측정 규율만 조건부 적용, 고정 빈도 처방 기각; 현재 SMB/자사 계정 독립 근거는 부족. 전체 기간 결과 진행 중.
-- **피오:** r4 검수 완료: 신규 pass 0, One 1 잠정, final 0/10. 보고서 SHA 6841634b1a69541e2e40ad5dbe99e41b1867bc3be56ea2280bcd0d99d1f16737, receipt SHA 0e11639b7882b12627e6731238eb99f9a14485ad26b3a8fe35725e83a036b442. 이전 run 2c180624는 끝남. 동일 승인 범위 후속은 receipt cd19eca0-5b82-4e77-a926-0578f8dac44a로 접수, 실제 run 953f3c23-3ab5-4fca-99f9-4a925b9985f2가 시작되어 browser snapshot action 관측됨; 신규 산출물 아직 없음.
-- **원문/중지:** source thread 1796083410.407019 at 10:26 KST after 1796174380.427529, latest 1796174604.702489, hasMore=false. 별도 report_thread 1796107649.481009 after 1796174286.838609, latest 1796174698.622599, hasMore=false.
-- **Windows 지니:** exact remote execution/result/preservation receipt 미연결. 상태 유지, 게시 반복·재실행 없음.
-- **다음 행동:** 실제 run 953f3c23…의 검색/산출물을 같은 승인 창에서 이어 검수. 결과/원문 해시가 생기기 전 완료로 기록하지 않는다.
+## 현재 단계 · 11:32 KST — PO revision 15 검수 및 다음 run 대기
+- **승인·창:** 12/2 direct-period approval 유지. 제공된 11:30 감독 인계의 source/report 원문 조회는 각각 성공·`hasMore=false`, 새 중지 보고 없음. `market_research` 10:00–13:00, 일과 09:00–18:00 KST. Windows exact remote run/result/preservation receipt 미연결, 재요청·재실행 금지.
+- **피오 하위 run:** `ca7efcc1-a567-437b-9e89-eae3063f5d3b` 종료 확인. Managed report revision 15, 신규 통과 0건·최종 0/10. Fivo는 10/24 공식 문서 및 X 원문 403/실사용 미검증으로 미계수, Citeora는 10/10 공식 리소스 기록으로 제외. 보고서 SHA `a9897075a4e1e655f49cd0bc5c4b5313f51ae3835ccca6f07fdc64ecdfd7e5b7`, receipt SHA `64b5c8fd1e4d21e16508da7f4ddc07c97fb087962042aebe4407264b2eeeec87`; transcript/local report·receipt 검증 일치.
+- **다음 행동:** 기존 `agent:genie:main`에 남은 13:00 전 무료 공개 출처 탐색과 공식 날짜·가용성·실사용 흐름 검증을 요청. SAM handoff receipt `36cc46e3-33ff-44de-8e6a-3126b0e1f470`은 `accepted/queued`일 뿐 새 worker run/첫 행동은 아직 확인되지 않음. 확인 전 착수로 기록하지 않으며 기존 lead 반복·기준 완화 금지.
+- **다음 확인:** 실제 run ID·첫 도구/원문 결과·managed revision/해시를 확인하고 13:00 cutoff 내 검수. 13:00까지 시작 증거가 없거나 source yield가 포화면 실제 미달/대기 상태를 기록해 다음 기존 승인 단계에 인계.
+- **운영 기록 한계:** 기존 heartbeat `work_watch` scratch 접근은 owner authority 거부를 반환함. 권한 우회나 DB 직접 변경 없이 이 plan 및 night-control에만 관측 사실을 남김.
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
@@ -144,3 +142,10 @@
 - **피오 SAM 재검수:** 기존 run `91372124-f557-4308-b23f-7e9965aec0af`가 `first-research-evidence-2026-12-01.md` 및 `.managed-output.json`을 만들었다. Metadata `in_progress/active=true`; report SHA-256 `9bba6b3a8d31cbb85887830db8a45ca8364e49e19e9ca2b82e2af58c2255ee4d` 일치. Product Hunt 날짜별 leaderboard는 후보 발견 출처, 제작사 One 공지는 `datePublished=2026-12-01`, `published_time=2026-12-01T00:00:00Z`, 본문 “Today we are launching” 및 free-to-start를 함께 보여 12/1 UTC 공개를 뒷받침. 무계정 공개 데모의 첫 연결/권한 화면을 확인했으나 OAuth/실제 계정 연결 및 end-to-end는 미검증. **1 잠정 후보 발견, 최종 통과 0/10**; 정성 선정은 보류. 다음은 다른 날짜 일치 앱 후보와 공식 원문·실제 공개 흐름·단점·제외 이유를 계속 확인하는 것. 숫자를 채우지 않는다.
 - **접근 대체 경로:** Product Hunt 첫 직접 접근에서 Cloudflare block을 겪었으나 날짜별 leaderboard/제작사 공식 글/공개 demo 경로로 조사를 이어간 점을 첫 원문 evidence에 남겼다. 사용자 데이터·OAuth 승인 없이 공개 랜딩 화면만 관측.
 - **이 구간 완료 판정:** CMO/PO 실제 조사 시작과 원문 근거는 확인, 두 과제 모두 진행 중이다. 이를 하루 계획 완료·10개 앱 완료·독립 고객효과 입증으로 표현하지 않는다.
+
+
+## 11:32 KST — revision 15 실제 종료와 후속 인계
+- 피오 하위 run `ca7efcc1-a567-437b-9e89-eae3063f5d3b`는 terminal transcript/결과 및 revision 15 파일로 완료 확인. 이는 market_research 단계 전체 완료가 아니다. 신규 통과 0, 최종 0/10.
+- 같은 `agent:genie:main`에 남은 시간의 후속을 접수; receipt `36cc46e3-33ff-44de-8e6a-3126b0e1f470`, `accepted/queued`. 실제 새 worker run/첫 조사 행동 미확인.
+- Windows run/result/preservation receipt는 여전히 미연결.
+- Heartbeat `work_watch` scratch 접근은 owner 권한 거부로 실패. 직접 수정·우회하지 않았고, plan/manifest만 갱신.
