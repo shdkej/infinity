@@ -647,13 +647,13 @@ lanes:
       timezone: Asia/Seoul
       coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
       thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
+      report_thread_id: '1796083410.407019'
       day_start_at: '2026-12-02T09:00:00+09:00'
       day_end_at: '2026-12-02T18:00:00+09:00'
       night_start_at: '2026-12-02T22:00:00+09:00'
       night_end_at: '2026-12-03T08:00:00+09:00'
       approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
+      coordinator_thread_id: '1796083410.407019'
       approval_ledger: artifacts/team-day-plan-20261202/work/approval-values.json
       night_control: artifacts/team-day-plan-20261202/work/night-control.json
       night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
