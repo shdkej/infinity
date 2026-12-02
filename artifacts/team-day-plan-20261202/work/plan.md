@@ -1,5 +1,8 @@
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 10:22 KST PO followup — 실제 검색 시작
+- run `2c180624-69dc-4a8e-a846-55a2db728ac9`의 첫 실제 결과는 App Store 관련 날짜별 신규 앱 검색 결과와 `releaseDate/currentVersionReleaseDate` 필드가 있는 여러 listing이었다(예: Checkaday 2026-12-01T08:00:00Z). 날짜 필드 단독으로 최초 공개·가용성을 확정하지 않고, listing 상태·버전 이력·개발자 원문을 교차확인해야 한다. 아직 산출물 revision/hash 변경은 확인되지 않았고 통과 후보 수에 포함하지 않음.
+
 ## 10:21 KST 승인된 PO 탐색 경로 확장 — 접수 단계
 - revision 3(신규 lead 7, 새 통과 0, One 잠정 1)을 반복하지 않고, 같은 `agent:genie:main`에서 공식 App Store 공개 listing/API release-version history 및 Google Play developer 원문 교차검증 경로를 요청. followup run `2c180624-69dc-4a8e-a846-55a2db728ac9` accepted/queued; **아직 실제 착수 증거 아님**. 새 Goal/세션/cron·비용·OAuth·권한 변경 없음. 다음 update는 actual tool call/원문 source와 managed revision/hash가 확인된 뒤만 작성.
 
