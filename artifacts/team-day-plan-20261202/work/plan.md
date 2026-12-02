@@ -1,3 +1,8 @@
+## 현재 단계 · 14:51 KST — revision 50 검수
+- Same-session Pio followup `40e695c7-234e-4ea0-b267-b197621c66c1` produced actual terminal run `4137feb6-df63-40f2-b7c1-7bd898ec2b75`. Search found Doable’s 12/1 launch press release, but the original timezone is absent; maker site failed to open; maker Product Hunt submission text and an Oct 23 domain-registration signal conflict with first-public timing. Account-gated actual flow was not tested. Excluded; new qualifiers 0, total 0/10.
+- Independently checked managed revision 50: report SHA `cb69c722134e45a1fe8fd096cb89e1f0fb726cefab761aae8c313c881afa815d`; receipt SHA `32a81a32c5926e1008969f4af9e9d5bae61b97e45bf464d1a44096d4e55efce8`; JSON parse and embedded hash match PASS. Receipt is in_progress/active, not completion. Existing experiment cutoff 16:00 KST remains.
+- Windows remains independent: latest verified count 21 at 13:51; no exact Windows run ID or preservation receipt linked, and later views unverified. Reactions are not execution evidence; no duplicate request/post.
+
 ## 현재 단계 · 14:49 KST — 다음 Pio 조사 실제 착수 확인
 - 다음 동일 세션 후속 run `40e695c7-234e-4ea0-b267-b197621c66c1`에서 첫 실제 도구 호출을 확인했습니다: 무료 공개 검색 결과로 Steam의 Book Nook (App 4414620) 출시 관련 후보를 연이어 살피기 시작했습니다. 이는 조사 착수 증거일 뿐, 후보 적격·결과·완료 증거가 아닙니다.
 - 14:46 검수 revision 48 결과(0/10)는 보존됩니다. 새 run의 원문 출처 대조 및 managed artifact/receipt는 아직 미확인; 결과가 확인되기 전엔 계수하지 않습니다. 실험 cutoff 16:00 KST 유지.

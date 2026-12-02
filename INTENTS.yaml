@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 14:49 KST: Pio same-session run 40e695c7-234e-4ea0-b267-b197621c66c1 has actually started; first public search returned Steam Book Nook release lead. This is start evidence only; candidate, source validation, result and artifact are unverified, so keep uncounted/running and verify before claim. 14:46 revision 48 remains 0/10. Stop by 16:00 KST. Windows latest verified view remains 21 at 13:51; no linked exact Windows run/preservation receipt, reactions are not proof, no duplicate request/post. Preserve 18:00 boundary and stopped 11/28 Threads work.
+      2026-12-02 14:51 KST: Pio handoff 40e695c7-234e-4ea0-b267-b197621c66c1 yielded actual run 4137feb6-df63-40f2-b7c1-7bd898ec2b75, terminal. Revision 50 Doable press release alleges Dec 1 but timezone absent; maker site unavailable, Product Hunt submission and Oct 23 domain signal conflict with first-public claim, and public flow not verified; excluded. 0/10. Report SHA cb69c722134e45a1fe8fd096cb89e1f0fb726cefab761aae8c313c881afa815d; receipt SHA 32a81a32c5926e1008969f4af9e9d5bae61b97e45bf464d1a44096d4e55efce8; JSON/hash PASS. Receipt in_progress/active. Continue same authorized experiment through 16:00 if viable. Windows latest verified view 21 at 13:51; exact run/preservation receipt and later view unlinked; no duplicate request/post. Keep 18:00 boundary; 11/28 stopped Threads stays stopped.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
