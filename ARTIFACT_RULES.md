@@ -144,7 +144,7 @@ PRD가 필요한 대형 작업은 PRD가 승인·고정된 직후, 구현 전에
 - 완료 상세는 `intents/archive/{id}.md` 하나로 연결합니다. UI에서 같은 경로가 archive/detail 양쪽에 있으면 한 항목으로 표시합니다.
 - Active의 중간 결과는 상세 또는 `work/`에 한 번만 쓰고 링크합니다. 완료 카드의 대표 artifact는 `final/`이며 `work/`는 필요한 검토 근거만 `supporting_work`로 연결합니다.
 - `result_summary`, 결과·리포트·커밋·URL·다음 행동은 완료 상세에서 찾을 수 있어야 합니다.
-- 실행 Report는 HTML 하나로 둡니다. 전체 Markdown 원문은 리서치의 최종 artifact이고, 과거 Markdown Report는 이력입니다. 명시된 마감이 있는 작업은 성공·`deadline_missed`·명시 중단 모두 `reports/{id}/{timestamp}-terminal.md`를 남깁니다. 완료/미완료 leaf, 차단 원인·시도한 대안, 자율 재시도/사용자 결정, 구체적 개선을 담고 최종 상태·원 대화 알림에 연결합니다([KL 마감 기록 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)).
+- 실행 Report는 HTML 하나로 둡니다. 전체 Markdown 원문은 리서치의 최종 artifact이고, 과거 Markdown Report는 이력입니다. 명시된 마감이 있는 작업은 성공·`deadline_missed`·명시 중단 모두 `reports/{id}/{timestamp}-terminal.md`를 남깁니다. 완료/미완료 leaf, 차단 원인·시도한 대안, 자율 재시도/사용자 결정, 구체적 개선을 담고 최종 상태·원 대화 알림에 연결합니다([Infinity 마감 기록 계약](INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)).
 
 ## Archive Intent 표준 포맷
 
@@ -281,7 +281,7 @@ archive:
 | `promoted` / `promote` | 장기 판단에 재사용할 지식. KL source·ingest 등록과 필요한 실제 반영 완료 |
 | `superseded` / `supersede` | 기존 지식으로 대체. ingest `integrated`와 대체 근거 기록 |
 
-`knowledge_targets`, `knowledge_reflection`, `knowledge_commit`을 기록하며 `candidate`로 Archive하지 않습니다. Context Pack v3+는 `knowledge_log: logs/agent-wiki-query.md#{id}`와 KL의 `[id]` 검색 영수증이 필요합니다. 영수증에는 질문·검색·결과·선택된 Wiki 경로·사용한 운영 로그를 남깁니다. 실제 ingest/승격 작업은 `artifacts/{id}/knowledge-flow.md`에 source·ingest 상태·대상·저장소별 commit을 연결합니다. 세부 지식 승격 경계는 [KL 운영 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)을 따릅니다.
+`knowledge_targets`, `knowledge_reflection`, `knowledge_commit`을 기록하며 `candidate`로 Archive하지 않습니다. Context Pack v3+는 `knowledge_log: logs/agent-wiki-query.md#{id}`와 KL의 `[id]` 검색 영수증이 필요합니다. 영수증에는 질문·검색·결과·선택된 Wiki 경로·사용한 운영 로그를 남깁니다. 실제 ingest/승격 작업은 `artifacts/{id}/knowledge-flow.md`에 source·ingest 상태·대상·저장소별 commit을 연결합니다. 세부 지식 승격 경계는 [Infinity 운영 계약](INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)을 따릅니다.
 
 검증 진입점은 `check_intents_consistency.py INTENTS.yaml`, `validate_intent_trace.py`, `check_knowledge_promotion.py <intent-id>`, 리서치의 `validate_research_report.py <report.html>`입니다. push 후 `verify_archive_remote.py <intent-id>`와 실제 대시보드 카드·링크를 확인합니다. 실패는 근거와 재개 조건으로 남기며, 내부 마감 누락은 피오가 마칩니다.
 

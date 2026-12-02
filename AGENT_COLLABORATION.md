@@ -8,7 +8,7 @@
 
 상태 원장은 `INTENTS.yaml`입니다. 피오가 실행 결과를 통합하고, 고객·시장·브랜드 방향은 CMO, 접수·목표 충돌·승인 경계는 SAM이 맡습니다. 역할 간 인계는 [AGENT DAILY](../knowledge-lab/source/openclaw-system/docs/projects/AGENT_DAILY_OPERATIONS_PRD.md#역할-간-협업과-인계), 임시 역할 세션은 [피오 workflow](../../.openclaw/workspace-genie/GENIE_WORKFLOW.md)를 따릅니다.
 
-- [KL의 중복·후속 접수 기준](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#routing-and-ownership)을 적용하며, 같은 결과를 여러 역할별 Intent로 복제하지 않습니다.
+- [Infinity의 중복·후속 접수 기준](INFINITY_OPERATING_RULES.md#routing-and-ownership)을 적용하며, 같은 결과를 여러 역할별 Intent로 복제하지 않습니다.
 - 실제 실행 target은 안정 ID `genie`이며 표시 이름은 피오입니다. Windows 지니는 별도 실행 주체입니다. 과거 `target_agent: marketer` 같은 역할 이름은 필요한 경우 `delegated_role`로 보존합니다.
 - 임시 역할 세션은 같은 Intent 안에서 기록합니다. 별도 후속 결과가 필요한 협업 요청만 독립 Intent로 둡니다.
 - SAM 내부 inbox 파일은 검토·상태 전달용 보조 입력이며 실행 원장을 대신하지 않습니다.

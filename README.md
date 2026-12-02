@@ -38,7 +38,7 @@
 
 | 할 일 | 읽을 문서 | 소유 범위 |
 | --- | --- | --- |
-| 접수·라우팅·승인 경계 판단 | [KL 운영 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md) | 저장소 간 운영 기준 |
+| 접수·라우팅·승인 경계 판단 | [Infinity 운영 계약](INFINITY_OPERATING_RULES.md) | 저장소 간 운영 기준 |
 | 새 Intent 등록·원격 접수 확인 | [infinity-intake-publish](../prompt-archive/skills/custom/infinity-intake-publish/SKILL.md) | 등록 명령·원장 필드·trace·접수 완료 판정 |
 | 큐 처리·실행·대기·종료 | [heartbeat.md](heartbeat.md) | 실행 순서 |
 | 산출물·task-plan·Report 작성, Archive 구성 | [ARTIFACT_RULES.md](ARTIFACT_RULES.md) | 경로·양식·완료 증거 |

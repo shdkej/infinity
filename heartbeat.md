@@ -1,17 +1,17 @@
 # Infinity 실행 절차
 
-OpenClaw dispatcher가 큐를 읽고 지니에게 작업을 넘기는 순서입니다. 저장소 간 접수·승인 기준은 [KL 운영 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md), 실행기·스케줄·잠금은 [Dispatcher 구현](docs/dispatcher-implementation.md)이 소유합니다.
+OpenClaw dispatcher가 큐를 읽고 지니에게 작업을 넘기는 순서입니다. 저장소 간 접수·승인 기준은 [Infinity 운영 계약](INFINITY_OPERATING_RULES.md), 실행기·스케줄·잠금은 [Dispatcher 구현](docs/dispatcher-implementation.md)이 소유합니다.
 
 ## 1. 최신 상태와 사용자 결정을 확인한다
 
 1. `origin/main`을 fetch하고 현재 브랜치·변경·미푸시 커밋을 확인합니다. Git 보존·통합은 [LLM §5](../prompt-archive/LLM.md#5-운영-기록과-완료-판정), 새 접수 준비는 아래 접수 스킬, 정기 dispatcher의 canonical checkout 요건은 구현 문서를 따릅니다.
-2. `INTENTS.yaml`의 `lanes.backlog/inbox/active/waiting`과 `archive.files`의 월별 YAML을 읽고 [KL의 중복·후속 접수 기준](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#routing-and-ownership)을 적용합니다.
+2. `INTENTS.yaml`의 `lanes.backlog/inbox/active/waiting`과 `archive.files`의 월별 YAML을 읽고 [Infinity의 중복·후속 접수 기준](INFINITY_OPERATING_RULES.md#routing-and-ownership)을 적용합니다.
 3. 현재 wake에 사용자 버튼 callback이 있으면 먼저 처리합니다. provider/workspace·channel·message/thread·user·value·intent/run/question ID를 outbound 기록과 대조하고 원 질문과 선택지를 복원합니다. 일치한 결정만 같은 흐름에서 이어가며, 만료·중복·불일치는 실행하지 않습니다. Active Intent가 아직 없다는 이유로 접수 전 질문의 응답을 버리지 않습니다.
 4. S3 버튼 큐는 전용 `run_dashboard_actions_cron.sh`만 소비합니다. 실행 dispatcher는 다음 주기에 원격 전이 결과를 읽습니다. `resolve_waiting`은 재개 신호이고, 버튼 수신 자체는 작업 완료가 아닙니다.
 
 ## 2. Inbox를 실행 가능한 요청으로 만든다
 
-새 등록과 접수 준비는 [infinity-intake-publish](../prompt-archive/skills/custom/infinity-intake-publish/SKILL.md)의 「Required gate」를 따릅니다. 원장 필드·Context Pack·trace·로컬/원격 실행기 판정·게시 명령은 그 스킬에서 관리합니다. SAM의 질문·착수 계약은 역할 AGENTS, 접수 정책은 [KL 운영 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#intake-and-evidence)을 적용합니다.
+새 등록과 접수 준비는 [infinity-intake-publish](../prompt-archive/skills/custom/infinity-intake-publish/SKILL.md)의 「Required gate」를 따릅니다. 원장 필드·Context Pack·trace·로컬/원격 실행기 판정·게시 명령은 그 스킬에서 관리합니다. SAM의 질문·착수 계약은 역할 AGENTS, 접수 정책은 [Infinity 운영 계약](INFINITY_OPERATING_RULES.md#intake-and-evidence)을 적용합니다.
 
 이미 등록된 Intent는 현재 증거와 실행 가능 상태를 확인해 다음 단계로 넘깁니다. 같은 목적을 다시 등록하거나, 접수 성공만으로 실제 실행이 시작됐다고 보고하지 않습니다.
 
@@ -66,10 +66,10 @@ Backlog는 관찰 후보입니다. 사용자가 처리 범위를 선택한 뒤 I
 4. **검증·게시:** 원장·trace·지식·리서치 검증을 실행하고 요청 변경만 commit/push합니다. `python3 scripts/verify_archive_remote.py <intent-id>`로 원격 원장·상세·결과를 확인합니다. trace의 archive event는 증거를 확보한 뒤 writer로 기록하고 해당 변경도 게시합니다.
 5. **화면·전달:** 실제 대시보드 카드와 결과 링크를 확인합니다. 검증 후 `remote_verified: pass`와 근거가 원격에 반영되어야 전용 notifier가 완료를 전달합니다. receipt 또는 `delivery_unknown`을 확인하고 로컬 생성·원격 반영·실제 전달을 구분해 보고합니다.
 
-실행이 `done`인데 마감 기록만 빠진 경우 새 작업처럼 재인계하지 않고 같은 cycle에서 종료를 마칩니다. 마감 도달·사용자 종료 지시는 [KL 종료 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)을 적용합니다. 확보한 결과와 미완료 leaf를 구분하고, 성공하지 못한 작업을 성공으로 Archive하지 않습니다. 최종 산출물을 만들 수 없거나 실제 사용자·외부 차단이 있으면 `deadline_missed`와 실패 리포트·재개 조건을 남깁니다.
+실행이 `done`인데 마감 기록만 빠진 경우 새 작업처럼 재인계하지 않고 같은 cycle에서 종료를 마칩니다. 마감 도달·사용자 종료 지시는 [Infinity 종료 계약](INFINITY_OPERATING_RULES.md#lifecycle-archive-and-records)을 적용합니다. 확보한 결과와 미완료 leaf를 구분하고, 성공하지 못한 작업을 성공으로 Archive하지 않습니다. 최종 산출물을 만들 수 없거나 실제 사용자·외부 차단이 있으면 `deadline_missed`와 실패 리포트·재개 조건을 남깁니다.
 
 ## 7. 알림과 반복 개선
 
 상태·terminal 알림은 `run_notification_cron.sh`와 `dispatch_terminal_notifications.py`가 담당합니다. 실행 에이전트가 중복 발송하지 않습니다. 알림 원점, override, durable receipt, 불확실 수신 처리, PNG·텍스트·승인 버튼은 [Dispatcher 구현](docs/dispatcher-implementation.md#알림-전달-계약)을 따릅니다. `delivery_unknown`을 임의 성공이나 자동 재송으로 바꾸지 않습니다.
 
-일반 push 알림과 의미 없는 진행 알림은 보내지 않습니다. 리캡·예외 알림은 KL 운영 계약을 따릅니다. 반복되어 다음 행동을 바꾸는 규칙만 소유 문서에 반영하고, 사건·검토 결과는 해당 report/artifact에 둡니다. 별도 `lessons-learned.md`를 만들지 않습니다. 평가 기준은 [Evaluator](docs/infinity-evaluator.md)에 둡니다.
+일반 push 알림과 의미 없는 진행 알림은 보내지 않습니다. 리캡·예외 알림은 Infinity 운영 계약을 따릅니다. 반복되어 다음 행동을 바꾸는 규칙만 소유 문서에 반영하고, 사건·검토 결과는 해당 report/artifact에 둡니다. 별도 `lessons-learned.md`를 만들지 않습니다. 평가 기준은 [Evaluator](docs/infinity-evaluator.md)에 둡니다.
