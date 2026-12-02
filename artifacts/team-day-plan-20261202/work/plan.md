@@ -1,13 +1,18 @@
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 최신 stage · 10:20 KST 피오 후보 검수
+- 피오 followup run `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`이 managed 산출물 revision 3을 작성했다. 신규 앱 lead 7건(포함·제외 검토) 중 신규 정성 통과 0건. CHOREYOU!, Encrypted Private Photo Vault, Nysa는 App Store `Expected 1 Dec`로 실제 공개 확인이 없어 제외; SoldSafe는 이전 앱 기록 충돌; SecureSets는 이전 출시/업데이트; Act는 제한 beta/waitlist라 공개 사용 불가; Stet은 공개 소셜의 live 주장은 있으나 앱스토어/실제 사용 확인 불가. 기존 One 1건은 잠정 후보 그대로, final 0/10. 보고서/metadata hash `8119d1bd…3ba884` 일치, receipt JSON PASS, receipt SHA `f9541635…6d7c4e`.
+- 대체 경로 시험은 실제 실행됨: Product Hunt Cloudflare 차단 후 IndieTower/AppStoreStatistics 후보 목록과 Apple/Google store/개발자 자료를 썼다. IndieTower는 India time 경계, AppStoreStatistics는 45 storefront 자체 표본임을 보존; 이를 임의로 총량·최종 후보로 세지 않음. Gemini deep-research capabilities는 managed unavailable을 반환했고 실제 Gemini job은 없었다; 웹 검색으로 계속 조사.
+- PO는 추가 공식 자료/공개 흐름을 같은 승인 범위에서 계속 대조해야 함. 아직 10개 목표는 미완료이며, 새 결과 나오기 전까지 확정 수를 부풀리지 않는다.
+
 ## 최신 stage · 10:18 KST 후속 조사 결과 재검수
 - 고딘 기존 run followup `d54c8c68-cd1d-457d-ad2c-3f271e213368`에서 Reuters Institute의 당시 사례 보고를 확인. 2018년 12개 뉴스조직의 12주 전후 비교에서 게시 빈도 확대와 상호작용 변화는 일관되지 않았음(TGCOM24 +33% post/+10% interaction, ITV +13%/-13%). 보편적 게시 빈도 처방은 기각, 같은 기간·채널·사업목표 지표를 묶어 측정하는 틀만 조건부 차용. 보고서/receipt 최신 SHA `a573b546…139d49f`, `5534ada1…ab943`; local metadata hash check PASS. 조사 phase receipt clear 확인; 콘텐츠는 뉴스 조직 소표본의 관찰 자료라 자사 효과·현재 시장 성과로 확대하지 않음.
 - 피오 기존 run followup `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`에서 12/1 출시 앱 일반 검색 후 App Store의 `Nysa for Bluesky & Mastodon` 및 2026-12-01 예상 출시일 단서를 찾아 상세 검색 중. 이는 아직 공식 12/1 사용 가능 시각·직접 공개 흐름·정성판정이 확인되지 않은 lead, count 미확정. Product Hunt 우회 후 대체 출처를 시험했고 조사 중이며 managed report/receipt는 아직 첫 결과 버전 그대로(잠정 One 1건, final 0/10).
 - Windows exact execution/preservation reply를 10:13:33 KST에 기존 source thread에 요청했으나 이 세션의 direct read는 provider/account-context 오류로 확인 불가. 새로운 Windows 답변을 받은 것처럼 추정하지 않음. 첫 post/reply 및 0→5 관측은 기존 원장 증거로만 유지; 재게시 금지.
 
 ## 최신 stage · 10:15 KST 실제 후속 행동 확인
-- 고딘 followup `d54c8c68-cd1d-457d-ad2c-3f271e213368`: `agent:marketing:main`에서 실제 공개 검색 도구 결과가 남음. 10:14 KST경 Reuters Institute PDF 원문 경로 검색을 추가 확인함. status는 진행 중이며 결과물에 반례 이후의 실행 가능한 전술/성과·실패 지표가 더 들어왔는지는 아직 검수 전.
-- 피오 followup `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`: `agent:genie:main`에서 실제 공개 검색 도구 호출로 Launch Archive 및 Stet 후보를 탐색하기 시작함. 접수만이 아닌 첫 검색 행동 증거는 있음. 신규 후보의 12/1 공식 공개일·실제 사용흐름/품질·제외 판정 및 수정 receipt는 아직 확인 전.
+- 고딘 기존 run `d54c8c68-cd1d-457d-ad2c-3f271e213368`: Reuters Institute 2018 원문 비교를 실제 검수. 게시 빈도 증감별 상호작용이 혼재해 일괄 처방을 기각하고 목표 정렬 측정원칙만 조건부 채택. managed r3 report/receipt SHA가 metadata와 일치; 상태는 `in_progress`, 현재 시장/오늘 적용 및 전체 완료 미확인. SAM 후속 run `51b81347-6ac0-4b72-9f5a-c447e81e4cae`는 10:18:57 KST research phase 시작 영수증까지 확인; 실제 첫 조사 호출은 아직 확인 전.
+- 피오 기존 run `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`: 실제 공개 웹 검색을 이어가는 중(10:16 KST 도구 호출 관측). 신규 후보의 12/1 공식 공개일·실제 사용흐름/품질·제외 판정과 managed receipt는 아직 미확인.
 - Windows 구간: 현재까지 확정된 승인 후 유기행동은 원장에 기록된 09:15 context reply 1건 및 09:23 post 1건, 0→5 views. 이 action sequence와 정확한 원격 run ID/retention receipt 연결은 계속 미확인; 10:13 KST SAM이 기존 스레드 `1796174013.662739`에서 run ID/receipt만 요청했으며 재실행 금지.
 - 근거 기준: 새 followup은 기존 owner main session의 turn이며 새 agent/session/Goal/cron이 아니다. tool call start를 완료로 부풀리지 않고 실제 result/artifact/hash가 생긴 뒤 재검수한다.
 
