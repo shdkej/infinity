@@ -1,10 +1,9 @@
-## 현재 단계 · 11:38 KST — market_research 조기 종료·C/A 완료
-- **승인·창:** 12/2 direct-period approval 유지; 11:30 감독 인계의 source/report 원문 조회 성공, `hasMore=false`, 새 중지 보고 없음. 10:00–13:00 market_research 안에서 조사 배치를 11:37에 조기 종료. 다음 기존 일정은 13:00 `experiment`; 일과 종료 18:00 KST.
-- **피오 실제 실행:** 기존 `agent:genie:main` run `36cc46e3-33ff-44de-8e6a-3126b0e1f470` 종료 확인(terminal transcript, 11:35–11:37 KST 조사). 새 무료 출처 AsioLaunch의 날짜 배정/자기작성·비검증 약관을 확인하고 6개 lead를 공식 날짜·과거 공개·사용 조건에 대조. 신규 통과 0건, 최종 **0/10**. 기존 잠정 후보는 재검토/변경하지 않음.
-- **산출물:** Genie workspace report revision 17; report SHA-256 `8f705f5ea0276718047b9964e099c999a3658d6d19a5e21ec89f26eda3414ec7`; receipt SHA-256 `54c39a39baf8708a5310e4a62ea05a36c857d637df87a800689adcac77af35e5`. SAM이 실제 파일 해시와 receipt JSON을 재검증했고, report hash 일치.
-- **C/A:** 날짜형 launch directory는 최초 공개·품질을 입증하지 않는다는 근거를 추가. 후보들이 과거 출시/기존 공개/인덱스 불일치로 확인되어 weak lead를 더 늘리지 않고 이 조사 배치를 조기 종료. 이것은 당일/주간의 10개/50개 목표 전체 완료가 아님. 새로운 Goal/session/cron이나 지출·계정·설치·외부 접촉은 없음.
-- **남은 한계:** report의 current managed state는 `in_progress/active=true`; final 수 0/10이며 시장 전체 커버리지를 뜻하지 않음. Windows exact remote run/result/preservation receipt는 미연결, 재요청·재실행 금지.
-- **운영 기록 한계:** heartbeat `work_watch` scratch는 owner 권한 거부로 접근 불가. 권한 우회/DB 직접 수정 없이 날짜별 plan/manifest/Intent만 갱신.
+## 현재 단계 · 13:46 KST — 피오 기존 실험 run 실제 진행 확인
+- 승인·시간창: 12/2 direct-period approval의 오늘 09:00–18:00 KST 범위와 experiment 13:00–16:00 KST 창을 유지합니다. 최신 Slack 재조회는 앞선 감독 인계가 완료한 source thread 1796083410.407019(마지막 ts 1796184216.987029, hasMore=false) 및 별도 report thread 1796107649.481009(마지막 ts 1796182412.342919, hasMore=false)입니다. 이 조회 결과를 다시 조회하지 않았고, 다른 thread의 읽기/오류를 대신 쓰지 않습니다.
+- 기존 피오 담당자 `agent:genie:main`의 후속 실행은 실제 tool transcript의 `runId=eb010582-dbf5-4e44-8e02-2767088c8c4c`로 확인됩니다. 첫 실제 행동은 무료 공개 후보 발굴과 공식 Google Play/Apple·제작자 원문 대조였고, AppInsider의 ‘위클리 - 무지출 챌린지’는 공식 App Store 버전 이력상 10월 버전이 있어 신규가 아닌 것으로 제외했습니다. 이어 AppFinder, IndieTower, The Fresh Bake, AppFinder, Itch.io, 공식 제작사 페이지, Debuts·LetsLaunch·LaunchFree·TrendingApps 등 서로 다른 무료 공개 출처를 시험했습니다. 앞선 후보 중 다수는 이전 출시/업데이트였고, 신규 후보도 최초 공개 시각·원 시간대, 일반 공개 여부 또는 무로그인 실제 흐름이 확인되지 않아 미계수로 남았습니다. 13:45 revision 38 시점까지 신규 적격 0, 누적 0/10입니다.
+- 최신 managed output은 `/home/ubuntu/.openclaw/workspace-genie/outputs/managed/2026-12-02/teamday-po/first-research-evidence-2026-12-01.md` revision 38입니다. 보고서 SHA-256 `3f179e9c48836b0dd405674807a2387b3db9d392f9f4f35ac1ecd614c7ab0c9e`, receipt SHA-256 `b4a4631305055c77891d0e248a01ae24690f3e8852082c49ca2f65f7f9bc9a5e`; JSON 파싱 및 receipt embedded report hash 일치 PASS. Receipt는 `in_progress`, `active=true`; agent session도 running이며 같은 experiment 창에서 계속 진행 중입니다. 이는 단계 완료 증거가 아닙니다.
+- 다음 행동: 같은 Pio main run에서 16:00 KST 전까지 무료 공개 출처로 첫 공개·시간대와 무로그인 실제 흐름을 더 확인합니다. 그 시각까지 이어지는 실제 run의 최종 상태와 최신 artifact를 재검수하고, 16:00 전에 experiment를 닫아 미달 수·미확인점·다음 승인 단계(C/A)를 남깁니다. 기준 완화, 설치/계정/OAuth/비용/접촉/게시/배포, 새 worker/session/Goal/cron은 금지입니다.
+- Windows Genie 별도 원격 실행 ID·보존 영수증은 여전히 미연결이며 재시도하지 않습니다. 11/28 중지된 Threads 실험도 재개하지 않습니다. 기존 work_watch scratch는 응답이 잘려 안전하게 복원되지 않았으므로 덮어쓰기 없이 정본 plan/manifest만 갱신합니다.
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
