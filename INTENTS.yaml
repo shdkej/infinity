@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 10:32 KST: 12/2 only Active. CMO run 51b81347-6ac0-4b72-9f5a-c447e81e4cae rev4 hash verified. PO rev4 no qualifying new app; One provisional, 0/10 final. Existing run 953f3c23… found Show HN Howdunnit at Dec 1 UTC/Dec 2 KST; exclude for 12/1 KST until first-party repo/use verified. Kilter demo hit sign-in + bot gate; no account or bypass. HN item opens errored but alternative free-source research continues. CMO send timeout payload not recoverable and not retried; later results not attributed. Windows acknowledgment only; no exact remote execution/preservation proof. Day ends 18:00 KST.
+      2026-12-02 10:34 KST: 12/2 only Active. CMO run 51b81347… rev4 hash verified. PO rev5 report `2f2bef28…aa6269`/metadata JSON verified; In Other Words timezone remains ambiguous and not counted, new pass 0, One provisional, final 0/10. Existing Genie run cd19eca0-5b82-4e77-a926-0578f8dac44a is actively checking Japanese game launch leads including Shinobi Nexus; no managed result or inclusion yet. No app install/OAuth/payment/deploy. CMO send timeout remains un-retried/unattributed. Windows exact execution/preservation receipt remains missing. Day ends 18:00 KST.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM

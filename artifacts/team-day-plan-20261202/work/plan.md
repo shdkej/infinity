@@ -9,6 +9,11 @@
 
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 최신 stage · 10:34 KST — PO revision 5 / 신규 공개 게임 lead
+- PO managed report revision 5 JSON/보고서 SHA independently checked; report SHA `2f2bef28c42e572a3745fa7191d10f7ef727ce9a69e8c1d30f1d1c12aeaa6269`, sidecar metadata SHA `e2c09b81337f32d2adaab10eaacb7fd5c044fa64578c144a433c0a3544123cf2`. Summary: In Other Words 무로그인 퍼즐 흐름을 한 clue 입력·정답 처리까지 관찰했으나 게시 12/1 16:08 UTC = 12/2 01:08 KST, creator timezone/게시 전 최초 공개 확인이 없어 잠정·미계수. 신규 통과 0, 기존 One 잠정 1, 최종 0/10. Howdunnit는 Windows source install만, Kilter는 login gate, WaveTinker는 이전 업데이트라는 근거로 제외.
+- 이어지는 기존 `agent:genie:main` run `cd19eca0-5b82-4e77-a926-0578f8dac44a`에서 실제 공개 검색으로 일본 앱 게임 Shinobi Nexus의 제작사 보도자료 신호(12/1 18:00 JST/KST 공식 배포, App Store/Google Play/DMM 링크)를 발견함. 현재는 lead이며 12/1 가용성·원문/버전 이력·실제 공개 사용흐름/품질·다운사이드의 완전 대조와 managed revision 반영 전까지 계수하지 않음. 다른 12/1 일본 서비스 리드도 같은 run에서 검토 중.
+- 기존 사용·접근 경계 유지: 앱 설치나 계정 생성/OAuth, 결제, 권한·배포는 하지 않음. 검사 가능한 공개 gameplay/video/help 자료로 흐름을 확인하고 실제 app interaction이 기준이면 이를 미확인으로 남김. 10개 수를 위해 질을 낮추지 않음.
+
 ## 10:32 KST followup 도구 경계·미검증 lead
 - Existing run `953f3c23-3ab5-4fca-99f9-4a925b9985f2`의 Show HN data는 Howdunnit creator submission에서 first public release라고 주장하고 Windows x64 source distribution으로 안내한다. Timestamp 2026-12-01 16:21:26 UTC는 KST 12/2 01:21:26이므로 12/1 KST cohort로는 미포함. 실행파일 설치·외부 코드 실행은 하지 않았고, first-party repo/release와 실제 공개 flow 검증 전까지 후보 수 제외.
 - Kilter demo browser snapshot은 로그인/계정 생성 게이트 및 “automated browser” 거부 메시지를 보임. 인증이나 우회 시도하지 않음; 실제 익명 흐름이 확인되지 않아 제외 보류.
