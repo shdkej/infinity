@@ -56,6 +56,14 @@ class TeamDayCommandTests(unittest.TestCase):
         self.assertEqual(stage['status'], 'pending')
         self.assertNotIn('run_id', stage)
 
+    def test_status_reads_controller_without_apply(self):
+        request = self.plan('teamday.control', {'manifest': self.relative, 'action': 'status'})
+        with patch.object(team_day_control, 'run_control', return_value={'results': []}) as read:
+            result = command_runner.run(request, False)
+        self.assertEqual(result['results'][0]['command_status'], 'succeeded')
+        read.assert_called_once_with(self.path, 'status', apply=False)
+        self.assertFalse((self.root / 'runs.jsonl').exists())
+
     def test_revision_conflict_can_retry_same_meaning_after_fresh_read(self):
         failed = command_runner.run(self.accepted('0' * 64), True)
         self.assertEqual(failed['status'], 'fail')

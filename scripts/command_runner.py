@@ -416,11 +416,13 @@ def teamday_execute(args):
         elif supplied["action"] == "prepare":
             prepare_manifest(path, apply=apply)
             result = inspect_manifest(path)
+            if not apply:
+                result["command_status"] = "dry_run"
         else:
             result = run_control(path, supplied["action"], apply=apply)
             bad = any(r.get("status") in {"error", "unconfirmed", "mismatch", "blocked", "pending"}
                       for r in result.get("results", []))
-            result["command_status"] = "unconfirmed" if bad else "succeeded" if apply else "dry_run"
+            result["command_status"] = "unconfirmed" if bad else "succeeded" if apply or supplied["action"] == "status" else "dry_run"
             result["work_status"] = "unknown"
         result["command_status"] = {"ok": "succeeded", "planned": "dry_run", "partial": "unconfirmed"}.get(
             result.get("command_status"), result.get("command_status", "succeeded"))
@@ -465,7 +467,7 @@ def execute_plan(plan: dict[str, Any], commands: dict[str, Any], apply: bool) ->
                           "_command_id": command_id, "_apply": apply}
         if result is None and not apply:
             result = teamday_execute(invocation) if managed and (
-                command["name"] != "teamday.control" or invocation["action"] in {"inspect", "prepare"}) else {
+                command["name"] != "teamday.control" or invocation["action"] in {"inspect", "prepare", "status"}) else {
                 "status": "dry_run", "name": command["name"]}
         if result is None:
             receipt = {"command_id": command_id, "name": command["name"], "intent_id": plan["intent_id"], "semantic_hash": semantic_hash, "request_hash": request_hash}
