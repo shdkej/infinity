@@ -72,3 +72,18 @@
 - 밤 종료: `dcb4fbb7-c569-484e-96d8-d63dcea4fa0b` — 2026-12-03T08:00:00+09:00 KST. SAM one-shot; 실제 Goal/session만 중지하고 결과를 재조회합니다.
 - 두 예약은 활성·일회성으로 저장됐고, 시작/종료 실행 영수증은 실제 실행 후에만 기록합니다.
 - Windows 지니는 별도 기존 `guarded_task.py --end-at` 제어 대상입니다. 서버 종료 예약은 원격 종료 증거가 아닙니다. 인계 메시지 `1796108500.422729`; 회신 본문 조회가 막히면 미확인으로 유지합니다.
+
+## 10:08 KST heartbeat — 실제 조사 상태와 증거 경계
+- **승인/상태:** 12/2만 Active, 기간 창은 09:00–18:00 KST. 최신 heartbeat snapshot 기준 `team-week-focus-20261202-06=active`, `latest_stop_state=not_stopped`; source thread 확인(after 1796166834.975529, hasMore=false) 및 별도 report thread 조회 결과 새 중지 없음. 이번 세션의 Slack 원문 직접 read는 provider/account-context 오류로 실패했으므로 최신 실시간 확인이라고 확대하지 않음. 기존 밤 22:00–12/3 08:00, 08:10 검수 유지. 중지된 11/28 실험 재개 없음.
+- **SAM:** 기존 조사 run `5d9eb908-c0ef-4898-b66a-4ea1361811a4`에서 10:00 KST 중기부 12/1 원문 확인. 소상공인 지원·상권정보 대화형 AI 도우미의 시범 운영 발표를 확인했으며 기관의 기능/효과 주장은 독립 검증이 아님. 질문·가설은 공식 지원 질문의 근거/상태/신청경로 누락이 기존 정보탐색의 차별화 기회인지; 반례는 기존 공식 포털 검색·신청 경로가 이미 있다는 점. 읽기 전용으로 공식 공고 2건과 답변 근거를 비교하는 실험 후보 기록. 전일/전주 동일 정의의 자료가 없어 비교는 미측정.
+- **고딘:** 기존 `agent:marketing:main` run `c3b0aec4-5fa7-49bc-b1ab-c639b88fcf6d`에서 10:05–10:06 KST 무료 공개 검색 및 Meta Newsroom 2018-01-11 원문 열기를 확인했다. managed 경로 `outputs/managed/2026-12-02/teamday-cmo/marketing-history-2016-2019.md`, `receipt.md`, `.managed-output.json`에 사실·한계·다음 반례검색을 기록했고 JSON/보고서·receipt 해시 검증 PASS (`60e6b258…a68cf9`, `fbfce0b9…2a4a834`). 플랫폼 발표는 당시 의도·예상영향이지 독립 성과측정은 아님. 동시대 독립 사례·실패/반례와 현재 적용 비교는 미완료; 기존 run 계속 진행, 외부 고객접촉·게시·광고/지출·배포 없음.
+- **피오:** 기존 `agent:genie:main` run `91372124-f557-4308-b23f-7e9965aec0af`의 무료 Product Hunt 경로는 Cloudflare 차단을 반환했지만 전체 조사를 중단하지 않고 대체 공개 원문/실제 앱을 열었다. 확인된 페이지 `https://tryconnect.forkable.dev/` (Try One Connect), 제작자 글 `https://www.withone.ai/blog/introducing-one-trust-layer-for-ai-agents`. 이는 12/1 최초 출시일/시간대가 확인된 후보나 목표 10개 완료 증거가 아니다. 마지막 조회에서 managed 산출물 폴더는 아직 생성 전이었음. 같은 기존 run에서 공식 날짜·시간대·실제 사용흐름·선정/제외 근거를 계속 확인하며, 산출물과 해시 검증 전 후보 수/완료를 주장하지 않음.
+- **Windows 지니:** 원문 스레드 보고에 게시 09:23:46, 첫 표시 09:24:22=0, 두 번째 관측 09:28:51=5 및 공개 답글 1. 해당 게시의 증가분 +5만 인정. 정확한 Windows 실행 ID·원격 보존 영수증은 미연결; 이를 완료로 간주하지 않고 동일 계정 공개행동도 반복하지 않음.
+- **다음 행동:** 기존 고딘·피오 run에서 추가 독립/공식 원문·최종 managed artifact와 receipt를 회수해 검증. Windows 건은 기존 보고에 대한 정확한 run ID/보존 receipt 연결만 미해결로 둔다. 접수/도구호출과 최종 결과를 구분.
+- **권한 제약:** 기존 예약·controller 상태 재조회는 automations가 owner-authority를 요구하며 본 턴은 권한이 없어 거절됨. 이를 우회하거나 재시도하지 않음. 예약 상태는 앞선 검증된 receipt 범위 이상으로 주장하지 않음.
+
+## 10:10 KST — managed 산출물 독립 재검증
+- **고딘 SAM 재검수:** `outputs/managed/2026-12-02/teamday-cmo/.managed-output.json` JSON parse PASS, `active=true/status=in_progress`; `marketing-history-2016-2019.md` SHA-256 `60e6b2581ee28274be6468e0968c2592434dba08ce9228e5b1ecac6fcaa68cf9`, `receipt.md` SHA-256 `fbfce0b9aab2f71415e2b1e778835823a3dfafdc42f074b09735ae2a4724a834`가 metadata와 실제 파일에 일치. 독립 결과·반례 조사가 이어져야 하므로 Goal 완료 아님.
+- **피오 SAM 재검수:** 기존 run `91372124-f557-4308-b23f-7e9965aec0af`가 `first-research-evidence-2026-12-01.md` 및 `.managed-output.json`을 만들었다. Metadata `in_progress/active=true`; report SHA-256 `9bba6b3a8d31cbb85887830db8a45ca8364e49e19e9ca2b82e2af58c2255ee4d` 일치. Product Hunt 날짜별 leaderboard는 후보 발견 출처, 제작사 One 공지는 `datePublished=2026-12-01`, `published_time=2026-12-01T00:00:00Z`, 본문 “Today we are launching” 및 free-to-start를 함께 보여 12/1 UTC 공개를 뒷받침. 무계정 공개 데모의 첫 연결/권한 화면을 확인했으나 OAuth/실제 계정 연결 및 end-to-end는 미검증. **1 잠정 후보 발견, 최종 통과 0/10**; 정성 선정은 보류. 다음은 다른 날짜 일치 앱 후보와 공식 원문·실제 공개 흐름·단점·제외 이유를 계속 확인하는 것. 숫자를 채우지 않는다.
+- **접근 대체 경로:** Product Hunt 첫 직접 접근에서 Cloudflare block을 겪었으나 날짜별 leaderboard/제작사 공식 글/공개 demo 경로로 조사를 이어간 점을 첫 원문 evidence에 남겼다. 사용자 데이터·OAuth 승인 없이 공개 랜딩 화면만 관측.
+- **이 구간 완료 판정:** CMO/PO 실제 조사 시작과 원문 근거는 확인, 두 과제 모두 진행 중이다. 이를 하루 계획 완료·10개 앱 완료·독립 고객효과 입증으로 표현하지 않는다.

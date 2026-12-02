@@ -261,48 +261,6 @@ lanes:
     success_evidence: Intent+trace가 origin/main에 있고, 정확한 예약 ID/저장시각 경계 및 Windows 접수 영수증, 실제 guard/lock 및 게시물 최신 지표·원문 URL·관측시각을 확인한다.
     sam_schedule_owner: true
     dispatcher_excluded: true
-  - id: team-day-plan-20261202
-    title: 2026-12-02 날짜별 주간 실행 및 밤 제어
-    task_name: 2026-12-02 날짜별 주간 실행 및 밤 제어
-    status: active
-    waiting_on: agent
-    waiting_reason: approved_scheduled_start
-    approved_scheduled_start: '2026-12-02T09:00:00+09:00'
-    resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
-    next_action: >-
-      2026-12-02 09:02 KST: focus active/not_stopped 및 source thread after 1796160000 hasMore=false 확인 후 기존 12/2 row만 Active로 전환. 기존 SAM 조정 세션 인계 accepted/queued(run be2da01f-cbfe-4046-ac15-61ce59bae56d); 실제 접수·첫 행동 회수 대기. 정해진 종료시각에 실제 종료 증거를 기록한다.
-    notification_channel: slack
-    notification_target: channel:C0CE0DV9MM2
-    owner: SAM
-    dispatcher_excluded: true
-    created_at: '2026-12-01T07:00:00Z'
-    source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
-    detail: intents/active/team-week-focus-20261202-06.md
-    artifact: artifacts/team-day-plan-20261202/work/plan.md
-    user_intent: 주간 직접 승인의 범위 안에서 2026-12-02 담당 실행과 날짜별 종료를 연결한다.
-    desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
-    success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
-    daily_plan:
-      plan_id: team-day-plan-20261202
-      parent_plan_id: team-week-focus-20261202-06
-      approval_status: approved_day_and_night
-      source_kind: direct_codex_user_instruction
-      timezone: Asia/Seoul
-      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: '1796083410.407019'
-      report_thread_id: '1796107649.481009'
-      day_start_at: '2026-12-02T09:00:00+09:00'
-      day_end_at: '2026-12-02T18:00:00+09:00'
-      night_start_at: '2026-12-02T22:00:00+09:00'
-      night_end_at: '2026-12-03T08:00:00+09:00'
-      approval_source_thread_id: null
-      coordinator_thread_id: '1796107649.481009'
-      approval_ledger: artifacts/team-day-plan-20261202/work/approval-values.json
-      night_control: artifacts/team-day-plan-20261202/work/night-control.json
-      night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
-      night_stop_job_id: dcb4fbb7-c569-484e-96d8-d63dcea4fa0b
-      night_schedule_state: native_receipts_verified
   - id: team-day-plan-20261203
     title: 2026-12-03 날짜별 주간 실행 및 밤 제어
     task_name: 2026-12-03 날짜별 주간 실행 및 밤 제어
@@ -658,6 +616,49 @@ lanes:
         final_contract_commit: cef4c8b701638270a076761cf96cfe93fd3903ca
       night_execution_status: approved_contracts_ready_pending_2200_controller_start
       dispatcher_excluded: true
+
+  - id: team-day-plan-20261202
+    title: 2026-12-02 날짜별 주간 실행 및 밤 제어
+    task_name: 2026-12-02 날짜별 주간 실행 및 밤 제어
+    status: active
+    approved_scheduled_start: '2026-12-02T09:00:00+09:00'
+    resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
+    next_action: >-
+      2026-12-02 09:13 KST: 사용자가 지정한 주간 기간 승인은 유효하고 latest_stop_state=not_stopped; 원문 thread 확인(after 1796160000, hasMore=false)에서 새 중지 없음. 기존 12/2 row를 Waiting에서 Active로 전환했다. 고딘·피오·Windows의 첫 행동 증거를 받아 10:00 조사 인계와 정해진 종료시각 결과를 기록한다.
+    notification_channel: slack
+    notification_target: channel:C0CE0DV9MM2
+    owner: SAM
+    dispatcher_excluded: true
+    created_at: '2026-12-01T07:00:00Z'
+    source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
+    detail: intents/active/team-week-focus-20261202-06.md
+    artifact: artifacts/team-day-plan-20261202/work/plan.md
+    user_intent: 주간 직접 승인의 범위 안에서 2026-12-02 담당 실행과 날짜별 종료를 연결한다.
+    desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+    success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
+    daily_plan:
+      plan_id: team-day-plan-20261202
+      activation_verified_at: '2026-12-02T09:13:00+09:00'
+      activation_source: direct_period_approval_and_latest_stop_check
+      parent_plan_id: team-week-focus-20261202-06
+      approval_status: approved_day_and_night
+      source_kind: direct_codex_user_instruction
+      timezone: Asia/Seoul
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+      thread_id: '1796083410.407019'
+      report_thread_id: '1796107649.481009'
+      day_start_at: '2026-12-02T09:00:00+09:00'
+      day_end_at: '2026-12-02T18:00:00+09:00'
+      night_start_at: '2026-12-02T22:00:00+09:00'
+      night_end_at: '2026-12-03T08:00:00+09:00'
+      approval_source_thread_id: null
+      coordinator_thread_id: '1796107649.481009'
+      approval_ledger: artifacts/team-day-plan-20261202/work/approval-values.json
+      night_control: artifacts/team-day-plan-20261202/work/night-control.json
+      night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
+      night_stop_job_id: dcb4fbb7-c569-484e-96d8-d63dcea4fa0b
+      night_schedule_state: native_receipts_verified
   latest_cycle:
     cycle_id: backlog-triage-2026-10-29-role-watchers-r32
     source_revision: c25c14b01ee7af8d1f97021346279c8b77b684d3
