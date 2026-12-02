@@ -1,5 +1,8 @@
 # 2026-12-02 하루 계획 — 주간 집중 목표
 
+## 10:21 KST 승인된 PO 탐색 경로 확장 — 접수 단계
+- revision 3(신규 lead 7, 새 통과 0, One 잠정 1)을 반복하지 않고, 같은 `agent:genie:main`에서 공식 App Store 공개 listing/API release-version history 및 Google Play developer 원문 교차검증 경로를 요청. followup run `2c180624-69dc-4a8e-a846-55a2db728ac9` accepted/queued; **아직 실제 착수 증거 아님**. 새 Goal/세션/cron·비용·OAuth·권한 변경 없음. 다음 update는 actual tool call/원문 source와 managed revision/hash가 확인된 뒤만 작성.
+
 ## 최신 stage · 10:20 KST 피오 후보 검수
 - 피오 followup run `a8d2e0d2-307d-46ec-8e7e-e15a026bdeec`이 managed 산출물 revision 3을 작성했다. 신규 앱 lead 7건(포함·제외 검토) 중 신규 정성 통과 0건. CHOREYOU!, Encrypted Private Photo Vault, Nysa는 App Store `Expected 1 Dec`로 실제 공개 확인이 없어 제외; SoldSafe는 이전 앱 기록 충돌; SecureSets는 이전 출시/업데이트; Act는 제한 beta/waitlist라 공개 사용 불가; Stet은 공개 소셜의 live 주장은 있으나 앱스토어/실제 사용 확인 불가. 기존 One 1건은 잠정 후보 그대로, final 0/10. 보고서/metadata hash `8119d1bd…3ba884` 일치, receipt JSON PASS, receipt SHA `f9541635…6d7c4e`.
 - 대체 경로 시험은 실제 실행됨: Product Hunt Cloudflare 차단 후 IndieTower/AppStoreStatistics 후보 목록과 Apple/Google store/개발자 자료를 썼다. IndieTower는 India time 경계, AppStoreStatistics는 45 storefront 자체 표본임을 보존; 이를 임의로 총량·최종 후보로 세지 않음. Gemini deep-research capabilities는 managed unavailable을 반환했고 실제 Gemini job은 없었다; 웹 검색으로 계속 조사.
