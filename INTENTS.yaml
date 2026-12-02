@@ -624,7 +624,7 @@ lanes:
     approved_scheduled_start: '2026-12-02T09:00:00+09:00'
     resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
     next_action: >-
-      2026-12-02 15:20 KST: Pio same-session run 1506bd1b-fb39-4161-88c6-de1e32744aed is active with rev66. HyzenPro listing says Liofx free plan Dec 1, not maker first release; official date/timezone absent, actual resource-consuming generation not attempted, quality/access unverified; third-party Oct17 is only corroboration. Excluded, 0/10. Report SHA d61b2038784e9aff3e0aeb01490363267fed94c0c8391cf268f6dece42e6bcf3; receipt SHA cc49da1de10bcb30ae7e181747ae14c45c2ae6db064b1b52db6f698a9bf45fcb; JSON/hash PASS, in_progress/active. Continue same approved Pio run through 16:00 and record C/A. Windows latest verified view 21 at 13:51; exact remote run/preservation receipt/later count unlinked; no duplicate ask/post. Keep day boundary and 11/28 stop.
+      2026-12-02 15:24 KST: Pio same-session followup 8d14768f-b88a-4b48-821e-ca2204f9cf1e actually started; first action fetched HN item 50703767 for GeoConquer then opened its public app. This is start evidence only; release date/timezone, prior-public history, flow and artifact remain unverified. Rev66 remains 0/10. Continue through 16:00 cutoff and inspect evidence. Windows latest verified view 21 at 13:51; exact remote run/preservation receipt/later count unlinked; no duplicate ask/post. Keep day boundary and 11/28 stop.
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM

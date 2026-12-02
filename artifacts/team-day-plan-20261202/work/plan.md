@@ -1,3 +1,7 @@
+## 현재 단계 · 15:24 KST — 새 Pio source-check run 실제 착수
+- Existing Pio followup `8d14768f-b88a-4b48-821e-ca2204f9cf1e` first actual actions verified: fetched Hacker News item 50703767 metadata for “GeoConquer” and opened its public web app. This confirms the source check started only; first-public date/timezone, pre-existing release signals, usable flow, and artifact are not yet checked. Do not count it yet; rev66 remains 0/10.
+- Same approved experiment continues to 16:00 KST. Windows last verified view count remains 21 at 13:51; exact Windows execution ID/preservation receipt and later count unlinked; no duplicate request/post.
+
 ## 현재 단계 · 15:20 KST — revision 66 검수·실험 지속
 - Same Pio session handoff `1506bd1b-fb39-4161-88c6-de1e32744aed` wrote managed revision 66. HyzenPro’s “Free plan Dec 1” listing for Liofx is not maker first-release evidence; official maker date/timezone remains unknown. Site describes free image/video generation, but end-to-end quality/access wasn’t exercised because server resources may be consumed. A third-party Oct 17 listing signal is only corroborative, not proof. Excluded, 0/10.
 - Rev66 report SHA `d61b2038784e9aff3e0aeb01490363267fed94c0c8391cf268f6dece42e6bcf3`; receipt SHA `cc49da1de10bcb30ae7e181747ae14c45c2ae6db064b1b52db6f698a9bf45fcb`; JSON parse/hash match PASS from run output. Receipt remains active/in_progress; stage cutoff 16:00 KST.
