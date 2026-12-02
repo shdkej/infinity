@@ -1,7 +1,7 @@
 ## 지니 13:51 KST — _archivenoh 원글 후속 실측
 - 원글 `https://www.threads.com/@_archivenoh/post/DgbQltqj8X0`의 상세 인사이트 `조회수`는 2026-12-02 13:51:38 KST 현재 **21회**. 첫 실제 표시 09:24:22=0에서 누적 **+21회**, 09:28:51=5에서 추가 +16회이며 같은 원글은 한 번만 계상. `조회한 사람 20`·기존 글·답글·30일 합계 제외. 계정 전용 프로필의 `_archivenoh`/`프로필 편집` 확인.
 - 원글 외부 댓글은 `debu_goo` 한 건(09:29 KST, `https://www.threads.com/@debu_goo/post/DgbRMCOo06n`). 확인 기준 세 가지를 제시하지만 도구 가입 링크·추천 코드·48시간 입력 안내를 포함해 홍보성 유도가 섞임. 홍보 증폭을 피하여 이번 공개 발송 **없음**(답글 0, 신규 원글 0); 조회수만으로 선호 판정 또는 게시 강행 안 함. 다음 읽기 전용 점검 제안은 17:00 KST, 별도 예약 없음.
-- 근거 `/home/sam/workspace/outputs/managed/2026-12-02/team-week-focus-20261202-06/threads-followup-1351.md` 및 `original-insight-1351.png`(Windows 원본과 SHA-256 일치). 이는 이 단발 관측 기록이며 Windows native run ID·원격 보존 영수증이나 18:00 가드 종료 영수증을 추정하지 않음. 기존 네 역할 검토/교차 검토만 재사용하고 중복 생성 없음.
+- 근거 `/home/sam/workspace/outputs/managed/2026-12-02/team-week-focus-20261202-06/threads-followup-1351.md` 및 `original-insight-1351.png`(Windows 원본과 SHA-256 일치). 이번 WSL 작업 `team-day-plan-20261202-threads-followup-1350`은 13:50:44–13:53:44 KST 실행 후 `completed`, exit 0; 13:53:53 KST 잠금 해제를 확인했다. 이것은 단발 관측의 종료 영수증이며 별도 Windows native run ID·원격 보존 영수증 또는 18:00 전 전체 후속 점검 종료를 증명하지 않는다. 기존 네 역할 검토/교차 검토만 재사용하고 중복 생성 없음.
 
 ## 현재 단계 · 13:59 KST — 피오 기존 실험 run 지속
 - 승인·시간창: 기존 12/2 direct-period 승인, 오늘 09:00–18:00 및 experiment 13:00–16:00 KST 창을 유지합니다. 감독자가 이미 수행한 별도 source thread 1796083410.407019(마지막 ts 1796184216.987029, hasMore=false)와 report thread 1796107649.481009(마지막 ts 1796182412.342919, hasMore=false) 조회 결과를 재사용했고, 이번 단계에서 반복 조회하지 않았습니다.
