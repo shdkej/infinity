@@ -30,7 +30,7 @@
 | 실행별 요약 보고 / 인계·검증 이력 | `reports/{id}/` / `data/traces/{id}.json` |
 | 승인 대기 / 권한 범위 | [`GATES.md`](GATES.md) / [`PERMISSIONS.md`](PERMISSIONS.md) |
 
-`INTENTS.md`와 완료 주석은 과거 형식입니다. 새 상태는 YAML에 기록하며, 개별 Markdown 파일이나 리포트가 상태 원장을 대신하지 않습니다. `archive.files`에는 월별 YAML만 등록합니다. Knowledge Lab에는 선별한 지식만 보관합니다.
+`INTENTS.md`와 완료 주석은 과거 형식입니다. 새 상태는 YAML에 기록하며, 개별 Markdown 파일이나 리포트가 상태 원장을 대신하지 않습니다. `archive.files`에는 월별 YAML만 등록합니다. Infinity는 독립 저장소이며 Knowledge Lab의 submodule pointer를 갱신하지 않습니다. Knowledge Lab에는 선별한 지식만 보관합니다.
 
 ## 작업별 읽을 문서
 
@@ -39,6 +39,7 @@
 | 할 일 | 읽을 문서 | 소유 범위 |
 | --- | --- | --- |
 | 접수·라우팅·승인 경계 판단 | [KL 운영 계약](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md) | 저장소 간 운영 기준 |
+| 새 Intent 등록·원격 접수 확인 | [infinity-intake-publish](../prompt-archive/skills/custom/infinity-intake-publish/SKILL.md) | 등록 명령·원장 필드·trace·접수 완료 판정 |
 | 큐 처리·실행·대기·종료 | [heartbeat.md](heartbeat.md) | 실행 순서 |
 | 산출물·task-plan·Report 작성, Archive 구성 | [ARTIFACT_RULES.md](ARTIFACT_RULES.md) | 경로·양식·완료 증거 |
 | 에이전트 간 인계 | [AGENT_COLLABORATION.md](AGENT_COLLABORATION.md) | 요청·결과 연결 |
@@ -51,7 +52,7 @@
 
 한 규칙은 소유 문서 한 곳에서 수정하고 다른 문서는 링크로 연결합니다. 사건 기록은 해당 실행의 report/artifact에 남깁니다. 새 안내서·누적 교훈 문서·같은 결과의 요약 사본을 늘리지 않습니다. 기존 경로·앵커를 옮길 때는 참조하는 문서와 도구도 함께 확인합니다.
 
-`prompt-archive/INFINITY.md`는 초기 설계 참고입니다. 현재 운영은 위 정본을 따릅니다. SAM은 비즈니스실의 접수·승인 경계, CMO는 고객실의 고객·시장 방향, 피오는 제품실의 실행·결과 통합을 맡습니다. 세부 역할은 [OpenClaw 공통 계약](../knowledge-lab/source/openclaw-system/docs/OPENCLAW_COMMON.md)에 둡니다.
+[Prompt Archive의 INFINITY.md](../prompt-archive/INFINITY.md)는 `/infinity` 명령 안내와 설계 배경 참고입니다. 현재 운영은 위 정본을 따릅니다. SAM은 비즈니스실의 접수·승인 경계, CMO는 고객실의 고객·시장 방향, 피오는 제품실의 실행·결과 통합을 맡습니다. 역할 간 인계는 [AGENT DAILY](../knowledge-lab/source/openclaw-system/docs/projects/AGENT_DAILY_OPERATIONS_PRD.md#역할-간-협업과-인계), 공통 행동·승인·Git은 [LLM](../prompt-archive/LLM.md)이 소유합니다.
 
 ## 실행·개발·검증
 

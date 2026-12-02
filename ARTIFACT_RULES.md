@@ -252,6 +252,8 @@ PRD가 필요한 대형 작업은 PRD가 승인·고정된 직후, 구현 전에
 
 실행 순서는 [heartbeat의 종료 절차](heartbeat.md#6-결과와-archive를-함께-닫는다)를 따릅니다. 완료 상세를 만든 뒤 열린 lane에서 제거하고 **월별 YAML 카드**를 같은 변경에 기록합니다. `INTENTS.yaml`의 `archive.files`에는 `intents/archive/YYYY-MM.yaml`만 넣습니다. Markdown 상세·artifact·report 경로를 manifest에 직접 등록하거나 완료 주석만 남기지 않습니다.
 
+월별 카드 누락이나 manifest 형식 오류는 `python3 scripts/check_intents_consistency.py INTENTS.yaml`로 확인하고 게시·완료 통보 전에 고칩니다. 최종 HTML Report와 Archive 상세에는 `infinity_commit`, `infinity_push_verified`를 남깁니다. Knowledge Lab·Agent Wiki 승격이 있으면 각 저장소의 별도 커밋과 원격 확인 근거도 기록합니다.
+
 월별 카드의 최소 연결 예시입니다. 값은 실제 결과와 검증 증거로 채우며, `remote_verified: pass`는 원격 검증 이후에만 기록합니다.
 
 ```yaml
@@ -311,11 +313,11 @@ archive:
 
 - `reports/_TEMPLATE.html`을 복사해 `{{...}}`를 치환합니다. `<html`, `<body`, `axis ax1`, `axis ax2`, `<details`와 반응형 CSS를 보존합니다. `_`로 시작하는 파일은 대시보드가 숨깁니다.
 - 모든 리서치는 `final/{slug}-report.md`의 전체 원문과 HTML 요약을 함께 제공합니다. HTML에는 실질 발견 3개 이상, 연결된 출처 3개 이상, 근거·해석 구분, 다음 탐색 또는 판단을 담고 `python3 scripts/validate_research_report.py reports/{id}/{timestamp}.html`을 통과해야 합니다. 수를 채우려고 같은 내용을 반복하지 않습니다.
-- 탐색형에 추천·결론·Red를 억지로 요구하지 않습니다. 의사결정형은 근거·비교·버린 대안·다음 판단을 담고, Red가 원문과 HTML을 직접 읽어 요청 부합·발견의 구체성·근거와 해석·다음 판단을 검증합니다.
+- 탐색형에 의사결정형 추천·결론 수렴을 강제하지 않습니다. Red의 적용 시점·모드별 검토 범위는 위 [리서치 최종본 품질 계약](#리서치-최종본-품질-계약)을 따릅니다. 의사결정형은 근거·비교·버린 대안·다음 판단을 담고, Red가 원문과 HTML을 직접 읽어 검증합니다.
 - 위임 결과에 Report가 빠졌으면 관측한 결과로 보강한 뒤 닫습니다. 조사 원문·HTML·검증 중 누락된 것을 채팅 요약으로 대체하지 않습니다.
 - 마케팅 Report의 상세에는 계승한 기준·새로 배운 점·다음 실행에서 바꿀 규칙을 남깁니다. 반복 가능한 판단만 해당 마케팅 정본에 승격합니다.
 - 대시보드는 `iframe sandbox="allow-same-origin"`을 사용합니다. JS나 외부 리소스에 의존하지 않고 인라인 `<style>`과 `<details>`로 작성합니다.
-- 모바일 390px에서 긴 URL·코드·경로가 줄바꿈되고 표가 가로 넘침을 만들지 않아야 합니다. 브라우저에서 `document.documentElement.scrollWidth <= window.innerWidth`, 제목·두 축·핵심 본문을 확인합니다. 브라우저 검증을 못 했으면 CSS 점검과 실제 렌더 미검증을 구분합니다.
+- 모바일 390px에서 긴 URL·코드·경로가 줄바꿈되고 표가 가로 넘침을 만들지 않아야 합니다. 브라우저에서 `document.documentElement.scrollWidth <= window.innerWidth`, 제목·두 축·핵심 본문을 확인합니다. 연구형 final HTML은 Red가 이 실제 렌더를 직접 확인해 PASS해야 합니다. 브라우저 검증을 못 했으면 CSS 점검과 실제 렌더 미검증을 구분합니다.
 - 디자인은 템플릿의 Quiet Note를 유지합니다. 배경 `#f4f2ea`, 축2 sage는 고정하고 `--a1` / `--a1-deep`만 성격별로 바꿉니다: 조사 `#5a6f8a` / `#3f536e`, 개선 `#a9745a` / `#8a5c45`, 감시 `#b08545` / `#8a6633`.
 - 순서는 `id·상태 → 제목·dek → 두 축 → 핵심 내용 → 상세 → 메타`입니다. 같은 실행의 Markdown·HTML Report를 중복 생성하지 않습니다. 기존 두 형식이 함께 있으면 HTML을 우선 표시합니다.
 

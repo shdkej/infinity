@@ -6,16 +6,16 @@
 
 `source agent → Infinity Inbox → 피오 실행·검증 → 결과와 source Intent 연결`
 
-상태 원장은 `INTENTS.yaml`입니다. 피오가 실행 결과를 통합하고, 고객·시장·브랜드 방향은 CMO, 접수·목표 충돌·승인 경계는 SAM이 맡습니다. 역할과 임시 세션 계약은 [OpenClaw 공통 계약](../knowledge-lab/source/openclaw-system/docs/OPENCLAW_COMMON.md#2-역할과-4층-구조)과 [피오 workflow](../../.openclaw/workspace-genie/GENIE_WORKFLOW.md)를 따릅니다.
+상태 원장은 `INTENTS.yaml`입니다. 피오가 실행 결과를 통합하고, 고객·시장·브랜드 방향은 CMO, 접수·목표 충돌·승인 경계는 SAM이 맡습니다. 역할 간 인계는 [AGENT DAILY](../knowledge-lab/source/openclaw-system/docs/projects/AGENT_DAILY_OPERATIONS_PRD.md#역할-간-협업과-인계), 임시 역할 세션은 [피오 workflow](../../.openclaw/workspace-genie/GENIE_WORKFLOW.md)를 따릅니다.
 
-- 먼저 Backlog·Inbox·Active·Waiting·Archive에서 중복을 확인합니다. 같은 결과를 여러 역할별 Intent로 복제하지 않습니다.
+- [KL의 중복·후속 접수 기준](../knowledge-lab/source/openclaw-system/docs/INFINITY_OPERATING_RULES.md#routing-and-ownership)을 적용하며, 같은 결과를 여러 역할별 Intent로 복제하지 않습니다.
 - 실제 실행 target은 안정 ID `genie`이며 표시 이름은 피오입니다. Windows 지니는 별도 실행 주체입니다. 과거 `target_agent: marketer` 같은 역할 이름은 필요한 경우 `delegated_role`로 보존합니다.
 - 임시 역할 세션은 같은 Intent 안에서 기록합니다. 별도 후속 결과가 필요한 협업 요청만 독립 Intent로 둡니다.
 - SAM 내부 inbox 파일은 검토·상태 전달용 보조 입력이며 실행 원장을 대신하지 않습니다.
 
 ## 인계 필드
 
-[접수 계약](heartbeat.md#2-inbox를-실행-가능한-요청으로-만든다)에 더해 협업 요청에는 아래를 남깁니다.
+[접수 스킬](../prompt-archive/skills/custom/infinity-intake-publish/SKILL.md#required-gate)의 공통 필드에 더해 협업 요청에는 아래를 남깁니다.
 
 | 필드 | 내용 |
 | --- | --- |
