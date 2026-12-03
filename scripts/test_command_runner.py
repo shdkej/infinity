@@ -53,6 +53,28 @@ class CommandRunnerTests(unittest.TestCase):
         self.assertEqual(result["status"], "pass")
         self.assertEqual(result["results"][0]["status"], "dry_run")
 
+    def test_context_pack_keeps_request_and_passes_core_query_without_shell(self):
+        from subprocess import CompletedProcess
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "intents/context/general-1.json"
+            query = '여행 일정 $(not-a-command)'
+            request = '여행 일정 정리. 예약은 하지 마.'
+
+            def build(argv, **kwargs):
+                self.assertEqual(argv[argv.index("--request") + 1], request)
+                self.assertEqual(argv[argv.index("--query") + 1], query)
+                self.assertNotIn("shell", kwargs)
+                output.write_text(json.dumps({"selected_context": [], "preflight": {
+                    "tool": "zg", "query": query, "result_count": 0
+                }}))
+                return CompletedProcess(argv, 0, "", "")
+
+            with patch.object(command_runner, "ROOT", root), patch.object(command_runner.subprocess, "run", side_effect=build):
+                result = command_runner.context_pack_build({"intent_id": "general-1", "route": "travel",
+                    "request": request, "query": query, "output_path": "intents/context/general-1.json"})
+            self.assertEqual(result["query"], query)
+
 
 class DurableCommandRunnerTests(unittest.TestCase):
     plan = CommandRunnerTests.plan

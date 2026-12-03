@@ -313,8 +313,12 @@ def context_pack_build(args: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("intent_id must be a safe kebab-case id")
     output = safe_repo_path(str(args["output_path"]), required_prefix="intents/context/")
     output.parent.mkdir(parents=True, exist_ok=True)
+    command = [sys.executable, str(CONTEXT_PACK_BUILDER), "--route", str(args["route"]),
+               "--request", str(args["request"]), "--output", str(output)]
+    if "query" in args:
+        command.extend(["--query", str(args["query"])])
     completed = subprocess.run(
-        [sys.executable, str(CONTEXT_PACK_BUILDER), "--route", str(args["route"]), "--request", str(args["request"]), "--output", str(output)],
+        command,
         cwd=KNOWLEDGE_LAB, text=True, capture_output=True,
     )
     if completed.returncode:

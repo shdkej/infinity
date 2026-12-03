@@ -47,6 +47,14 @@ auditable. An archive event has the final
 `report_path`, Red pass, and remote verification pass; an archived trace has
 exactly one archive event. Active traces must not pretend they are archived.
 
+Context Pack v4 can have no relevant Wiki sections: `selected_context: []` is
+valid only with `status: ready`, `preflight.status: no-wiki-match`, and
+`preflight.result_count: 0`. Do not invent an index-page read to fill that gap.
+Nonempty selections still require every selected path in `wiki_pages`, and
+search/evidence requirements remain in force. Earlier Pack contracts are
+unchanged. Conditional documents are read before the action named by `when`;
+the actual read is recorded with that action, not preclaimed at intake.
+
 ## Recording commands
 
 Use the writer rather than hand-editing a new timeline, then validate it:

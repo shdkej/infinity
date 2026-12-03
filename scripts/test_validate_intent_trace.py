@@ -108,3 +108,19 @@ with tempfile.TemporaryDirectory() as directory:
     finally:
         writer.TRACES = previous_traces
 print("TRACE VALIDATOR FIXTURES PASSED (17)")
+
+with tempfile.TemporaryDirectory() as directory:
+    pack_path = Path(directory) / "pack.json"
+    def selected_pages(payload):
+        pack_path.write_text(json.dumps(payload))
+        return validator.selected_wiki_pages(str(pack_path))
+
+    empty = {"context_pack_version": 4, "status": "ready", "selected_context_required": True,
+             "selected_context": [], "preflight": {"status": "no-wiki-match", "result_count": 0}}
+    assert selected_pages(empty) == [], "v4 explicit no-match must not invent Wiki evidence"
+    assert selected_pages({**empty, "context_pack_version": 3}) is None, "historical contract remains unchanged"
+    assert selected_pages({**empty, "preflight": {"result_count": 0}}) is None, "empty selection needs a no-match receipt"
+    assert selected_pages({**empty, "preflight": {"status": "no-wiki-match", "result_count": 2}}) is None
+    assert selected_pages({**empty, "selected_context": [{}]}) is None
+    assert selected_pages({**empty, "selected_context": [{"path": "agent-wiki/content/docs/outputs/Travel.mdx"}]}) == ["agent-wiki/content/docs/outputs/Travel.mdx"]
+print("CONTEXT PACK V4 FIXTURES PASSED (6)")

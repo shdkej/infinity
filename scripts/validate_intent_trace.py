@@ -51,7 +51,7 @@ def non_empty_strings(value: object) -> bool:
 
 
 def selected_wiki_pages(context_pack: str) -> list[str] | None:
-    """Return v2's must-read Wiki pages; v1 is a historical contract."""
+    """Keep historical contracts; v4 may explicitly record zero relevant hits."""
     try:
         payload = json.loads((ROOT / context_pack).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -59,7 +59,14 @@ def selected_wiki_pages(context_pack: str) -> list[str] | None:
     if not isinstance(payload, dict) or not payload.get("selected_context_required"):
         return []
     selected = payload.get("selected_context")
-    if not isinstance(selected, list) or not selected:
+    if not isinstance(selected, list):
+        return None
+    if not selected:
+        preflight = payload.get("preflight")
+        if (payload.get("context_pack_version") == 4 and payload.get("status") == "ready"
+                and isinstance(preflight, dict) and preflight.get("status") == "no-wiki-match"
+                and preflight.get("result_count") == 0):
+            return []
         return None
     pages = [item.get("path") for item in selected if isinstance(item, dict) and isinstance(item.get("path"), str)]
     return pages or None
@@ -179,7 +186,7 @@ def validate(trace: Path) -> list[str]:
                 error(errors, trace, f"events[{index}].searches must be a non-empty list")
             selected = selected_wiki_pages(event.get("context_pack", ""))
             if selected is None:
-                error(errors, trace, f"events[{index}].context_pack v2 requires non-empty selected_context")
+                error(errors, trace, f"events[{index}].context_pack requires selected_context paths or an explicit v4 no-wiki-match receipt")
             elif selected:
                 wiki_pages = event.get("wiki_pages")
                 if not isinstance(wiki_pages, list) or not all(page in wiki_pages for page in selected):
