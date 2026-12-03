@@ -18,12 +18,12 @@
   "day_close_at": "2026-12-03T18:00:00+09:00",
   "registry_path": "/home/ubuntu/workspace/infinity/INTENTS.yaml",
   "coordinator": {
-    "report_thread": null,
+    "report_thread": "1796256087.054469",
     "routing_note": "Use only the verified thread for this plan date. A different date never reuses the thread; pending future dates are bound once at 09:00 KST. Approval and historical handoff threads are evidence only.",
     "session_key": "agent:main:slack:channel:c0ce0dv9mm2",
     "slack_channel": "C0CE0DV9MM2",
-    "slack_thread": null,
-    "thread_date": null
+    "slack_thread": "1796256087.054469",
+    "thread_date": "2026-12-03"
   },
   "targets": [
     {
@@ -33,7 +33,7 @@
         "reason": "당일 조사·실험 뒤 SAM이 실제 입력과 완료 기준을 검수하고 reviewed_at/goal_sha256을 기록한다.",
         "status": "draft"
       },
-      "session_id": "e391eccb-093c-40f4-b03d-39fab21ea26d",
+      "session_id": "6a566572-cccc-45cc-8461-6cc51e30318f",
       "session_key": "agent:marketing:main",
       "source_artifacts": [
         "plan.md",
@@ -66,7 +66,7 @@
     "handoff_message_id": "1796107577.760219",
     "name": "Windows Genie",
     "reply_status": "lookup_unconfirmed_provider_account_context_error_not_nonresponse",
-    "thread": null,
+    "thread": "1796256087.054469",
     "user_id": "U0CHX8QA7S8",
     "handoff_thread": "1796083410.407019"
   },
@@ -168,16 +168,38 @@
       "id": "morning_plan",
       "job_id": "21e84b11-645f-47db-8602-eac4dfbcab78",
       "kind": "prepare",
-      "status": "pending",
-      "until": "2026-12-03T10:00:00+09:00"
+      "status": "completed",
+      "until": "2026-12-03T10:00:00+09:00",
+      "next_action": "Verify each owner's first actual action/run and record only confirmed evidence in market_research/work_watch; no reply to duplicate daily root.",
+      "evidence": "09:00–09:12 KST readiness verified from the active direct-period approval and coordinator source: 12/2–6 scope active, latest_stop_state=not_stopped; the 12/3 daily root is 1796256087.054469 and duplicate root is excluded; teamday.control prepare --apply refresh_sessions:true succeeded (marketing refreshed, Genie binding unchanged). Plan and approval-values confirm 09:00–18:00 KST day window and existing 22:00–08:00 night window. First-task handoffs have now been issued to existing marketing/Genie main sessions and Windows Genie in the original daily thread; their first work actions are not yet verified.",
+      "updated_at": "2026-12-03T09:12:57.000+09:00",
+      "outcome": "completed",
+      "last_event": {
+        "operation_id": "morning-plan-complete-0912",
+        "event_hash": "947eaeb3e411f52ebba11d51754344eb4b8272c30ca6c70bd8f32761daf560c7"
+      }
     },
     {
       "due_at": "2026-12-03T09:00:00+09:00",
       "id": "market_research",
       "job_id": "43e55bbe-eb85-4401-91e1-e1ff4a8275f7",
       "kind": "work",
-      "status": "pending",
-      "until": "2026-12-03T13:00:00+09:00"
+      "status": "running",
+      "until": "2026-12-03T13:00:00+09:00",
+      "next_action": "고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정. SAM: 검수·기록 병행.",
+      "acceptance": {
+        "operation_id": "market-research-accepted-0912",
+        "handoff_id": "9668ad67-afc5-493a-99ff-ab53e888cc84",
+        "observed_at": "2026-12-03T09:13:10.000+09:00",
+        "evidence": "Handoffs accepted/queued to existing agent:marketing:main (runId 9668ad67-afc5-493a-99ff-ab53e888cc84) and agent:genie:main (runId c3404a45-b96e-4409-8ba4-af69d03aed4f); sessions_list now shows both existing main sessions running but no first research action/result yet. Windows Genie handoff was sent to the correct 12/3 root thread 1796256087.054469, Slack message receipt 1796256650.620519; no reply, action, or post is yet verified. Duplicate root 1796256133.396419 remains excluded. These are acceptance receipts only, not proof of execution."
+      },
+      "last_event": {
+        "operation_id": "team-day-plan-20261203:business-progress-concise",
+        "event_hash": "a8a6ff5018faf7b05bbb033acf8c71ca132eda43c76088bbc9a93a94be1c004c"
+      },
+      "evidence": "Business followups verified: CMO child run cb7a2be2-267c-4c79-9d10-bd0d20ce6a9d produced playbook-draft-2020-2022.md with four tactics and selection/stop criteria at 11:30 KST (existing workspace-marketing managed folder). Pio child run 9dc0565a-f907-4891-ba4d-ae9fe810d72d performed actual new web search/browser review 11:29–11:34 and updated its report to r5; strict 7/10 count retained pending qualification. Windows next PDCA request 1796264908.543789 delivered to verified daily root 1796256087.054469, eyes reaction only; actual execution not yet confirmed. Report-display/preservation reconciliation is parallel SAM work, not a business hold.",
+      "updated_at": "2026-12-03T11:36:19+09:00",
+      "run_id": "9668ad67-afc5-493a-99ff-ab53e888cc84"
     },
     {
       "due_at": "2026-12-03T13:00:00+09:00",
@@ -245,5 +267,6 @@
     }
   ],
   "weekly_focus": "artifacts/team-week-focus-20261202-06/work/focus.json",
-  "weekly_focus_required": true
+  "weekly_focus_required": true,
+  "next_action": "고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정. SAM: 검수·기록 병행."
 }

@@ -261,48 +261,6 @@ lanes:
     success_evidence: Intent+trace가 origin/main에 있고, 정확한 예약 ID/저장시각 경계 및 Windows 접수 영수증, 실제 guard/lock 및 게시물 최신 지표·원문 URL·관측시각을 확인한다.
     sam_schedule_owner: true
     dispatcher_excluded: true
-  - id: team-day-plan-20261203
-    title: 2026-12-03 날짜별 주간 실행 및 밤 제어
-    task_name: 2026-12-03 날짜별 주간 실행 및 밤 제어
-    status: waiting
-    waiting_on: agent
-    waiting_reason: approved_scheduled_start
-    approved_scheduled_start: '2026-12-03T09:00:00+09:00'
-    resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다. 일반 dispatcher 자동 재시도는 사용하지 않는다.
-    next_action: 2026-12-03 09:00 KST 기존 SAM 조정 세션에서 최신 승인·중지·종료 상태를 확인하고 당일만 Active로 전환해 기존 담당자에게 연결한다. 정해진 종료시각에 실제 종료 증거를 기록한다.
-    notification_channel: slack
-    notification_target: channel:C0CE0DV9MM2
-    owner: SAM
-    dispatcher_excluded: true
-    created_at: '2026-12-01T07:00:00Z'
-    source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06 period; not a Slack button event
-    detail: intents/active/team-week-focus-20261202-06.md
-    artifact: artifacts/team-day-plan-20261203/work/plan.md
-    user_intent: 주간 직접 승인의 범위 안에서 2026-12-03 담당 실행과 날짜별 종료를 연결한다.
-    desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
-    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
-    success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리 기록하지 않는다.
-    daily_plan:
-      plan_id: team-day-plan-20261203
-      parent_plan_id: team-week-focus-20261202-06
-      approval_status: approved_day_and_night
-      source_kind: direct_codex_user_instruction
-      timezone: Asia/Seoul
-      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
-      thread_id: null
-      thread_date: null
-      report_thread_id: null
-      day_start_at: '2026-12-03T09:00:00+09:00'
-      day_end_at: '2026-12-03T18:00:00+09:00'
-      night_start_at: '2026-12-03T22:00:00+09:00'
-      night_end_at: '2026-12-04T08:00:00+09:00'
-      approval_source_thread_id: null
-      coordinator_thread_id: null
-      approval_ledger: artifacts/team-day-plan-20261203/work/approval-values.json
-      night_control: artifacts/team-day-plan-20261203/work/night-control.json
-      night_start_job_id: 2fb23c1e-ea3c-4855-bfaf-bc6fd9368787
-      night_stop_job_id: b539f67c-f82f-4154-b072-bf627fc7d5ba
-      night_schedule_state: native_receipts_verified
   - id: team-day-plan-20261204
     title: 2026-12-04 날짜별 주간 실행 및 밤 제어
     task_name: 2026-12-04 날짜별 주간 실행 및 밤 제어
@@ -430,6 +388,50 @@ lanes:
       night_stop_job_id: 3c27144c-e2ca-4912-aa8f-09d3f4542cfc
       night_schedule_state: native_receipts_verified
   active:
+  - id: team-day-plan-20261203
+    title: 2026-12-03 날짜별 주간 실행 및 밤 제어
+    task_name: 2026-12-03 날짜별 주간 실행 및 밤 제어
+    status: active
+    approved_scheduled_start: '2026-12-03T09:00:00+09:00'
+    next_action: '고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정.
+      SAM: 검수·기록 병행.'
+    notification_channel: slack
+    notification_target: channel:C0CE0DV9MM2
+    owner: SAM
+    dispatcher_excluded: true
+    created_at: '2026-12-01T07:00:00Z'
+    source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+      period; not a Slack button event
+    detail: intents/active/team-week-focus-20261202-06.md
+    artifact: artifacts/team-day-plan-20261203/work/plan.md
+    user_intent: 주간 직접 승인의 범위 안에서 2026-12-03 담당 실행과 날짜별 종료를 연결한다.
+    desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+    out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+    success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+      기록하지 않는다.
+    daily_plan:
+      plan_id: team-day-plan-20261203
+      parent_plan_id: team-week-focus-20261202-06
+      approval_status: approved_day_and_night
+      source_kind: direct_codex_user_instruction
+      timezone: Asia/Seoul
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+      thread_id: '1796256087.054469'
+      thread_date: '2026-12-03'
+      report_thread_id: '1796256087.054469'
+      day_start_at: '2026-12-03T09:00:00+09:00'
+      day_end_at: '2026-12-03T18:00:00+09:00'
+      night_start_at: '2026-12-03T22:00:00+09:00'
+      night_end_at: '2026-12-04T08:00:00+09:00'
+      approval_source_thread_id: null
+      coordinator_thread_id: '1796256087.054469'
+      approval_ledger: artifacts/team-day-plan-20261203/work/approval-values.json
+      night_control: artifacts/team-day-plan-20261203/work/night-control.json
+      night_start_job_id: 2fb23c1e-ea3c-4855-bfaf-bc6fd9368787
+      night_stop_job_id: b539f67c-f82f-4154-b072-bf627fc7d5ba
+      night_schedule_state: native_receipts_verified
+    transitioned_at: '2026-12-03T00:01:40Z'
+    transition_reason: 당일 09:00 KST 도달; 유효한 12/2–6 직접 기간 승인·현재 not_stopped 확인
   - id: team-week-focus-20261202-06
     title: 12/2–6 주간 목표를 실행하고 매일 결과를 연결한다
     task_name: 12/2–6 주간 목표를 실행하고 매일 결과를 연결한다

@@ -1,3 +1,22 @@
+<!-- teamday:status:start -->
+현재 단계 (manifest 자동 표시)
+
+| 단계 | 상태 | 결과 |
+| --- | --- | --- |
+| morning_plan | completed | completed |
+| market_research | running |  |
+| experiment | pending |  |
+| night_plan | pending |  |
+| readiness | pending |  |
+| day_close | pending |  |
+| night_start | pending |  |
+| night_check | pending |  |
+| night_stop | pending |  |
+| morning_review | pending |  |
+
+다음 행동: 고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정. SAM: 검수·기록 병행.
+<!-- teamday:status:end -->
+
 # 2026-12-03 하루 계획 — 주간 집중 목표
 
 - plan_id: team-day-plan-20261203
