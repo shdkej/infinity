@@ -186,7 +186,7 @@
       "kind": "work",
       "status": "running",
       "until": "2026-12-03T13:00:00+09:00",
-      "next_action": "고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정. SAM: 검수·기록 병행.",
+      "next_action": "고딘: 시대별 적용안을 주간 플레이북에 통합. 피오: 10개 제품의 차별점·가설 취합. 지니: 12시 반응 확인·다음 소재 선정. 기록 정리는 병행.",
       "acceptance": {
         "operation_id": "market-research-accepted-0912",
         "handoff_id": "9668ad67-afc5-493a-99ff-ab53e888cc84",
@@ -194,11 +194,11 @@
         "evidence": "Handoffs accepted/queued to existing agent:marketing:main (runId 9668ad67-afc5-493a-99ff-ab53e888cc84) and agent:genie:main (runId c3404a45-b96e-4409-8ba4-af69d03aed4f); sessions_list now shows both existing main sessions running but no first research action/result yet. Windows Genie handoff was sent to the correct 12/3 root thread 1796256087.054469, Slack message receipt 1796256650.620519; no reply, action, or post is yet verified. Duplicate root 1796256133.396419 remains excluded. These are acceptance receipts only, not proof of execution."
       },
       "last_event": {
-        "operation_id": "team-day-plan-20261203:business-progress-concise",
-        "event_hash": "a8a6ff5018faf7b05bbb033acf8c71ca132eda43c76088bbc9a93a94be1c004c"
+        "operation_id": "team-day-plan-20261203:observed-business-results",
+        "event_hash": "0be79e161c9d32d92fc0566f26cdf98b0b6d169a86ce65e43210176e8e486aa9"
       },
-      "evidence": "Business followups verified: CMO child run cb7a2be2-267c-4c79-9d10-bd0d20ce6a9d produced playbook-draft-2020-2022.md with four tactics and selection/stop criteria at 11:30 KST (existing workspace-marketing managed folder). Pio child run 9dc0565a-f907-4891-ba4d-ae9fe810d72d performed actual new web search/browser review 11:29–11:34 and updated its report to r5; strict 7/10 count retained pending qualification. Windows next PDCA request 1796264908.543789 delivered to verified daily root 1796256087.054469, eyes reaction only; actual execution not yet confirmed. Report-display/preservation reconciliation is parallel SAM work, not a business hold.",
-      "updated_at": "2026-12-03T11:36:19+09:00",
+      "evidence": "Verified business continuation: CMO r6 includes playbook-draft-2020-2022.md and decision-table-2016-2022.md with success/failure comparisons, current choice criteria and unverified effects labelled as hypotheses. Pio r6 replaced the three unconfirmed HN leads with Starfall Zero, The Room That Remembers and LOST KINGDOM; report current summary/receipt/metadata agree on 10 items and recorded hashes match (independent Red). Windows/WSL Genie published contextual reply DgeEasXj_MT at 11:35:07 KST, own reply insights 0 at 11:35:45 and 0 at 11:38:53, no external reply; 3m46s is insufficient for effect judgement. Its same WSL guarded task ended11:41:30 exit0; e3db219d/f7f23471 daily plan preserves the exact evidence separately from old Windows preservation. Checkpoint793 contains current business next actions; no global hold for reconciliation.",
+      "updated_at": "2026-12-03T11:48:21+09:00",
       "run_id": "9668ad67-afc5-493a-99ff-ab53e888cc84"
     },
     {
@@ -268,5 +268,5 @@
   ],
   "weekly_focus": "artifacts/team-week-focus-20261202-06/work/focus.json",
   "weekly_focus_required": true,
-  "next_action": "고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정. SAM: 검수·기록 병행."
+  "next_action": "고딘: 시대별 적용안을 주간 플레이북에 통합. 피오: 10개 제품의 차별점·가설 취합. 지니: 12시 반응 확인·다음 소재 선정. 기록 정리는 병행."
 }

@@ -393,8 +393,7 @@ lanes:
     task_name: 2026-12-03 날짜별 주간 실행 및 밤 제어
     status: active
     approved_scheduled_start: '2026-12-03T09:00:00+09:00'
-    next_action: '고딘: 시대별 선택 기준 통합. 피오: 확정 7개 보존·대체 후보 3개 조사. 지니: 다음 답글·새 글 실험과 측정.
-      SAM: 검수·기록 병행.'
+    next_action: "고딘: 시대별 적용안을 주간 플레이북에 통합. 피오: 10개 제품의 차별점·가설 취합. 지니: 12시 반응 확인·다음 소재 선정. 기록 정리는 병행."
     notification_channel: slack
     notification_target: channel:C0CE0DV9MM2
     owner: SAM
