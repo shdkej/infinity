@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:29:26.464Z",
+  "generated_at": "2026-12-05T23:32:45.586Z",
   "summary": {
     "total": 758,
     "wiki_reflected": 201,
@@ -12,9 +12,9 @@
       "integrated": 16
     },
     "by_layer": {
+      "openclaw-system": 406,
       "external-links": 181,
       "minimal-collect": 3,
-      "openclaw-system": 406,
       "infinity": 93,
       "root": 1,
       "shdkej-content": 74
@@ -26,6 +26,20 @@
     }
   },
   "entries": [
+    {
+      "source": "source/openclaw-system/docs/AGENT_WORKSPACE_OUTPUTS.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-05T23:32:14Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-02-25-asc.oopy.io-잘써진글-AI-솔로프리너-클럽-ASC-7기.md",
       "status": "queued",
@@ -788,20 +802,6 @@
     },
     {
       "source": "source/openclaw-system/data/agent-daily-results/2026-12-03.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-03T19:30:03Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/docs/AGENT_WORKSPACE_OUTPUTS.md",
       "status": "queued",
       "source_layer": "openclaw-system",
       "reason": "자동 수집됨; 내용 판정 대기",
