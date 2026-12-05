@@ -1,0 +1,890 @@
+version: 1
+period: 2026-12
+archive:
+- id: team-day-plan-20261203
+  title: 2026-12-03 날짜별 주간 실행 및 밤 제어
+  task_name: 2026-12-03 날짜별 주간 실행 및 밤 제어
+  status: archived
+  approved_scheduled_start: '2026-12-03T09:00:00+09:00'
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  owner: SAM
+  dispatcher_excluded: true
+  created_at: '2026-12-01T07:00:00Z'
+  source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+    period; not a Slack button event
+  detail: intents/archive/team-day-plan-20261203.md
+  artifact: artifacts/team-day-plan-20261203/work/plan.md
+  user_intent: 주간 직접 승인의 범위 안에서 2026-12-03 담당 실행과 날짜별 종료를 연결한다.
+  desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+  out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+  success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+    기록하지 않는다.
+  daily_plan:
+    plan_id: team-day-plan-20261203
+    parent_plan_id: team-week-focus-20261202-06
+    approval_status: approved_day_and_night
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    thread_id: '1796256087.054469'
+    thread_date: '2026-12-03'
+    report_thread_id: '1796256087.054469'
+    day_start_at: '2026-12-03T09:00:00+09:00'
+    day_end_at: '2026-12-03T18:00:00+09:00'
+    night_start_at: '2026-12-03T22:00:00+09:00'
+    night_end_at: '2026-12-04T08:00:00+09:00'
+    approval_source_thread_id: null
+    coordinator_thread_id: '1796256087.054469'
+    approval_ledger: artifacts/team-day-plan-20261203/work/approval-values.json
+    night_control: artifacts/team-day-plan-20261203/work/night-control.json
+    night_start_job_id: 2fb23c1e-ea3c-4855-bfaf-bc6fd9368787
+    night_stop_job_id: b539f67c-f82f-4154-b072-bf627fc7d5ba
+    night_schedule_state: native_receipts_verified
+  transitioned_at: '2026-12-03T00:01:40Z'
+  transition_reason: 당일 09:00 KST 도달; 유효한 12/2–6 직접 기간 승인·현재 not_stopped 확인
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: active
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: '고딘: 시대별 적용안을 주간 플레이북에 통합. 피오: 10개 제품의 차별점·가설 취합. 지니: 12시
+    반응 확인·다음 소재 선정. 기록 정리는 병행.'
+  trace: null
+- id: team-week-focus-20261202-06
+  title: 12/2–6 주간 목표를 실행하고 매일 결과를 연결한다
+  task_name: 12/2–6 주간 목표를 실행하고 매일 결과를 연결한다
+  status: archived
+  owner: SAM
+  created_at: '2026-12-01T06:30:51Z'
+  source: direct Codex user instruction; not a Slack button event
+  detail: intents/archive/team-week-focus-20261202-06.md
+  artifact: artifacts/team-week-focus-20261202-06/work/plan.md
+  task_plan: artifacts/team-week-focus-20261202-06/work/task-plan.json
+  task_plan_doc: artifacts/team-week-focus-20261202-06/work/task-plan.md
+  task_plan_template: ARTIFACT_RULES.md#대형-작업-태스크-계획
+  context_pack: intents/context/team-week-focus-20261202-06.json
+  trace: data/traces/team-week-focus-20261202-06.json
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  user_intent: 사용자가 지정한 목표를 12/2부터 일요일까지 적극적으로 실행하도록 감독하고 일요일까지 결과를 만든다.
+  desired_outcome: 조회 증가분·마케팅 역사 기반 플레이북·날짜 검증된 신규 앱 후보를 일별 근거와 함께 완성하고 결과·격차·다음 행동을
+    통합한다.
+  out_of_scope: 새 비용·광고·대량DM·다른계정·권한확대·유료자료·고객접촉·미승인배포. 기존 중지 Threads 실험 재개 금지. 12/2
+    09:00 전 목표 조사는 금지(지니 계정 확인/사전 준비만 허용).
+  success_evidence: 날짜별 계획에 실제 담당자 수신·실행·산출물·다음행동, 게시물별 최초 실제 조회 기준값과 비중복 조회 증가분,
+    12/6 18:00 고딘 최종본, 피오의 공식 공개 날짜·원래 시간대·실제 흐름 근거, 23:55 주간 통합 및 23:59 실행 종료가 기록된다.
+  dispatcher_excluded: true
+  daily_plan:
+    plan_id: team-week-focus-20261202-06
+    approval_status: approved_direct_period_instruction
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    start_at: '2026-12-02T09:00:00+09:00'
+    end_at: '2026-12-06T23:59:00+09:00'
+    thread_id: '1796107649.481009'
+    approval_source_thread_id: null
+    day_plans:
+    - team-day-plan-20261202
+    - team-day-plan-20261203
+    - team-day-plan-20261204
+    - team-day-plan-20261205
+    - team-day-plan-20261206
+    focus_artifact: artifacts/team-week-focus-20261202-06/work/focus.json
+    root_owned_schedules: connected from native after-records; do not recreate
+    late_09_rule: if processed after 18:00 KST, do not start new daytime work
+    closed_stop_rule: after 12/6 23:59 or closed/user_stopped, never reactivate approval/enabled
+  research_mode: exploratory_research
+  task_type: monitoring
+  complexity_tier: complex
+  execution_mode: multi_subagent_roles
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: active
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: 12/2 09:00 KST부터 root의 날짜한정 분기와 각 날짜 plan_id를 사용해 기존 담당자 실행을
+    연결하고 실제 수신·결과 증거를 회수한다.
+- id: team-day-plan-20261130
+  title: 2026-11-30 하루 계획 제안
+  task_name: 2026-11-30 하루 계획 제안
+  status: archived
+  owner: SAM
+  created_at: '2026-11-30T00:00:00Z'
+  source: user-authorized daily proposal; OPENCLAW_COMMON.md §2.1.1
+  detail: intents/archive/team-day-plan-20261130.md
+  artifact: artifacts/team-day-plan-20261130/work/plan.md
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  user_intent: 매일 아침 역할별 하루 계획과 전일·전주 변화를 제안하고 사용자 승인 뒤 실행한다.
+  desired_outcome: 네 담당자의 독립된 시간표·완료 증거와 실제 가능한 Goal 경계를 갖춘 당일 계획
+  out_of_scope: 승인 전 업무 시작·역할 호출·Goal 생성/실행·예약·브라우저/Ego·게시/답글·개발/배포·비용·권한 변경, 중지된
+    Threads 재개
+  success_evidence: r1 낮 승인 원본과 11/30 사용자 직접 정정을 구분해 기록한다. 오후 목표·완료 기준과 기존 담당자의 시작·종료
+    영수증·익일 C/A 산출물을 대조하고 같은 원장 및 KL 취합 결과의 origin/main 반영을 검증한다. 승인 밖 외부 행동과 중지된 Threads는
+    재개하지 않는다.
+  dispatcher_excluded: true
+  daily_plan:
+    approval_status: approved_day_and_night
+    revision: r1
+    nonce: mQ7x3R9n
+    callback_values:
+      approve: teamday:v1:20261130:r1:mQ7x3R9n:approve
+      revise: teamday:v1:20261130:r1:mQ7x3R9n:revise
+      skip: teamday:v1:20261130:r1:mQ7x3R9n:skip
+    approved_at: '2026-11-30T01:01:19.162Z'
+    approver_id: U011JEXGV6J
+    approval_source_message_id: 22e83659-2d8c-4c77-b11b-f92f1fa9dd98
+    approval_scope: approved_purpose_day_and_night
+    scope_amendment_source: 2026-11-30 Codex 사용자 직접 정정 - 오후 목표 구체화와 기존 에이전트 야간 연속
+      실행; 2026-12-01 현재 사용자 링크/완료 상태 복구 지시, 09시 시장조사 제안 준비
+    night_control: artifacts/team-day-plan-20261130/work/night-control.json
+    message_id: '1795997240.220709'
+    thread_id: '1795997240.220709'
+    sent_at: '2026-11-30T00:07:20Z'
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: active
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-day-plan-20261130.md
+  previous_next_action: 12/1 06:50 KST 모두의정책 링크 복구 배포·라이브 검증 완료. 고딘·피오 native Goal
+    complete 확인. Windows 과거 결과 미회수는 별도 한계이며 제품 재실행 사유가 아니다. 남은 일정은 기존 08:10 SAM 통합
+    검수와 09:00 새 일과 제안이다. 오늘 시장조사·실제 개선/실험 초안은 artifacts/team-day-plan-20261201/work/plan.md에
+    원격 저장됐으며 당일 승인 후 시작한다.
+  trace: null
+- id: team-day-plan-20261201
+  title: 2026-12-01 하루 계획 실행
+  task_name: 2026-12-01 하루 계획 실행
+  status: archived
+  owner: SAM + 고딘(CMO) + 피오(PO) + Windows 지니
+  created_at: '2026-12-01T00:47:43Z'
+  source: user-approved native Slack block_action; approval recovery from preserved
+    native event
+  detail: intents/archive/team-day-plan-20261201.md
+  artifact: artifacts/team-day-plan-20261201/work/plan.md
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  user_intent: 12월 1일 승인 계획을 당일 실행해 시장·정책 변화를 조사하고, 가설을 검증하며 승인 범위 안에서 작은 실제 개선까지
+    잇는다.
+  desired_outcome: 원문 근거·반대 설명·가설·실제 개선/검증을 당일 원장에 남기고 18:00 KST까지 야간 Goal 실행계약을 구체화한다.
+  out_of_scope: 고객 접촉·모집·DM·게시·광고·신청/구매·유료 데이터·새 비용·권한 확대·미승인 배포, 중지된 Threads 재개
+  success_evidence: 승인 callback 원본과 저장된 선택 대조, 고딘·피오 native run 및 첫 도구/산출물, Windows
+    지니 요청·화면 증거 또는 미회신 상태, SAM의 공식 원문 조사, 가설·실제 개선·검증·다음 행동을 원장에 기록한다.
+  dispatcher_excluded: true
+  daily_plan:
+    approval_status: approved_day_and_night
+    revision: r1
+    selected_action: approve
+    selected_value: teamday:v1:20261201:r1:944ed2b5:approve
+    approved_at: '2026-12-01T00:14:19.323Z'
+    recovery_recorded_at: '2026-12-01T00:47:43Z'
+    first_execution_started_at: '2026-12-01T09:37:56+09:00'
+    first_evidence_at: '2026-12-01T09:38:56+09:00'
+    approver_id: U011JEXGV6J
+    approval_source_message_id: '1796083410.407019'
+    approval_source_thread_id: '1796083410.407019'
+    approval_scope: approved_purpose_day_and_night
+    timezone: Asia/Seoul
+    day_start_at: '2026-12-01T09:00:00+09:00'
+    day_end_at: '2026-12-01T18:00:00+09:00'
+    thread_id: '1796083410.407019'
+    night_start_at: '2026-12-01T22:00:00+09:00'
+    night_end_at: '2026-12-02T08:00:00+09:00'
+    morning_review_at: '2026-12-02T08:10:00+09:00'
+    night_control: artifacts/team-day-plan-20261201/work/night-control.json
+    scheduled_jobs_artifact: artifacts/team-day-plan-20261201/work/night-control.json
+    scheduled_job_count: 7
+    scheduling_status: one_time_jobs_created_and_native_reread_verified_no_recurring_cron_changed
+    cmo_artifact_sha256: 484e213bbe44a228ab5c5a2c652a2178ac7be0a9066e763e7ada9df4682214f9
+    cmo_receipt_sha256: 64609d9e242f3c4d8546d629d3c4accf453e285cb48bafa863db52694dd5e00b
+    cmo_heartbeat_termination: user_confirmed_normal_09:45_KST
+    cmo_user_report_receipt: 1796088066.670679
+    cmo_run_phase_clear: unconfirmed_registry_unavailable
+    genie_wsl_public_screen:
+      artifact: artifacts/team-day-plan-20261201/work/genie-public-navigation/source-navigation-evidence.md
+      sha256: efd0cb459cfcb01217b73a153605aabf186781ef2eed5068e3c81d466b58b977
+      screenshots: 7
+      observed_start_at: '2026-12-01T09:43:18+09:00'
+      observed_end_at: '2026-12-01T09:48:53+09:00'
+      result: kstartup_agency_rendered_bizinfo_source_link_failed_alternate_direct_only
+      prior_day_week_comparison: unmeasured_first_baseline
+      customer_impact: unverified
+      windows_execution_link: unverified_distinct_from_wsl_browser_task_space
+      sam_review: pending_independent_receipt
+      knowledge_lab_preservation: unverified
+    handoff_runs:
+      cmo: 890a0a87-efc3-49f6-a541-dd020d6e07da
+      po: f09a974f-c175-4c6a-9012-bee00a59f6d3
+      po_track_a: 21346bac-1e3c-43bb-bf11-a9e012454e10
+      po_track_b: c244b7c1-c994-48a9-afa5-c06f49bd02f5
+      windows_hermes: hermes:9e0bb9eab0f540f4a0088835
+    windows_request_receipt: '1796085664.471019'
+    windows_user_confirmed_response: true
+    windows_direct_reply_review: pending_provider_account_read_access
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    source_evidence: /home/ubuntu/.local/state/openclaw/backups/teamday-approval-recovery-20261201/native-approval-event.json
+    goal_planning_window:
+      scheduled_start_at: '2026-12-01T16:00:00+09:00'
+      scheduled_end_at: '2026-12-01T18:00:00+09:00'
+      status: contracts_prepared_late_pending_2200_controller_start
+      prepared_at: '2026-12-01T20:10:52+09:00'
+      coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+      targets:
+        marketing:
+          session_key: agent:marketing:main
+          session_id: e391eccb-093c-40f4-b03d-39fab21ea26d
+          run_id: 329ba84c-1f95-4479-b8ef-91ff9a6c9d5a
+          reply_received_at: '2026-12-01T20:04:37+09:00'
+          goal_file: artifacts/team-day-plan-20261201/work/night-goals/marketing.json
+          goal_message_sha256: e22b91b2a894c80f77a49996ec1557008926f9cbced81d6501891789945ea705
+          source_paths_verified: true
+        genie:
+          session_key: agent:genie:main
+          session_id: f731b339-91bc-40e3-bbf3-53b81fdebd38
+          run_id: c7aa3c27-b6c8-4dc2-90dd-79b8dcd88f2d
+          reply_received_at: '2026-12-01T20:04:16+09:00'
+          goal_file: artifacts/team-day-plan-20261201/work/night-goals/genie.json
+          goal_message_sha256: a5d4c4164590595f1a35b35b32a209f290eef8ba0a72b6b4bdb1dc9d42618947
+          source_paths_verified: true
+      latest_stop_check: '2026-12-02 07:45 KST live Slack read: source thread after
+        saved cursor empty/hasMore=false; report thread after saved cursor empty/hasMore=false;
+        no newer stop observed.'
+      controller_status_at: '2026-12-01T20:13:07+09:00'
+      controller_started: false
+      active_runs: false
+      start_receipts_present: false
+      user_report_receipt: '1796123874.035099'
+      user_report_sent_at: '2026-12-01T20:17:54+09:00'
+      latest_user_report_receipt: '1796165214.338519'
+      latest_user_report_sent_at: '2026-12-02T07:46:54+09:00'
+      final_contract_commit: cef4c8b701638270a076761cf96cfe93fd3903ca
+    night_execution_status: approved_contracts_ready_pending_2200_controller_start
+    dispatcher_excluded: true
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: active
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-day-plan-20261201.md
+  previous_next_action: '12/2 07:45–07:46 KST recheck: approved night window remains
+    valid through 08:00; live Slack reads of source and report threads after saved
+    cursors both returned messages=[] and hasMore=false. No new stop, approval, or
+    result. Marketing/Genie actual runs are done and SAM reviewed them; Windows exact
+    execution result/preservation receipt remains unlinked. Keep existing stop at
+    08:00 and review at 08:10; no rerun or resend. The 12/2 period intent remains
+    Waiting before 09:00 and can only be restored on that date within 09–18 after
+    rereading approval and stop state.'
+  trace: null
+- id: team-day-plan-20261202
+  title: 2026-12-02 날짜별 주간 실행 및 밤 제어
+  task_name: 2026-12-02 날짜별 주간 실행 및 밤 제어
+  status: archived
+  approved_scheduled_start: '2026-12-02T09:00:00+09:00'
+  resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다.
+    일반 dispatcher 자동 재시도는 사용하지 않는다.
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  owner: SAM
+  dispatcher_excluded: true
+  created_at: '2026-12-01T07:00:00Z'
+  source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+    period; not a Slack button event
+  detail: intents/archive/team-day-plan-20261202.md
+  artifact: artifacts/team-day-plan-20261202/work/plan.md
+  user_intent: 주간 직접 승인의 범위 안에서 2026-12-02 담당 실행과 날짜별 종료를 연결한다.
+  desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+  out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+  success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+    기록하지 않는다.
+  daily_plan:
+    plan_id: team-day-plan-20261202
+    activation_verified_at: '2026-12-02T09:13:00+09:00'
+    activation_source: direct_period_approval_and_latest_stop_check
+    parent_plan_id: team-week-focus-20261202-06
+    approval_status: approved_day_and_night
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    thread_id: '1796195849.914839'
+    thread_date: '2026-12-02'
+    report_thread_id: '1796195849.914839'
+    day_start_at: '2026-12-02T09:00:00+09:00'
+    day_end_at: '2026-12-02T18:00:00+09:00'
+    night_start_at: '2026-12-02T22:00:00+09:00'
+    night_end_at: '2026-12-03T08:00:00+09:00'
+    approval_source_thread_id: null
+    coordinator_thread_id: '1796195849.914839'
+    approval_ledger: artifacts/team-day-plan-20261202/work/approval-values.json
+    night_control: artifacts/team-day-plan-20261202/work/night-control.json
+    night_start_job_id: ced0bdbf-dc63-4c92-88f6-d51bc338bd31
+    night_stop_job_id: dcb4fbb7-c569-484e-96d8-d63dcea4fa0b
+    night_schedule_state: native_receipts_verified
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: active
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: '2026-12-02 15:30 KST: Pio run 8d14768f-b88a-4b48-821e-ca2204f9cf1e
+    terminal; source-first extension ended early 15:29 due low expected value. MissumAI
+    GeoConquer/Fast & Fable excluded (maker prior-public signals); Indie Hackers source
+    robots-blocked and alternate search found no date-qualified app. 0/10; daily/weekly
+    goal incomplete. Managed rev69 report f14230178111cb5b5ee112ef9940dcf27840c2c278dddbaa00fc9ea65d789f5d;
+    receipt 69052bb9af99ad2bdf4130a15bf79d49928b1112d55fafa28322de2490d27bc0; JSON/hash
+    PASS; in_progress/active. C/A: need official first-release timestamp/timezone.
+    Next scheduled item 16:00 plan preparation. Windows last verified view 21 at 13:51;
+    exact run/preservation receipt unlinked, no duplicate ask/post. Keep 18:00 boundary
+    and 11/28 stop.'
+  trace: null
+- id: threads-conversation-20261128-01
+  title: Run the approved Threads conversation-first PDCA experiment
+  task_name: Run the approved Threads conversation-first PDCA experiment
+  status: archived
+  owner: SAM + Windows Genie
+  created_at: '2026-11-28T00:50:00Z'
+  source: user-approved follow-up; PRD AGENT_DAILY_OPERATIONS_PRD.md
+  context_pack: artifacts/threads-conversation-20261128-01/context-pack.md
+  trace: data/traces/threads-conversation-20261128-01.json
+  experiment_run:
+    run_id: threads-20261128-2h
+    status: stopped
+    enabled: false
+    date: '2026-11-28'
+    timezone: Asia/Seoul
+    start_at: '2026-11-28T01:30:00Z'
+    end_at: '2026-11-28T07:30:00Z'
+    target_service: Threads
+    target_account: _archivenoh
+    goal: 오늘 새 원문 조회 합계 1,000회를 목표로 세 루프의 대화→원문→후속 PDCA를 실행한다.
+    target_views: 1000
+    pdca_required: true
+    interval_minutes: 3
+    dispatch_owner: sam_supervisor_cron
+    supervisor_job_id: eb75facc-7686-4746-a399-4ef6d881048e
+    closeout_job_id: 8e116857-63f9-4475-8e55-4a7c386e4a16
+    configuration_status: stopped_by_user
+    supervisor_enabled: false
+    supervisor_schedule: '*/3 10-16 * * * Asia/Seoul; trigger gate 2026-11-28 10:27–16:30
+      KST'
+    closeout_enabled: false
+    closeout_at: '2026-11-28T07:30:00Z'
+    account_confirmation: pending_windows_ego_switch
+    windows:
+    - id: r1
+      start_at: '2026-11-28T01:30:00Z'
+      end_at: '2026-11-28T03:30:00Z'
+      status: prepared
+      goal: 최근 짐 선택 경험 대화에 유용하게 참여한다. 새 원문은 게시하지 않는다.
+      task_sequence: 2
+      planned_tasks_only: true
+      observation_due_at: '2026-11-28T02:45:00Z'
+      pdca:
+        hypothesis: 최근 짐 선택 경험에 실제로 보탬이 되거나 아직 모르는 결정 조건을 묻는 응답은, 원문만 게시할 때보다 유효한
+          대화 신호를 얻을 수 있다.
+        changed_variable: 먼저 참여할 공개 대화의 선택 경험 관련성
+        success_rule: r1에서 유용한 대화 참여와 상대의 구체 후속을 실제 URL·시각으로 확인한다. 반응이 없거나 관측이 불가능하면
+          효과를 주장하지 않고 inconclusive로 둔다.
+        plan_at: '2026-11-28T00:58:00Z'
+        based_on_window_id: null
+        source_task_ids: []
+      report_status: cancelled_by_user
+    - id: r2
+      start_at: '2026-11-28T03:30:00Z'
+      end_at: '2026-11-28T05:30:00Z'
+      status: prepared
+      goal: r1 실제 반응을 반영한 서로 다른 판단의 새 원문 최대 1개와 후속 확인.
+      task_sequence: 2
+      planned_tasks_only: true
+      observation_due_at: '2026-11-28T04:45:00Z'
+      report_status: cancelled_by_user
+    - id: r3
+      start_at: '2026-11-28T05:30:00Z'
+      end_at: '2026-11-28T07:30:00Z'
+      status: prepared
+      goal: 받은 반응 후속과 당일 결과 확인. 새 원문은 게시하지 않는다.
+      task_sequence: 2
+      planned_tasks_only: true
+      observation_due_at: '2026-11-28T06:45:00Z'
+      report_status: cancelled_by_user
+    tasks:
+    - id: threads-20261128-r1-t01
+      window_id: r1
+      kind: engagement
+      required: true
+      goal: 10:30–12:30 KST 대화 참여; 새 원문 0.
+      start_at: '2026-11-28T01:30:00Z'
+      end_at: '2026-11-28T03:30:00Z'
+      wrap_up_by: '2026-11-28T02:05:00Z'
+      execution_target_minutes: 25
+      max_execution_minutes: 35
+      status: blocked
+      handoff_status: sent
+      handoff_message_id: '1795829505.477199'
+      handoff_queue_id: null
+      handoff_at: '2026-11-28T01:31:45.477Z'
+      result_summary: 'Blocked before execution. Windows confirmed Instagram account
+        switch selected @_archivenoh, but Threads remained @minimal_collector; the
+        existing Threads menus/settings exposed no account-switch option. The exact
+        approved account was not confirmed. No post/reply and no guard execution;
+        guard terminal state/exit and lock-free state remain unknown. Evidence: Windows
+        report 1795830769.583189 (Instagram/Threads mismatch) and 1795831159.221299
+        (Threads menu/settings blocker), read in original thread C0CE0DV9MM2/1794983278.888719.'
+      changes: []
+      release_runs: []
+      reply_records: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: '2026-11-28T02:36:09Z'
+      receipt_checked_at: '2026-11-28T02:36:09Z'
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+    - id: threads-20261128-r1-t02
+      window_id: r1
+      kind: observation
+      required: true
+      goal: 11:45 KST 반응 확인; 실제 답글·후속 여부와 다음 변경 한 가지 기록.
+      start_at: '2026-11-28T02:45:00Z'
+      end_at: '2026-11-28T03:30:00Z'
+      wrap_up_by: '2026-11-28T03:15:00Z'
+      execution_target_minutes: 15
+      max_execution_minutes: 30
+      status: cancelled
+      handoff_status: prepared
+      handoff_message_id: null
+      handoff_queue_id: null
+      result_summary: 사용자 작업중지 요청으로 미발송 업무 취소. 실행하지 않음.
+      changes: []
+      release_runs: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: null
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+      cancelled_at: '2026-11-28T02:51:52.094331+00:00'
+    - id: threads-20261128-r2-t01
+      window_id: r2
+      kind: engagement
+      required: true
+      goal: 12:30–14:30 KST, r1 반응 근거를 반영한 새 원문 최대 1개와 필요한 대화.
+      start_at: '2026-11-28T03:30:00Z'
+      end_at: '2026-11-28T05:30:00Z'
+      wrap_up_by: '2026-11-28T04:05:00Z'
+      execution_target_minutes: 20
+      max_execution_minutes: 30
+      status: cancelled
+      handoff_status: prepared
+      handoff_message_id: null
+      handoff_queue_id: null
+      result_summary: 사용자 작업중지 요청으로 미발송 업무 취소. 실행하지 않음.
+      changes: []
+      release_runs: []
+      reply_records: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: null
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+      cancelled_at: '2026-11-28T02:51:52.094331+00:00'
+    - id: threads-20261128-r2-t02
+      window_id: r2
+      kind: observation
+      required: true
+      goal: 13:45 KST 게시 경과·최신 조회·댓글 관측 및 다음 변경 한 가지.
+      start_at: '2026-11-28T04:45:00Z'
+      end_at: '2026-11-28T05:30:00Z'
+      wrap_up_by: '2026-11-28T05:15:00Z'
+      execution_target_minutes: 15
+      max_execution_minutes: 30
+      status: cancelled
+      handoff_status: prepared
+      handoff_message_id: null
+      handoff_queue_id: null
+      result_summary: 사용자 작업중지 요청으로 미발송 업무 취소. 실행하지 않음.
+      changes: []
+      release_runs: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: null
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+      cancelled_at: '2026-11-28T02:51:52.094331+00:00'
+    - id: threads-20261128-r3-t01
+      window_id: r3
+      kind: engagement
+      required: true
+      goal: 14:30–16:30 KST, 새 원문 없이 받은 반응 후속과 필요한 대화.
+      start_at: '2026-11-28T05:30:00Z'
+      end_at: '2026-11-28T07:30:00Z'
+      wrap_up_by: '2026-11-28T06:05:00Z'
+      execution_target_minutes: 25
+      max_execution_minutes: 35
+      status: cancelled
+      handoff_status: prepared
+      handoff_message_id: null
+      handoff_queue_id: null
+      result_summary: 사용자 작업중지 요청으로 미발송 업무 취소. 실행하지 않음.
+      changes: []
+      release_runs: []
+      reply_records: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: null
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+      cancelled_at: '2026-11-28T02:51:52.094331+00:00'
+    - id: threads-20261128-r3-t02
+      window_id: r3
+      kind: observation
+      required: true
+      goal: 15:45 KST 당일 글·답글 최신 수치와 반응을 확인하고 판정한다.
+      start_at: '2026-11-28T06:45:00Z'
+      end_at: '2026-11-28T07:30:00Z'
+      wrap_up_by: '2026-11-28T07:15:00Z'
+      execution_target_minutes: 15
+      max_execution_minutes: 30
+      status: cancelled
+      handoff_status: prepared
+      handoff_message_id: null
+      handoff_queue_id: null
+      result_summary: 사용자 작업중지 요청으로 미발송 업무 취소. 실행하지 않음.
+      changes: []
+      release_runs: []
+      guard:
+        state: not_started
+        exit_code: null
+        started_at: null
+        finished_at: null
+        lock_free_verified_at: null
+      status_check_at: null
+      stop_requested_at: '2026-11-28T02:51:52.094331+00:00'
+      cancelled_at: '2026-11-28T02:51:52.094331+00:00'
+    stopped_at: '2026-11-28T02:51:52.094331+00:00'
+    stop_reason: user_requested_stop
+    auto_resume: false
+    stop_request:
+      user_text: 작업중지
+      recorded_at: '2026-11-28T02:51:52.094331+00:00'
+      slack_message_id: '1795834170.561429'
+      scheduled_jobs_disabled:
+      - eb75facc-7686-4746-a399-4ef6d881048e
+      - 8e116857-63f9-4475-8e55-4a7c386e4a16
+      - 320cfeac-bd7b-46aa-97fa-ebc50324ac78
+      windows_stop_confirmation: confirmed
+      windows_stop_message_id: '1795834194.473339'
+      windows_stop_summary: 'Windows 지니: 11:49 KST 오늘 Threads guard 실행 기록·공용 잠금 보유자
+        없음. 중지 확인.'
+  waiting_on: user
+  waiting_reason: 사용자가 작업중지를 요청함. 오늘 실험·Ego 계정 확인/전환·내일 재관측 모두 중지.
+  resume_condition: 사용자가 새로 명시적으로 재개를 지시할 때만 일정·범위를 다시 확인한다. 계정 확인 회신만으로 재개하지 않는다.
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  user_intent: 승인된 다음 Threads 실험을 새 Intent로 등록하고, 기존 Windows router/guard를 통해 실제 예약·실행·관측·회수한다.
+  desired_outcome: 당일 세 창의 실행/미실행과 결과를 최신 증거로 보고하고, 11/29 읽기 전용 24h 관측을 한 번 수행한다.
+  out_of_scope: 이전 archived Intent 되살리기, 새 실행기 개발, 무관한 Threads 예약 변경, 계정/설정/권한 변경,
+    제한 초과 게시, 11/29 새 게시 재개
+  success_evidence: Intent+trace가 origin/main에 있고, 정확한 예약 ID/저장시각 경계 및 Windows 접수
+    영수증, 실제 guard/lock 및 게시물 최신 지표·원문 URL·관측시각을 확인한다.
+  sam_schedule_owner: true
+  dispatcher_excluded: true
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: waiting
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  detail: intents/archive/threads-conversation-20261128-01.md
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_next_action: 중지 유지. 새 게시·답글·조회·계정 전환·재시도·자동 재개 금지.
+  artifact: intents/archive/threads-conversation-20261128-01.md
+- id: team-day-plan-20261204
+  title: 2026-12-04 날짜별 주간 실행 및 밤 제어
+  task_name: 2026-12-04 날짜별 주간 실행 및 밤 제어
+  status: archived
+  waiting_on: agent
+  waiting_reason: approved_scheduled_start
+  approved_scheduled_start: '2026-12-04T09:00:00+09:00'
+  resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다.
+    일반 dispatcher 자동 재시도는 사용하지 않는다.
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  owner: SAM
+  dispatcher_excluded: true
+  created_at: '2026-12-01T07:00:00Z'
+  source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+    period; not a Slack button event
+  detail: intents/archive/team-day-plan-20261204.md
+  artifact: artifacts/team-day-plan-20261204/work/plan.md
+  user_intent: 주간 직접 승인의 범위 안에서 2026-12-04 담당 실행과 날짜별 종료를 연결한다.
+  desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+  out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+  success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+    기록하지 않는다.
+  daily_plan:
+    plan_id: team-day-plan-20261204
+    parent_plan_id: team-week-focus-20261202-06
+    approval_status: approved_day_and_night
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    thread_id: null
+    thread_date: null
+    report_thread_id: null
+    day_start_at: '2026-12-04T09:00:00+09:00'
+    day_end_at: '2026-12-04T18:00:00+09:00'
+    night_start_at: '2026-12-04T22:00:00+09:00'
+    night_end_at: '2026-12-05T08:00:00+09:00'
+    approval_source_thread_id: null
+    coordinator_thread_id: null
+    approval_ledger: artifacts/team-day-plan-20261204/work/approval-values.json
+    night_control: artifacts/team-day-plan-20261204/work/night-control.json
+    night_start_job_id: 86f3fa81-acc7-45ac-900b-055a0015fa3c
+    night_stop_job_id: 1a9afb01-1fa5-4c2f-9152-6c3a707f1224
+    night_schedule_state: native_receipts_verified
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: waiting
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: 2026-12-04 09:00 KST 기존 SAM 조정 세션에서 최신 승인·중지·종료 상태를 확인하고 당일만
+    Active로 전환해 기존 담당자에게 연결한다. 정해진 종료시각에 실제 종료 증거를 기록한다.
+  trace: null
+- id: team-day-plan-20261205
+  title: 2026-12-05 날짜별 주간 실행 및 밤 제어
+  task_name: 2026-12-05 날짜별 주간 실행 및 밤 제어
+  status: archived
+  waiting_on: agent
+  waiting_reason: approved_scheduled_start
+  approved_scheduled_start: '2026-12-05T09:00:00+09:00'
+  resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다.
+    일반 dispatcher 자동 재시도는 사용하지 않는다.
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  owner: SAM
+  dispatcher_excluded: true
+  created_at: '2026-12-01T07:00:00Z'
+  source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+    period; not a Slack button event
+  detail: intents/archive/team-day-plan-20261205.md
+  artifact: artifacts/team-day-plan-20261205/work/plan.md
+  user_intent: 주간 직접 승인의 범위 안에서 2026-12-05 담당 실행과 날짜별 종료를 연결한다.
+  desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+  out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+  success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+    기록하지 않는다.
+  daily_plan:
+    plan_id: team-day-plan-20261205
+    parent_plan_id: team-week-focus-20261202-06
+    approval_status: approved_day_and_night
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    thread_id: null
+    thread_date: null
+    report_thread_id: null
+    day_start_at: '2026-12-05T09:00:00+09:00'
+    day_end_at: '2026-12-05T18:00:00+09:00'
+    night_start_at: '2026-12-05T22:00:00+09:00'
+    night_end_at: '2026-12-06T08:00:00+09:00'
+    approval_source_thread_id: null
+    coordinator_thread_id: null
+    approval_ledger: artifacts/team-day-plan-20261205/work/approval-values.json
+    night_control: artifacts/team-day-plan-20261205/work/night-control.json
+    night_start_job_id: 8764de9a-e9c9-480d-8cc8-139914ae869e
+    night_stop_job_id: 11936f12-2d49-4a03-a759-a5a86f3f0ce6
+    night_schedule_state: native_receipts_verified
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: waiting
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: 2026-12-05 09:00 KST 기존 SAM 조정 세션에서 최신 승인·중지·종료 상태를 확인하고 당일만
+    Active로 전환해 기존 담당자에게 연결한다. 정해진 종료시각에 실제 종료 증거를 기록한다.
+  trace: null
+- id: team-day-plan-20261206
+  title: 2026-12-06 날짜별 주간 실행 및 밤 제어
+  task_name: 2026-12-06 날짜별 주간 실행 및 밤 제어
+  status: archived
+  waiting_on: agent
+  waiting_reason: approved_scheduled_start
+  approved_scheduled_start: '2026-12-06T09:00:00+09:00'
+  resume_condition: 해당 날짜 09:00 KST의 기존 SAM 전용 분기에서 최신 중지·종료·승인을 확인한 뒤 Active로 전환한다.
+    일반 dispatcher 자동 재시도는 사용하지 않는다.
+  next_action: 없음
+  notification_channel: slack
+  notification_target: channel:C0CE0DV9MM2
+  owner: SAM
+  dispatcher_excluded: true
+  created_at: '2026-12-01T07:00:00Z'
+  source: direct Codex user instruction; date-specific plan within approved 2026-12-02–06
+    period; not a Slack button event
+  detail: intents/archive/team-day-plan-20261206.md
+  artifact: artifacts/team-day-plan-20261206/work/plan.md
+  user_intent: 주간 직접 승인의 범위 안에서 2026-12-06 담당 실행과 날짜별 종료를 연결한다.
+  desired_outcome: 당일 배정 결과·근거·다음 행동을 기록하고 지정 시간에 기존 Goal만 종료한다.
+  out_of_scope: 새 비용·광고·대량DM·다른 계정·권한확대·요청 범위 밖 개별 영업·미승인 배포·기존 중지 Threads 실행 재개
+  success_evidence: 기존 담당자의 실제 수신·실행·결과와 date-specific stop receipt; 미래 실행 성공을 미리
+    기록하지 않는다.
+  daily_plan:
+    plan_id: team-day-plan-20261206
+    parent_plan_id: team-week-focus-20261202-06
+    approval_status: approved_day_and_night
+    source_kind: direct_codex_user_instruction
+    timezone: Asia/Seoul
+    coordinator_session_key: agent:main:slack:channel:c0ce0dv9mm2
+    thread_id: null
+    thread_date: null
+    report_thread_id: null
+    day_start_at: '2026-12-06T09:00:00+09:00'
+    day_end_at: '2026-12-06T18:00:00+09:00'
+    night_start_at: '2026-12-06T22:00:00+09:00'
+    night_end_at: '2026-12-06T23:59:00+09:00'
+    approval_source_thread_id: null
+    coordinator_thread_id: null
+    approval_ledger: artifacts/team-day-plan-20261206/work/approval-values.json
+    night_control: artifacts/team-day-plan-20261206/work/night-control.json
+    night_start_job_id: f73626b4-6cab-4c83-a543-be73aa45d8a7
+    night_stop_job_id: 3c27144c-e2ca-4912-aa8f-09d3f4542cfc
+    night_schedule_state: native_receipts_verified
+  completed_at: '2026-12-05T22:15:28Z'
+  archived_at: '2026-12-05T22:15:28Z'
+  archive_reason: '사용자 직접 요청: infinity 에 남은 태스크들 다 아카이브 처리 해줘'
+  closure_kind: user_requested_archive
+  previous_status: waiting
+  archive_state: 사용자 요청으로 종료
+  result_summary: 사용자 요청에 따라 기존 진행 기록과 산출물을 보존하고 아카이브함.
+  report: reports/archive-remaining-20261205.md
+  continuation: No continuation
+  remote_verified: pending
+  red_status: not_required
+  red_reason: 명시적인 사용자 아카이브 요청에 따른 상태 정리이며, 원 작업의 완료·품질을 판정하지 않음.
+  knowledge_status: retained
+  knowledge_decision: retain_in_infinity
+  knowledge_targets: []
+  knowledge_reflection: 기존 작업 이력과 산출물은 Infinity에 보존. 이번 상태 정리에서 새 지식 승격은 없음.
+  knowledge_commit: null
+  previous_detail: intents/active/team-week-focus-20261202-06.md
+  previous_next_action: 2026-12-06 09:00 KST 기존 SAM 조정 세션에서 최신 승인·중지·종료 상태를 확인하고 당일만
+    Active로 전환해 기존 담당자에게 연결한다. 정해진 종료시각에 실제 종료 증거를 기록한다.
+  trace: null
