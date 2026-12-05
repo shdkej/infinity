@@ -22,7 +22,15 @@
 
 ## 검증
 
-원장 일관성, 기존 기록 보존, 원격 Archive 검증, 실제 대시보드 카드·상세·보고 링크를 확인한 뒤 아래에 검증 증거를 추가합니다.
+- 검증 시각: 2026-12-05T22:17:18Z
+- Archive 전환 커밋: `c6cede5a26dbb26d4982622e29d1d7dfcaf351b1`
+- `python3 scripts/check_intents_consistency.py INTENTS.yaml`: PASS
+- 전환 전 원장과 비교: 9개 ID가 한 번씩 이동했으며, 다른 원장 데이터와 기존 태스크 필드를 보존함.
+- `python3 scripts/verify_archive_remote.py <intent-id> --repo .`: 위 9개 ID 모두 PASS.
+- 실제 Chromium 대시보드: Backlog·Inbox·Active·Waiting 모두 0개, 열린 루프 0개. Archive 전체 185개 중 이번 요청 9개 표시 확인.
+- 9개 카드 각각의 상세 모달과 종료 보고 링크 확인 PASS.
+- 종료 보고 링크를 새 브라우저 페이지에서 열고 본문 확인 PASS.
+- 기존 정본 checkout의 미반영 커밋 3개와 사용자 수정은 보존. 원격 최신 커밋에서 만든 별도 worktree에서 이번 변경만 기본 브랜치에 게시함.
 
 ## 실행 경계
 
