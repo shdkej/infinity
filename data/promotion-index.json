@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T20:01:43.565Z",
+  "generated_at": "2026-12-06T20:02:03.644Z",
   "summary": {
     "total": 767,
-    "wiki_reflected": 201,
-    "not_reflected": 566,
+    "wiki_reflected": 203,
+    "not_reflected": 564,
     "by_status": {
       "selected": 9,
       "queued": 264,
@@ -20,9 +20,8 @@
       "shdkej-content": 74
     },
     "by_promotion_state": {
-      "pending_promotion": 2,
-      "not_applicable": 564,
-      "reflected": 201
+      "reflected": 203,
+      "not_applicable": 564
     }
   },
   "entries": [
@@ -33,12 +32,16 @@
       "reason": "개별 후기를 최저가 근거로 쓰지 않고 동일 조건으로 공식 채널과 플랫폼을 비교하는 절차를 기존 여행 노트에 보강할 수 있습니다.",
       "reviewed_at": "2026-12-06T20:01:39+00:00",
       "modified_at": "2026-12-05T22:26:24Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "pending_promotion",
-      "promotion_reason": "selected 상태지만 유효한 Agent Wiki outputs 연결이 없음",
+      "promotion_targets": [
+        "/docs/outputs/Idea/Travel"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
       "promotion_target_note": "",
-      "wiki_reflected": false
+      "wiki_reflected": true
     },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-03-07-coupang.com-텐잘남-SEATOSUMMIT-씨투써밋-클로스라인-빨랫줄-캠핑소품-쿠팡.md",
@@ -131,12 +134,16 @@
       "reason": "채널별 첫 문장 작성에 적용할 수 있는 사례. 실제 관찰과 다음 장면에 맞춰 문형을 고르며 문형별 성과는 확인되지 않았습니다.",
       "reviewed_at": "2026-12-06T20:01:39+00:00",
       "modified_at": "2026-12-05T07:33:10Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "pending_promotion",
-      "promotion_reason": "selected 상태지만 유효한 Agent Wiki outputs 연결이 없음",
+      "promotion_targets": [
+        "/docs/outputs/Integration/Marketing"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
       "promotion_target_note": "",
-      "wiki_reflected": false
+      "wiki_reflected": true
     },
     {
       "source": "source/openclaw-system/docs/AGENT_WORKSPACE_OUTPUTS.md",
