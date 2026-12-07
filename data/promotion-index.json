@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T20:01:35.640Z",
+  "generated_at": "2026-12-07T20:01:53.351Z",
   "summary": {
     "total": 769,
     "wiki_reflected": 203,
@@ -31,7 +31,7 @@
       "source_layer": "external-links",
       "reason": "저장 시점의 README 본문을 확인했으며 복구 메모의 커밋 후 원문을 재검토합니다.",
       "reviewed_at": "2026-12-07T20:01:31+00:00",
-      "modified_at": "2026-05-06T00:07:41Z",
+      "modified_at": "2026-12-07T20:01:42Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
