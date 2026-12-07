@@ -1,30 +1,58 @@
 {
-  "generated_at": "2026-12-06T20:02:03.644Z",
+  "generated_at": "2026-12-07T19:30:06.909Z",
   "summary": {
-    "total": 767,
+    "total": 769,
     "wiki_reflected": 203,
-    "not_reflected": 564,
+    "not_reflected": 566,
     "by_status": {
+      "queued": 266,
       "selected": 9,
-      "queued": 264,
       "reviewed": 347,
       "integrated": 17,
       "rejected": 130
     },
     "by_layer": {
+      "openclaw-system": 408,
       "external-links": 181,
       "minimal-collect": 3,
-      "openclaw-system": 406,
       "infinity": 102,
       "root": 1,
       "shdkej-content": 74
     },
     "by_promotion_state": {
-      "reflected": 203,
-      "not_applicable": 564
+      "not_applicable": 566,
+      "reflected": 203
     }
   },
   "entries": [
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-12-07-review.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-07T19:30:02Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-12-07-threads-candidate.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-07T19:30:02Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-02-05-uppity.co.kr-답변이-도착했어요-국내-여행-숙소-예약은-어디에서-해야-저렴할까요.md",
       "status": "selected",
@@ -543,7 +571,7 @@
       "source_layer": "openclaw-system",
       "reason": "OpenClaw 로컬 운영에 한정된 회고 자동화 정본으로 확인했으며 공개 위키 승격 범위가 아닙니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-06T19:30:03Z",
+      "modified_at": "2026-12-07T19:30:02Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Travel"
       ],
@@ -561,7 +589,7 @@
       "source_layer": "openclaw-system",
       "reason": "통합 운영 감사의 내부 절차로 확인했으며 KL 운영 참고로 보존하고 공개 위키 승격은 하지 않습니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-04T19:30:03Z",
+      "modified_at": "2026-12-07T19:30:02Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1838,7 +1866,7 @@
       "source_layer": "openclaw-system",
       "reason": "2026-11-27 문서가 구형 독립 평가 크론을 폐기하고 현재 정본을 지정함; 기준만 재사용하며 공개 승격 불필요.",
       "reviewed_at": "2026-11-27T20:01:41+00:00",
-      "modified_at": "2026-11-27T19:30:03Z",
+      "modified_at": "2026-12-07T19:30:02Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
