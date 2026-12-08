@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:01:45.667Z",
+  "generated_at": "2026-12-08T20:02:18.783Z",
   "summary": {
     "total": 758,
     "wiki_reflected": 182,
@@ -45,7 +45,7 @@
       "source_layer": "external-links",
       "reason": "저장 제목과 게시일에 맞는 인터뷰 본문을 복구함; 복구 메모 커밋 후 근거 행으로 재검토.",
       "reviewed_at": "2026-12-08T20:01:41+00:00",
-      "modified_at": "2026-05-06T00:07:41Z",
+      "modified_at": "2026-12-08T20:02:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -59,7 +59,7 @@
       "source_layer": "external-links",
       "reason": "저장 제목과 일치하며 클리핑보다 앞선 원 게시일의 글 본문을 복구함; 메모 커밋 후 근거 행으로 재검토.",
       "reviewed_at": "2026-12-08T20:01:41+00:00",
-      "modified_at": "2026-05-06T00:07:41Z",
+      "modified_at": "2026-12-08T20:02:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
