@@ -1,30 +1,188 @@
 {
-  "generated_at": "2026-12-07T20:01:53.351Z",
+  "generated_at": "2026-12-08T08:36:21.560Z",
   "summary": {
-    "total": 769,
-    "wiki_reflected": 203,
-    "not_reflected": 566,
+    "total": 758,
+    "wiki_reflected": 182,
+    "not_reflected": 576,
     "by_status": {
-      "queued": 263,
+      "queued": 274,
       "integrated": 20,
       "rejected": 131,
       "selected": 9,
-      "reviewed": 346
+      "reviewed": 324
     },
     "by_layer": {
+      "shdkej-content": 63,
       "external-links": 181,
       "openclaw-system": 408,
       "minimal-collect": 3,
       "infinity": 102,
-      "root": 1,
-      "shdkej-content": 74
+      "root": 1
     },
     "by_promotion_state": {
-      "not_applicable": 566,
-      "reflected": 203
+      "not_applicable": 576,
+      "reflected": 182
     }
   },
   "entries": [
+    {
+      "source": "source/shdkej-content/2026-12.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T08:32:52Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Creator.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T08:32:52Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Fundamental/Computer_Science.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T08:04:57Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Fundamental/Data.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T08:04:57Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Business.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Design.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Marketing.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Relationship.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Health/Troubleshooting.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Integration/Collection.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Integration/Investment.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T07:52:55Z",
+      "promotion_targets": [
+        "/docs/outputs/Health/Investment"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-03-09-github.com-hesamsheikh-awesome-openclaw-usecases-A-community-collecti.md",
       "status": "queued",
@@ -557,7 +715,7 @@
       "source_layer": "openclaw-system",
       "reason": "기존 판정과 내부 운영 정본이라는 목적을 재확인했으며 공개 위키 연결 대상이 아닙니다.",
       "reviewed_at": "2026-12-05T20:01:15+00:00",
-      "modified_at": "2026-12-05T22:26:24Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1978,7 +2136,7 @@
       "source_layer": "root",
       "reason": "기존 명시적 선별 판정을 유지; source 계층 안내의 소비자 편입은 별도 컴파일 대기.",
       "reviewed_at": "2026-11-26T23:16:40+00:00",
-      "modified_at": "2026-08-22T13:07:38Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/source-category-map"
       ],
@@ -5104,26 +5262,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/shdkej-content/2026-09.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Idea/Travel.mdx, Meta/BRANDING.mdx, deep-knowledge/ai.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
-      "promotion_targets": [
-        "/docs/outputs/Idea/Travel",
-        "/docs/outputs/Meta/BRANDING",
-        "/docs/outputs/deep-knowledge/ai"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
       "source": "source/shdkej-content/Communication/Blogging.md",
       "status": "reviewed",
       "source_layer": "shdkej-content",
@@ -5201,7 +5339,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Communication/Logical_Thinking.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Communication/Logical_Thinking"
       ],
@@ -5255,7 +5393,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Communication/Teamwork.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Communication/Teamwork"
       ],
@@ -5273,65 +5411,11 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Idea/Travel.mdx, Meta/BRANDING.mdx, deep-knowledge/ai.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Travel",
         "/docs/outputs/Meta/BRANDING",
         "/docs/outputs/deep-knowledge/ai"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Container.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/container.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/container"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Data.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/data.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/data"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Devops.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/devops.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/devops"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -5347,27 +5431,9 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/monitoring.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/deep-knowledge/monitoring"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Operation.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/operation.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/operation"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -5383,27 +5449,9 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/product.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/deep-knowledge/product"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Web.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/web.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/web"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -5419,7 +5467,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Architecture.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-21T13:29:06Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Architecture"
       ],
@@ -5437,45 +5485,9 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Coding.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Coding"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Fundamental/Computer_Architecture.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Computer_Architecture.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/Fundamental/Computer_Architecture"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Fundamental/Data_Structure.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Data_Structure.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Fundamental/Data_Structure"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -5491,7 +5503,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Infra.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T08:32:52Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Infra"
       ],
@@ -5509,7 +5521,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Math.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Math"
       ],
@@ -5527,7 +5539,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Network.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Network"
       ],
@@ -5545,7 +5557,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Software.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Software"
       ],
@@ -5563,7 +5575,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Curiosity.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Health/Curiosity"
       ],
@@ -5612,24 +5624,6 @@
       "wiki_reflected": true
     },
     {
-      "source": "source/shdkej-content/Health/Investment.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Investment.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Health/Investment"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
       "source": "source/shdkej-content/Health/Music.md",
       "status": "reviewed",
       "source_layer": "shdkej-content",
@@ -5653,7 +5647,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Physical.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-21T13:29:06Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Health/Physical"
       ],
@@ -5671,7 +5665,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Routine.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Health/Routine"
       ],
@@ -5761,7 +5755,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Human/Principle.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Human/Principle"
       ],
@@ -5941,65 +5935,11 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Idea/Travel.mdx, Meta/BRANDING.mdx, deep-knowledge/ai.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Travel",
         "/docs/outputs/Meta/BRANDING",
         "/docs/outputs/deep-knowledge/ai"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Integration/Business.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Business.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
-      "promotion_targets": [
-        "/docs/outputs/Integration/Business"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Integration/Creator.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Creator.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Integration/Creator"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Integration/Design.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Design.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/Integration/Design"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -6015,7 +5955,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Economics.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Integration/Economics"
       ],
@@ -6036,24 +5976,6 @@
       "modified_at": "2026-06-11T04:19:37Z",
       "promotion_targets": [
         "/docs/outputs/Integration/Exploration"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Integration/Marketing.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Marketing.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Integration/Marketing"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -6087,173 +6009,9 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Integration/Work.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
+      "modified_at": "2026-12-08T07:52:55Z",
       "promotion_targets": [
         "/docs/outputs/Integration/Work"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/AGENTS.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/AGENTS.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/AGENTS"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/About_Architecture.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/About_Architecture.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/About_Architecture"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/About_Development.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/About_Development.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/About_Development"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/BRANDING.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Idea/Travel.mdx, Meta/BRANDING.mdx, deep-knowledge/ai.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-21T13:29:06Z",
-      "promotion_targets": [
-        "/docs/outputs/Idea/Travel",
-        "/docs/outputs/Meta/BRANDING",
-        "/docs/outputs/deep-knowledge/ai"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/Collection.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/Collection.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-29T01:27:11Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/Collection"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/Developer.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/Developer.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/Developer"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/Fail_experience.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/Fail_experience.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/Fail_experience"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/My_space.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/My_space.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-09-02T09:09:05Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/My_space"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Meta/Troubleshooting.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Meta/Troubleshooting.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-06-11T04:19:37Z",
-      "promotion_targets": [
-        "/docs/outputs/Meta/Troubleshooting"
       ],
       "reflection_basis": [
         "wiki_source_link"
