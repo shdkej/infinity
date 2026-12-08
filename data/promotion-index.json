@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-08T19:30:06.571Z",
+  "generated_at": "2026-12-08T20:01:45.667Z",
   "summary": {
     "total": 758,
     "wiki_reflected": 182,
     "not_reflected": 576,
     "by_status": {
-      "queued": 274,
-      "integrated": 20,
+      "queued": 271,
+      "integrated": 21,
+      "reviewed": 326,
       "rejected": 131,
-      "selected": 9,
-      "reviewed": 324
+      "selected": 9
     },
     "by_layer": {
+      "external-links": 181,
       "openclaw-system": 408,
       "shdkej-content": 63,
-      "external-links": 181,
       "minimal-collect": 3,
       "infinity": 102,
       "root": 1
@@ -26,46 +26,148 @@
   },
   "entries": [
     {
-      "source": "source/openclaw-system/docs/LCML_REMOTE_ACTIVITY.md",
+      "source": "source/external-links/notion-social-media-content/items/2026-04-01-threads.com-Threads의-Kyoungtae-Yi-biggerthanseoul.ai-님.md",
       "status": "queued",
+      "source_layer": "external-links",
+      "reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-04-08-maily.so-AI가-우리-통제를-벗어나-스스로-개발을-하면-무슨-일이-벌어질까.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "저장 제목과 게시일에 맞는 인터뷰 본문을 복구함; 복구 메모 커밋 후 근거 행으로 재검토.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "저장 제목과 게시일에 맞는 인터뷰 본문을 복구함; 복구 메모 커밋 후 근거 행으로 재검토.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-05-03-article.dallem.com-질문-하나로-연인-관계를-더-깊고-특별하게-만드는-7가지-방법-Dallem-블로그.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "저장 제목과 일치하며 클리핑보다 앞선 원 게시일의 글 본문을 복구함; 메모 커밋 후 근거 행으로 재검토.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "저장 제목과 일치하며 클리핑보다 앞선 원 게시일의 글 본문을 복구함; 메모 커밋 후 근거 행으로 재검토.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-05-03-codefor.kr-코드포코리아-Code-for-Korea.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-05-03-hackerbook.dosaygo.com-Hacker-Book-Community-All-the-HN-Belong-to-You.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "제목·URL만 남아 있어 본문이 필요하나 이번 회차 복구 한도 2건 소진.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/docs/LCML_REMOTE_ACTIVITY.md",
+      "status": "integrated",
       "source_layer": "openclaw-system",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
+      "reason": "Office 수집 종료의 검증·원격 미해결 범위·복구 조건을 담은 내부 운영 기준으로 선별 보관.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
       "modified_at": "2026-12-08T19:30:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_reason": "Office 수집 종료의 검증·원격 미해결 범위·복구 조건을 담은 내부 운영 기준으로 선별 보관.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/docs/SERVICE_REGISTRY.md",
+      "status": "integrated",
+      "source_layer": "openclaw-system",
+      "reason": "요청을 서비스별 운영 정본에 연결하고 종료된 수집 범위를 구분하는 내부 레지스트리로 보관; 공개 위키 대상 아님.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-12-08T19:30:03Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "요청을 서비스별 운영 정본에 연결하고 종료된 수집 범위를 구분하는 내부 레지스트리로 보관; 공개 위키 대상 아님.",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
     {
       "source": "source/shdkej-content/2026-12.md",
-      "status": "queued",
+      "status": "reviewed",
       "source_layer": "shdkej-content",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
+      "reason": "노트 구조 개편과 콘텐츠 대상 설정에 관한 월간 관찰로 보존; 기존 분류에 반영된 변경과 미검증 아이디어를 공개 근거로 추가하지 않음.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
       "modified_at": "2026-12-08T08:32:52Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_reason": "노트 구조 개편과 콘텐츠 대상 설정에 관한 월간 관찰로 보존; 기존 분류에 반영된 변경과 미검증 아이디어를 공개 근거로 추가하지 않음.",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
     {
       "source": "source/shdkej-content/Deep Knowledge/Creator.md",
-      "status": "queued",
+      "status": "reviewed",
       "source_layer": "shdkej-content",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
+      "reason": "이동된 창작자 원문의 역할 구분은 기존 Creator 페이지에 반영됨. 새 예술사 메모는 관찰·가설이므로 이번 공개 보강 근거로 쓰지 않음.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
       "modified_at": "2026-12-08T08:32:52Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_reason": "이동된 창작자 원문의 역할 구분은 기존 Creator 페이지에 반영됨. 새 예술사 메모는 관찰·가설이므로 이번 공개 보강 근거로 쓰지 않음.",
       "promotion_target_note": "",
       "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Fundamental/Infra.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "Note 2.0 통합 원문의 DevOps 단락은 기존 devops 페이지의 검증·배포·복구 설명과 겹침; 통합만으로 신규 공개 근거를 추가하지 않음.",
+      "reviewed_at": "2026-12-08T20:01:41+00:00",
+      "modified_at": "2026-12-08T08:32:52Z",
+      "promotion_targets": [
+        "/docs/outputs/Fundamental/Infra"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
     },
     {
       "source": "source/shdkej-content/Fundamental/Computer_Science.md",
@@ -1718,20 +1820,6 @@
       "reflection_basis": [],
       "promotion_state": "not_applicable",
       "promotion_reason": "유사한 외부 성장 프레임의 자료로 검토했으나 기존 위키에 바로 연결할 고유 근거가 없음.",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/docs/SERVICE_REGISTRY.md",
-      "status": "integrated",
-      "source_layer": "openclaw-system",
-      "reason": "요청 대상을 저장소·운영 정본에 연결하는 내부 기준 문서로 KL에 선별 보관; 공개 위키 승격 대상 아님.",
-      "reviewed_at": "2026-11-29T20:01:12+00:00",
-      "modified_at": "2026-12-08T19:30:03Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "요청 대상을 저장소·운영 정본에 연결하는 내부 기준 문서로 KL에 선별 보관; 공개 위키 승격 대상 아님.",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
@@ -5488,24 +5576,6 @@
       "modified_at": "2026-12-08T08:04:57Z",
       "promotion_targets": [
         "/docs/outputs/Fundamental/Coding"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Fundamental/Infra.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Fundamental/Infra.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-08T08:32:52Z",
-      "promotion_targets": [
-        "/docs/outputs/Fundamental/Infra"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -11266,76 +11336,6 @@
       "reflection_basis": [],
       "promotion_state": "not_applicable",
       "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-04-01-threads.com-Threads의-Kyoungtae-Yi-biggerthanseoul.ai-님.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-04-08-maily.so-AI가-우리-통제를-벗어나-스스로-개발을-하면-무슨-일이-벌어질까.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-05-03-article.dallem.com-질문-하나로-연인-관계를-더-깊고-특별하게-만드는-7가지-방법-Dallem-블로그.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-05-03-codefor.kr-코드포코리아-Code-for-Korea.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-05-03-hackerbook.dosaygo.com-Hacker-Book-Community-All-the-HN-Belong-to-You.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
