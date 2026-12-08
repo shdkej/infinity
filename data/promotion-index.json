@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:36:21.560Z",
+  "generated_at": "2026-12-08T19:30:06.571Z",
   "summary": {
     "total": 758,
     "wiki_reflected": 182,
@@ -12,9 +12,9 @@
       "reviewed": 324
     },
     "by_layer": {
+      "openclaw-system": 408,
       "shdkej-content": 63,
       "external-links": 181,
-      "openclaw-system": 408,
       "minimal-collect": 3,
       "infinity": 102,
       "root": 1
@@ -25,6 +25,20 @@
     }
   },
   "entries": [
+    {
+      "source": "source/openclaw-system/docs/LCML_REMOTE_ACTIVITY.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-08T19:30:03Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
     {
       "source": "source/shdkej-content/2026-12.md",
       "status": "queued",
@@ -845,7 +859,7 @@
       "source_layer": "openclaw-system",
       "reason": "통합 운영 감사의 내부 절차로 확인했으며 KL 운영 참고로 보존하고 공개 위키 승격은 하지 않습니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-07T19:30:02Z",
+      "modified_at": "2026-12-08T19:30:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -859,7 +873,7 @@
       "source_layer": "openclaw-system",
       "reason": "사용자 요청으로 중지된 내부 운영 정본이며 공개 위키 승격 대상이 아닙니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-04T19:30:03Z",
+      "modified_at": "2026-12-08T19:30:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1428,20 +1442,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/openclaw-system/docs/LCML_REMOTE_ACTIVITY.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-02T19:30:04Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
       "source": "source/openclaw-system/docs/research/GA4_GOOGLE_MARKETING_TOOLS_GUIDE.md",
       "status": "integrated",
       "source_layer": "openclaw-system",
@@ -1727,7 +1727,7 @@
       "source_layer": "openclaw-system",
       "reason": "요청 대상을 저장소·운영 정본에 연결하는 내부 기준 문서로 KL에 선별 보관; 공개 위키 승격 대상 아님.",
       "reviewed_at": "2026-11-29T20:01:12+00:00",
-      "modified_at": "2026-12-02T19:30:04Z",
+      "modified_at": "2026-12-08T19:30:03Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
