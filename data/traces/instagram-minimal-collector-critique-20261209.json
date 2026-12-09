@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "intent_id": "instagram-minimal-collector-critique-20261209",
+  "status": "inbox",
+  "trace_completeness": "complete",
+  "request": {
+    "raw": {
+      "status": "recorded",
+      "value": "나 인스타에 게시물 올리고 있는데 비평좀 / 아니 @minimal_collector / 3개밖에 안올려서 다 봐줘"
+    },
+    "normalized_query": {
+      "status": "recorded",
+      "value": "minimal_collector Instagram 게시물 3건 비평"
+    },
+    "user_intent": {
+      "status": "recorded",
+      "value": "@minimal_collector에 이미 올린 Instagram 게시물 3개 전부를 보고 솔직한 비평을 받는다."
+    },
+    "desired_outcome": {
+      "status": "recorded",
+      "value": "게시물별 강점과 약점, 첫 화면과 캡션에 대한 구체적 근거, 세 개를 함께 봤을 때 유지할 점과 다음 게시물에서 가장 먼저 바꿀 한 가지."
+    },
+    "out_of_scope": {
+      "status": "recorded",
+      "value": "다른 계정·Threads·게시물 생성/수정/게시·광고·비용·신규 인증 및 확인하지 못한 성과 추정은 제외한다."
+    },
+    "success_evidence": {
+      "status": "recorded",
+      "value": "정확한 계정의 게시물 3개 각각을 링크 또는 사용자 제공 캡처로 식별하고 실제 첫 화면·캡션·형식에 근거해 비평한다. 접근 불가 시 추정하지 않고 필요한 자료를 원 스레드에서 요청한다."
+    }
+  },
+  "events": [
+    {
+      "type": "intake",
+      "at": "2026-12-09T09:29:08Z",
+      "context_pack": "intents/context/instagram-minimal-collector-critique-20261209.json",
+      "evidence_paths": [
+        "INTENTS.yaml"
+      ]
+    }
+  ],
+  "artifacts": [],
+  "verifications": [],
+  "next_decision": {
+    "status": "in_progress",
+    "value": "피오: 공개 게시물 세 건 열람 후 고딘과 Dot 관점 확인, 원 스레드로 보고"
+  }
+}
