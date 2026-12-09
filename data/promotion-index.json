@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:01:47.167Z",
+  "generated_at": "2026-12-09T20:02:08.496Z",
   "summary": {
     "total": 761,
     "wiki_reflected": 182,
@@ -31,7 +31,7 @@
       "source_layer": "external-links",
       "reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
       "reviewed_at": "2026-12-09T20:01:42+00:00",
-      "modified_at": "2026-05-06T00:07:41Z",
+      "modified_at": "2026-12-09T20:01:54Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -45,7 +45,7 @@
       "source_layer": "external-links",
       "reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
       "reviewed_at": "2026-12-09T20:01:42+00:00",
-      "modified_at": "2026-05-06T00:07:41Z",
+      "modified_at": "2026-12-09T20:01:54Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
