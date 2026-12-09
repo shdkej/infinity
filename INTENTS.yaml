@@ -2,34 +2,7 @@ version: 1
 format: infinity-intents-yaml
 lanes:
   backlog: []
-  inbox:
-  - id: instagram-minimal-collector-critique-20261209
-    title: '@minimal_collector 인스타그램 게시물 3건 비평'
-    task_name: '@minimal_collector 인스타그램 게시물 3건 비평'
-    status: inbox
-    target_agent: genie
-    user_intent: '@minimal_collector에 이미 올린 Instagram 게시물 3개 전부를 보고 솔직한 비평을 받는다.'
-    desired_outcome: 게시물별 강점과 약점, 첫 화면과 캡션에 대한 구체적 근거, 세 개를 함께 봤을 때 유지할 점과 다음 게시물에서 가장 먼저 바꿀 한 가지.
-    out_of_scope: 다른 계정·Threads·게시물 생성/수정/게시·광고·비용·신규 인증 및 확인하지 못한 성과 추정은 제외한다.
-    success_evidence: 정확한 계정의 게시물 3개 각각을 링크 또는 사용자 제공 캡처로 식별하고 실제 첫 화면·캡션·형식에 근거해 비평한다. 접근 불가 시 추정하지 않고 필요한 자료를 원 스레드에서 요청한다.
-    request: 나 인스타에 게시물 올리고 있는데 비평좀 / 아니 @minimal_collector / 3개밖에 안올려서 다 봐줘
-    context_pack: intents/context/instagram-minimal-collector-critique-20261209.json
-    trace: data/traces/instagram-minimal-collector-critique-20261209.json
-    context_documents_checked:
-    - prompt-archive/LLM.md
-    - infinity/INFINITY_OPERATING_RULES.md
-    - infinity/INTENTS.yaml
-    - knowledge-lab/agent-wiki/content/docs/index.mdx
-    - knowledge-lab/logs/agent-wiki-query.md
-    context_searches:
-    - minimal_collector Instagram 게시물 3건 비평
-    notification_channel: slack
-    notification_target: channel:C0BR41W31MM
-    notification_reply_to: '1796808408.336389'
-    metric_question: 게시물마다 실제 소재의 매력과 다음 장면을 볼 이유가 처음 보는 사람에게 전달되는가?
-    metric_signal: 세 게시물의 실제 첫 화면/캡션 및 다음 화면에 비춰 확인한 가독성과 구체성
-    metric_decision_rule: 원문에서 근거가 가장 뚜렷한 개선 한 가지를 우선한다. 도달/반응은 실제 지표 제공 없이는 판단하지 않는다.
-    next_action: 피오가 공개 프로필 https://www.instagram.com/minimal_collector/ 에서 세 건 확인. 고딘 CMO와 Dot 고객 관점 협업, 미응답 명시. 게시물 접근 실패 시 캡처 요청. 조사와 비평 30분 이내·비용 없음.
+  inbox: []
   waiting: []
   active: []
   latest_cycle:
