@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-09T19:30:08.179Z",
+  "generated_at": "2026-12-09T20:01:47.167Z",
   "summary": {
     "total": 761,
     "wiki_reflected": 182,
     "not_reflected": 579,
     "by_status": {
-      "queued": 274,
-      "integrated": 21,
-      "reviewed": 326,
-      "rejected": 131,
-      "selected": 9
+      "queued": 269,
+      "reviewed": 328,
+      "rejected": 132,
+      "selected": 11,
+      "integrated": 21
     },
     "by_layer": {
-      "minimal-collect": 4,
-      "shdkej-content": 65,
       "external-links": 181,
       "openclaw-system": 408,
+      "shdkej-content": 65,
+      "minimal-collect": 4,
       "infinity": 102,
       "root": 1
     },
@@ -25,6 +25,158 @@
     }
   },
   "entries": [
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-05-03-parkmuhyeun.github.io-여러-서비스에서-트랜잭션을-어떻게-보장해줄-수-있을까-2.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/notion-social-media-content/items/2026-05-05-medium.com-기억에-대해서.-Recollect-지식의-회복-또는-회상-마음이나-기억으로-by-jongwony-Deli.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-05-06T00:07:41Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "공개 본문을 복구했으며 새 커밋의 근거 행으로 재검토할 때까지 보류.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/agent-inbox/README.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "내부 큐 사용 안내로 운영 맥락은 확인되지만 일반화할 독립 근거가 없어 위키 대상 없음.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-06-01T11:55:56Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "내부 큐 사용 안내로 운영 맥락은 확인되지만 일반화할 독립 근거가 없어 위키 대상 없음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/agent-inbox/marketing.jsonl",
+      "status": "rejected",
+      "source_layer": "openclaw-system",
+      "reason": "내부 분류·전달을 위한 시점 의존 운영 로그로, 검증된 마케팅 성과나 독립적인 재사용 지식으로 보기 어려움.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-07-22T22:01:26Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "내부 분류·전달을 위한 시점 의존 운영 로그로, 검증된 마케팅 성과나 독립적인 재사용 지식으로 보기 어려움.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-05-11-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "하루의 운영 회고와 제안으로 보존 가치가 있으나 할당량 대응의 실행 효과는 확인되지 않아 공개하지 않음.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-05-16T14:20:23Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "하루의 운영 회고와 제안으로 보존 가치가 있으나 할당량 대응의 실행 효과는 확인되지 않아 공개하지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Monitoring.md",
+      "status": "selected",
+      "source_layer": "shdkej-content",
+      "reason": "방문 세션·스크롤·체류를 운영 성능 지표와 구분하는 짧은 보강에 적합함. 제품 페이지에 이미 있는 지표 설명은 중복 확장하지 않음.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-12-09T12:00:10Z",
+      "promotion_targets": [
+        "/docs/outputs/deep-knowledge/monitoring"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
+    {
+      "source": "source/shdkej-content/Deep Knowledge/Product.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "기존 제품 페이지가 고객 문제와 첫 가치 판단을 이미 다루며 새 사업 방향 메모는 검증된 수요가 아님.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-12-09T12:00:10Z",
+      "promotion_targets": [
+        "/docs/outputs/deep-knowledge/product"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
+    {
+      "source": "source/shdkej-content/Health/Cleaning.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "기존 미니멀·생활 루틴 페이지와 주제가 겹치며 개인 소지품·설정 목록은 공개 근거로 옮기지 않음.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-12-09T12:00:10Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "기존 미니멀·생활 루틴 페이지와 주제가 겹치며 개인 소지품·설정 목록은 공개 근거로 옮기지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Idea/Journal.md",
+      "status": "selected",
+      "source_layer": "shdkej-content",
+      "reason": "질문으로 목차를 시작하고 새 항목이 들어갈 위치로 구조를 점검하는 절차가 기존 기록 정리법을 보강함.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-12-09T12:00:10Z",
+      "promotion_targets": [
+        "/docs/outputs/Idea/Journal"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
+    {
+      "source": "source/shdkej-content/Idea/Think.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "개인 단상의 모음으로, 판단·생활 관련 기존 페이지에서 다루는 일반 원칙과 겹치며 별도의 검증 사례는 확인되지 않음.",
+      "reviewed_at": "2026-12-09T20:01:42+00:00",
+      "modified_at": "2026-12-09T12:00:10Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "개인 단상의 모음으로, 판단·생활 관련 기존 페이지에서 다루는 일반 원칙과 겹치며 별도의 검증 사례는 확인되지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
     {
       "source": "source/minimal-collect/03-alvaro-siza.md",
       "status": "queued",
@@ -69,34 +221,6 @@
     },
     {
       "source": "source/shdkej-content/Deep Knowledge/Marketing.md",
-      "status": "queued",
-      "source_layer": "shdkej-content",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-09T12:00:10Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/shdkej-content/Health/Cleaning.md",
-      "status": "queued",
-      "source_layer": "shdkej-content",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-09T12:00:10Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/shdkej-content/Idea/Think.md",
       "status": "queued",
       "source_layer": "shdkej-content",
       "reason": "자동 수집됨; 내용 판정 대기",
@@ -5556,42 +5680,6 @@
       "wiki_reflected": true
     },
     {
-      "source": "source/shdkej-content/Deep Knowledge/Monitoring.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/monitoring.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-09T12:00:10Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/monitoring"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Product.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · deep-knowledge/product.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-09T12:00:10Z",
-      "promotion_targets": [
-        "/docs/outputs/deep-knowledge/product"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
       "source": "source/shdkej-content/Fundamental/Architecture.md",
       "status": "reviewed",
       "source_layer": "shdkej-content",
@@ -5978,24 +6066,6 @@
       "modified_at": "2026-09-02T09:09:05Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Information"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
-      "source": "source/shdkej-content/Idea/Journal.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Idea/Journal.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-09T12:00:10Z",
-      "promotion_targets": [
-        "/docs/outputs/Idea/Journal"
       ],
       "reflection_basis": [
         "wiki_source_link"
@@ -10304,20 +10374,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/openclaw-system/data/agent-inbox/marketing.jsonl",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-07-22T22:01:26Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
       "source": "source/openclaw-system/data/daily-reviews/2026-07-22-review.md",
       "status": "queued",
       "source_layer": "openclaw-system",
@@ -11144,20 +11200,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/openclaw-system/data/agent-inbox/README.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-06-01T11:55:56Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
       "source": "source/openclaw-system/data/daily-reviews/2026-05-31-review.md",
       "status": "queued",
       "source_layer": "openclaw-system",
@@ -11298,20 +11340,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/openclaw-system/data/daily-reviews/2026-05-11-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-16T14:20:23Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
       "source": "source/openclaw-system/data/daily-reviews/2026-05-12-review.md",
       "status": "queued",
       "source_layer": "openclaw-system",
@@ -11378,34 +11406,6 @@
       "reflection_basis": [],
       "promotion_state": "not_applicable",
       "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-05-03-parkmuhyeun.github.io-여러-서비스에서-트랜잭션을-어떻게-보장해줄-수-있을까-2.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/external-links/notion-social-media-content/items/2026-05-05-medium.com-기억에-대해서.-Recollect-지식의-회복-또는-회상-마음이나-기억으로-by-jongwony-Deli.md",
-      "status": "queued",
-      "source_layer": "external-links",
-      "reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-06T00:07:41Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "가져온 원문 확인; 중복과 재사용 판단 대기",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
