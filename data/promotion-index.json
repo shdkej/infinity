@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:02:08.496Z",
+  "generated_at": "2026-12-10T19:30:07.358Z",
   "summary": {
     "total": 761,
     "wiki_reflected": 182,
@@ -151,7 +151,7 @@
       "source_layer": "shdkej-content",
       "reason": "질문으로 목차를 시작하고 새 항목이 들어갈 위치로 구조를 점검하는 절차가 기존 기록 정리법을 보강함.",
       "reviewed_at": "2026-12-09T20:01:42+00:00",
-      "modified_at": "2026-12-09T12:00:10Z",
+      "modified_at": "2026-12-10T12:00:10Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Journal"
       ],
@@ -323,7 +323,7 @@
       "source_layer": "openclaw-system",
       "reason": "요청을 서비스별 운영 정본에 연결하고 종료된 수집 범위를 구분하는 내부 레지스트리로 보관; 공개 위키 대상 아님.",
       "reviewed_at": "2026-12-08T20:01:41+00:00",
-      "modified_at": "2026-12-08T19:30:03Z",
+      "modified_at": "2026-12-10T06:52:48Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -337,7 +337,7 @@
       "source_layer": "shdkej-content",
       "reason": "노트 구조 개편과 콘텐츠 대상 설정에 관한 월간 관찰로 보존; 기존 분류에 반영된 변경과 미검증 아이디어를 공개 근거로 추가하지 않음.",
       "reviewed_at": "2026-12-08T20:01:41+00:00",
-      "modified_at": "2026-12-09T12:00:10Z",
+      "modified_at": "2026-12-10T12:00:10Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -731,7 +731,7 @@
       "source_layer": "openclaw-system",
       "reason": "담당별 저장 및 검증·완료 경계를 정하는 내부 운영 계약으로만 선별 보존합니다.",
       "reviewed_at": "2026-12-06T20:01:39+00:00",
-      "modified_at": "2026-12-05T23:32:14Z",
+      "modified_at": "2026-12-10T06:58:52Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1127,7 +1127,7 @@
       "source_layer": "openclaw-system",
       "reason": "통합 운영 감사의 내부 절차로 확인했으며 KL 운영 참고로 보존하고 공개 위키 승격은 하지 않습니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-09T12:00:10Z",
+      "modified_at": "2026-12-09T20:04:55Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -5955,7 +5955,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Human/Principle.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-08T08:04:57Z",
+      "modified_at": "2026-12-10T12:00:10Z",
       "promotion_targets": [
         "/docs/outputs/Human/Principle"
       ],
