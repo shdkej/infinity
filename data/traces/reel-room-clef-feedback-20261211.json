@@ -55,6 +55,36 @@
         "tests/test_today_feedback.py",
         "docs/STUDIO.md"
       ]
+    },
+    {
+      "label": "video-automation account isolation commit",
+      "type": "source_commit",
+      "repository": "shdkej/video-automation",
+      "branch": "master",
+      "commit": "a7d521c1b7204564c031dfac821a24c8104191e0",
+      "parent": "5be29ddbb6650f4e2d25632377420d23e0ae7c76",
+      "remote_verified": true,
+      "paths": [
+        "web/today_feedback.py",
+        "web/today.py",
+        "web/today_batch.py",
+        "web/ui/src/studio/Today.tsx",
+        "tests/test_today_feedback.py",
+        "docs/STUDIO.md"
+      ]
+    },
+    {
+      "label": "role reviews and integration decisions",
+      "type": "role_review_record",
+      "path": "artifacts/reel-room-clef-feedback-20261211/work/role-reviews.md",
+      "logs": "artifacts/reel-room-clef-feedback-20261211/work/role-review-logs/",
+      "delegations": {
+        "round1_independent": "deleg_cc5dae3a",
+        "round1_cross": "deleg_51f2e32b",
+        "round2_independent": "deleg_eec3cbe7",
+        "round2_cross": "deleg_ec6d788c"
+      },
+      "route": "hermes delegate_task (codex CLI not installed on this host)"
     }
   ],
   "verifications": [
@@ -138,6 +168,51 @@
         "Date-level selected state is shared; another explicit account can displace prior account feedback history."
       ],
       "minimum_proposal": "Approval before implementation: keep server Clef fallback for existing non-feedback calls; omit feedback reads/writes when no verified account is available, isolate feedback decisions by verified account plus day, and preserve the shared board outside this feedback-only change. Regression: two unset requests get baseline; A and B same-day decisions do not displace one another; same-account uplift, fit order and no-hold/revise penalty stay intact."
+    },
+    {
+      "label": "genie account isolation fix verification",
+      "type": "implementation_test",
+      "at": "2026-12-11T01:30:02Z",
+      "by": "genie (Hermes, WSL)",
+      "result": "pass",
+      "scope": "SAM-approved: feedback decisions per account+day, existing Clef calls and shared board unchanged; no deploy, no paid calls, no archive",
+      "trust_rule": "tab sends both X-Clef-Account and X-Clef-Token; key=sha256(account+token); trusted only after that pair completed an existing Clef call (review or batch classify); server env fallback never reads/writes feedback",
+      "red_counterexamples": {
+        "reproduced_on_5be29dd": [
+          "two accounts same day: A history lost",
+          "unset requests share server-account history"
+        ],
+        "new_tests_on_5be29dd": "6 failed, 4 passed (first 10-test version)",
+        "fixed_on_a7d521c": true
+      },
+      "tests": {
+        "tests/test_today_feedback.py": "12 passed",
+        "full_suite": "244 passed",
+        "tsc": "pass",
+        "vite_build": "pass"
+      },
+      "cases": [
+        "A and B same-day picks kept separately; each lifts only its own next-day similar candidate (A: deskorganiz 2->1, B: hikingtrail 3->1)",
+        "unset / account-only / wrong token / unverified / server-fallback Clef success => baseline, no feedback files written",
+        "B hold/revise on A's pick does not affect A; A's own hold clears only A (no penalty)",
+        "failed Clef call and cached review do not verify",
+        "feedback write failure keeps batch finished, review and decision saved",
+        "60-day window, same day excluded, 10-pick cap, ~3.16x cap"
+      ],
+      "render": "ego lite local render with temp data and server env set to the same A pair: unset/account-only/wrong token => baseline, verified pair => similar candidate first with notice; Clef connection notice renders",
+      "limits": [
+        "separation unit is the Clef-accepted account+token pair, not a person: shared token merges, rotation starts fresh, revoked token stays trusted (no TTL)",
+        "server-env-only use gets no feedback",
+        "failures are silent in UI (warning log only)",
+        "CI image build for a7d521c pending at record time; Space stays pinned to bd72402",
+        "user outcome unmeasured"
+      ],
+      "pending": [
+        "피오 범위·검증 통합",
+        "Red 재검토",
+        "배포 여부 별도 결정",
+        "반영 꺼짐 상태 표시·verified TTL 후속 판단"
+      ]
     }
   ],
   "next_decision": {
