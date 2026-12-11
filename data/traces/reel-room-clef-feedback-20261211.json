@@ -39,8 +39,81 @@
       ]
     }
   ],
-  "artifacts": [],
-  "verifications": [],
+  "artifacts": [
+    {
+      "label": "video-automation commit",
+      "type": "source_commit",
+      "repository": "shdkej/video-automation",
+      "branch": "master",
+      "commit": "5be29ddbb6650f4e2d25632377420d23e0ae7c76",
+      "remote_verified": true,
+      "paths": [
+        "web/today_feedback.py",
+        "web/today.py",
+        "web/today_batch.py",
+        "web/ui/src/studio/Today.tsx",
+        "tests/test_today_feedback.py",
+        "docs/STUDIO.md"
+      ]
+    }
+  ],
+  "verifications": [
+    {
+      "label": "genie implementation verification",
+      "type": "implementation_test",
+      "at": "2026-12-11T02:20:00Z",
+      "by": "genie (Hermes, WSL)",
+      "result": "pass",
+      "deployment": "not_deployed_out_of_scope; Space reel-room pinned to bd72402; CI image build only (run 48686999931)",
+      "fixed_pool": {
+        "no_history": [
+          "morningrout",
+          "deskorganiz",
+          "desklowview",
+          "deskvlogmed",
+          "cookinglow0"
+        ],
+        "same_account_similar_pick": [
+          "deskorganiz",
+          "morningrout",
+          "desklowview",
+          "deskvlogmed",
+          "cookinglow0"
+        ],
+        "unchanged_cases": [
+          "no history",
+          "revise/hold only",
+          "pick then revise/hold",
+          "other account",
+          "no account",
+          "61 days old",
+          "same day",
+          "invalid account header",
+          "unrelated latest pick"
+        ]
+      },
+      "tests": {
+        "tests/test_today_feedback.py": "13 passed",
+        "full_suite": "245 passed",
+        "tsc": "pass"
+      },
+      "render": "ego lite local render with temp data: same account lifts similar candidate with notice; other account baseline without notice",
+      "role_review": {
+        "route": "hermes delegate_task (codex CLI not installed on this host)",
+        "independent": "deleg_cc5dae3a",
+        "cross_review": "deleg_51f2e32b",
+        "blocking_objections": 0
+      },
+      "evidence_paths": [
+        "/home/sam/workspace/outputs/managed/2026-12-11/reel-room-clef-feedback-20261211/summary.md (host-local)"
+      ],
+      "pending": [
+        "피오 범위·검증 통합",
+        "배포 여부 별도 결정",
+        "사용자 성과 미측정"
+      ]
+    }
+  ],
   "next_decision": {
     "status": "in_progress",
     "value": "피오가 범위와 검증을 통합하고 Windows 지니가 단일 구현 담당. 운영 배포 별도."
