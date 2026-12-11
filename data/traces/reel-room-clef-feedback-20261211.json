@@ -112,10 +112,36 @@
         "배포 여부 별도 결정",
         "사용자 성과 미측정"
       ]
+    },
+    {
+      "label": "PO evidence reconciliation after formal Red hold",
+      "type": "po_evidence_audit",
+      "at": "2026-12-11T01:16:34.712896+00:00",
+      "result": "hold",
+      "red_report": "https://github.com/shdkej/knowledge-lab/blob/dda3d61e9012985b33ff0b18e21a0ca07cf8b91e/source/openclaw-system/data/red-reviews/2026-12.md",
+      "implementation_handoff": "https://app.slack.com/archives/C0CE0DV9MM2/p1796951472732899",
+      "confirmed": "Windows Genie reports a Hermes four-role pass and cross-review, with aggregate changes to stale display order, 60-day horizon, repeat read cost and UI notice. Original trace lists deleg_cc5dae3a and deleg_51f2e32b; IDs and summary are not role-level evidence.",
+      "missing": {
+        "first_pass": [
+          "Planner",
+          "Developer",
+          "Marketer",
+          "Operator"
+        ],
+        "cross_responses": "Role-attributed response texts and referenced artifacts unavailable",
+        "original_integration": "Decision mapping objections to accept/reject decisions and evidence unavailable; this PO audit does not substitute retroactively"
+      },
+      "limits": "Searched origin/main and visible session history. Windows host-local originals not accessed; absence is not proof the reviews did not run.",
+      "po_decision": "Ranking behavior passes within tested scope; account isolation and formal closeout are on hold. Neither archive, app changes, nor deployment were performed.",
+      "blockers": [
+        "Clef-unset requests converge on shared server account when configured; single-operator usage is reported, not confirmed or approved as an isolation exception.",
+        "Date-level selected state is shared; another explicit account can displace prior account feedback history."
+      ],
+      "minimum_proposal": "Approval before implementation: keep server Clef fallback for existing non-feedback calls; omit feedback reads/writes when no verified account is available, isolate feedback decisions by verified account plus day, and preserve the shared board outside this feedback-only change. Regression: two unset requests get baseline; A and B same-day decisions do not displace one another; same-account uplift, fit order and no-hold/revise penalty stay intact."
     }
   ],
   "next_decision": {
     "status": "in_progress",
-    "value": "피오가 범위와 검증을 통합하고 Windows 지니가 단일 구현 담당. 운영 배포 별도."
+    "value": "정식 Red 보류. Windows 지니에게 네 역할 원문/교차 응답/통합 결정 포인터를 회수하고 SAM이 격리 보완 범위를 승인한 뒤 재검토. Archive 및 배포 금지."
   }
 }
