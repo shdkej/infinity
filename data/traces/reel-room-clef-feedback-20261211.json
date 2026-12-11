@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "intent_id": "reel-room-clef-feedback-20261211",
-  "status": "inbox",
+  "status": "archived",
   "trace_completeness": "complete",
   "request": {
     "raw": {
@@ -37,6 +37,23 @@
       "evidence_paths": [
         "INTENTS.yaml"
       ]
+    },
+    {
+      "type": "archive",
+      "at": "2026-12-11T01:41:40Z",
+      "report_path": "reports/reel-room-clef-feedback-20261211/2026-12-11.html",
+      "evidence_paths": [
+        "reports/reel-room-clef-feedback-20261211/2026-12-11.html",
+        "artifacts/reel-room-clef-feedback-20261211/work/red-closeout.md",
+        "artifacts/reel-room-clef-feedback-20261211/work/remote-closeout.md"
+      ],
+      "research_mode": "exploratory_research",
+      "verification": {
+        "red_status": "pass",
+        "red_report_path": "artifacts/reel-room-clef-feedback-20261211/work/red-closeout.md",
+        "remote_verified": "pass",
+        "remote_proof_path": "artifacts/reel-room-clef-feedback-20261211/work/remote-closeout.md"
+      }
     }
   ],
   "artifacts": [
@@ -271,10 +288,20 @@
         "SAM confirmation of final report and closeout evidence per Red",
         "Archive remote verification and dashboard card/report verification not completed"
       ]
+    },
+    {
+      "label": "Red verification evidence",
+      "path": "artifacts/reel-room-clef-feedback-20261211/work/red-closeout.md",
+      "status": "pass"
+    },
+    {
+      "label": "Remote verification evidence",
+      "path": "artifacts/reel-room-clef-feedback-20261211/work/remote-closeout.md",
+      "status": "pass"
     }
   ],
   "next_decision": {
-    "status": "in_progress",
-    "value": "SAM 마감 증거 확인, KL 검색 영수증 확보 후 Archive 원장·상세·trace의 원격 반영과 대시보드 카드·링크를 검증합니다. 운영 배포는 별도 승인 및 토큰 수명 정책 확인이 필요합니다."
+    "status": "implemented",
+    "value": "구현 범위 종료. 운영 배포·토큰 수명은 별도 승인."
   }
 }
