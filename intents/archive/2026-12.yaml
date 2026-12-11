@@ -954,5 +954,6 @@ archive:
   artifact: artifacts/reel-room-clef-feedback-20261211/final/implementation-report.md
   result_summary: 제작 선택 제한 가점 및 계정·토큰 조합별 피드백 격리 통과. 운영 미배포.
   red_status: pass
+  remote_verified: pass
   red_report: https://github.com/shdkej/knowledge-lab/blob/83dd80b6c0aaf18b72ee021987df62094d131309/source/openclaw-system/data/red-reviews/2026-12.md
   knowledge_log: logs/agent-wiki-query.md#reel-room-clef-feedback-20261211
