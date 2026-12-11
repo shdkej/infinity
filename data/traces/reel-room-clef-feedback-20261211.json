@@ -213,10 +213,46 @@
         "배포 여부 별도 결정",
         "반영 꺼짐 상태 표시·verified TTL 후속 판단"
       ]
+    },
+    {
+      "label": "PO integration of isolation fix and recovered role evidence",
+      "type": "po_evidence_audit",
+      "at": "2026-12-11T01:36:19.673293+00:00",
+      "result": "scope_pass_pending_red",
+      "source_commit": "a7d521c1b7204564c031dfac821a24c8104191e0",
+      "evidence_paths": [
+        "artifacts/reel-room-clef-feedback-20261211/work/role-reviews.md",
+        "artifacts/reel-room-clef-feedback-20261211/work/role-review-logs/"
+      ],
+      "role_evidence": {
+        "original": {
+          "first": "deleg_cc5dae3a",
+          "cross": "deleg_51f2e32b"
+        },
+        "fix": {
+          "first": "deleg_eec3cbe7",
+          "cross": "deleg_ec6d788c"
+        },
+        "provenance": "Windows Genie Hermes manifests and live logs (may truncate); role decisions and integration recovered from signed-off handoff summary, not separate PO-run or byte-complete transcripts.",
+        "planner": "Accepted narrow scope with explicit shared/rotated/revoked-token limitations; TTL and status deferred.",
+        "developer": "Flagged write failure breaking review/batch; integrator made feedback best-effort, preserved main results, added regression tests; stale own pick possible if cancellation write fails.",
+        "marketer": "Cross-review requested clear verify-before-pick language; adopted.",
+        "operator": "Cross-review identified ordering; feedback write moved after board save. Warning log only; deployment checks recorded separately."
+      },
+      "approved_scope": "Feedback-only isolation by previously Clef-accepted account+token pair and board day, baseline/no feedback reads or writes when unverified including server-only fallback. Preserve shared board, existing Clef calls, fit tiers and no revise/hold penalty. No personal identity, new paid calls, retraining, deployment or Archive.",
+      "verification": {
+        "direct": "Inspected fixed source key, per-key/day storage and verified-file existence check; remote master SHA matched; CI image build push 48690502872 success for same SHA.",
+        "reported": "Windows Genie: fake Clef 12 and full 244 tests, tsc and Vite build passed and temp-data local render. Two prior Red counterexamples addressed in these tests; not rerun by PO."
+      },
+      "residual_risk": "Persisted verification has no expiry or revocation recheck. Shared exact pair shares history; rotated token starts fresh. Server-only use gets no feedback; failures can be UI-silent. No person-level isolation or production outcome claim.",
+      "deployment": {
+        "current": "Space origin/main 4b11eb210af8f90e413c568a490b2a93f51ee472 apps/reel-room/deployment.yaml pins bd724020c3cd3bf601103a9dac8cb4c53627677c; no Pod check. CI is not deployment.",
+        "gates": "Red re-review and explicit separate deployment approval. Document acceptable trust unit and TTL/revocation disposition before deploy; after approval verify full tests, persistent writable feedback-picks volume, warning visibility, token header excluded from ingress/access logs and approved live smoke."
+      }
     }
   ],
   "next_decision": {
     "status": "in_progress",
-    "value": "정식 Red 보류. Windows 지니에게 네 역할 원문/교차 응답/통합 결정 포인터를 회수하고 SAM이 격리 보완 범위를 승인한 뒤 재검토. Archive 및 배포 금지."
+    "value": "피오 제한 범위 통과 및 역할 증거 회수. 정식 Red가 a7d521c의 두 반례와 무만료 신뢰 경계를 재판정할 때까지 Inbox 유지. 운영 배포는 별도 승인, Archive 금지."
   }
 }
