@@ -1,31 +1,87 @@
 {
-  "generated_at": "2026-12-10T20:01:47.966Z",
+  "generated_at": "2026-12-11T20:02:12.954Z",
   "summary": {
-    "total": 761,
+    "total": 764,
     "wiki_reflected": 182,
-    "not_reflected": 579,
+    "not_reflected": 582,
     "by_status": {
+      "queued": 264,
+      "integrated": 27,
       "selected": 13,
-      "integrated": 26,
       "reviewed": 328,
-      "rejected": 132,
-      "queued": 262
+      "rejected": 132
     },
     "by_layer": {
-      "external-links": 181,
+      "infinity": 103,
       "openclaw-system": 408,
+      "external-links": 183,
       "shdkej-content": 65,
       "minimal-collect": 4,
-      "infinity": 102,
       "root": 1
     },
     "by_promotion_state": {
+      "not_applicable": 580,
       "pending_promotion": 2,
-      "not_applicable": 577,
       "reflected": 182
     }
   },
   "entries": [
+    {
+      "source": "source/infinity/archive/upstream/reel-room-clef-feedback-20261211.md",
+      "status": "queued",
+      "source_layer": "infinity",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-11T20:02:09Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/red-reviews/2026-12.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-11T12:00:10Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/2026-12-11-okr-objectives-and-key-results.md",
+      "status": "integrated",
+      "source_layer": "external-links",
+      "reason": "사용자 요청으로 원본 사진과 대조한 전사를 비공개 KL source에 보존. 위키 게시는 범위 밖.",
+      "reviewed_at": "2026-12-10T23:16:01Z",
+      "modified_at": "2026-12-10T23:16:01Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "사용자 요청으로 원본 사진과 대조한 전사를 비공개 KL source에 보존. 위키 게시는 범위 밖.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/external-links/ai-agents/2026-12-11-news-hada-topic-37745.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-10T21:51:49Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-05-03-parkmuhyeun.github.io-여러-서비스에서-트랜잭션을-어떻게-보장해줄-수-있을까-2.md",
       "status": "selected",
@@ -130,7 +186,7 @@
       "source_layer": "shdkej-content",
       "reason": "행동을 바꾸는 지표와 회고 목적에 관한 개인 메모. 짝지표의 적용 사례나 기준은 아직 없어 공개 근거로 추가하지 않음.",
       "reviewed_at": "2026-12-10T20:01:43+00:00",
-      "modified_at": "2026-12-10T12:00:10Z",
+      "modified_at": "2026-12-11T12:00:10Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1086,7 +1142,7 @@
       "source_layer": "openclaw-system",
       "reason": "기존 판정과 내부 운영 정본이라는 목적을 재확인했으며 공개 위키 연결 대상이 아닙니다.",
       "reviewed_at": "2026-12-05T20:01:15+00:00",
-      "modified_at": "2026-12-08T07:52:55Z",
+      "modified_at": "2026-12-11T12:00:10Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -1198,7 +1254,7 @@
       "source_layer": "openclaw-system",
       "reason": "OpenClaw 로컬 운영에 한정된 회고 자동화 정본으로 확인했으며 공개 위키 승격 범위가 아닙니다.",
       "reviewed_at": "2026-12-04T20:02:02+00:00",
-      "modified_at": "2026-12-07T19:30:02Z",
+      "modified_at": "2026-12-11T12:00:10Z",
       "promotion_targets": [
         "/docs/outputs/Idea/Travel"
       ],
@@ -1380,20 +1436,6 @@
     },
     {
       "source": "source/openclaw-system/data/agent-daily-results/capacity-2026-12.jsonl",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-04T19:30:03Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "자동 수집됨; 내용 판정 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/red-reviews/2026-12.md",
       "status": "queued",
       "source_layer": "openclaw-system",
       "reason": "자동 수집됨; 내용 판정 대기",
