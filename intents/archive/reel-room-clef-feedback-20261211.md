@@ -1,0 +1,30 @@
+# [reel-room-clef-feedback-20261211] 릴룸 제작 선택 피드백
+- id: reel-room-clef-feedback-20261211
+- status: archived
+- completed_at: 2026-12-11T01:40:50Z
+- task_type: implementation
+- result_summary: 제작 선택 제한 가점 및 계정·토큰 조합별 피드백 격리 통과. 운영 미배포.
+- final_artifact: artifacts/reel-room-clef-feedback-20261211/final/implementation-report.md
+- report: reports/reel-room-clef-feedback-20261211/2026-12-11.html
+- context_pack: intents/context/reel-room-clef-feedback-20261211.json
+- knowledge_log: logs/agent-wiki-query.md#reel-room-clef-feedback-20261211
+- knowledge_status: raw
+- knowledge_decision: retain_in_infinity
+- knowledge_targets: []
+- knowledge_reflection: 해당 프로젝트 한정 회귀 근거. 운영 정책은 별도 판단.
+- knowledge_commit: none
+- red_status: pass
+- red_report: https://github.com/shdkej/knowledge-lab/blob/83dd80b6c0aaf18b72ee021987df62094d131309/source/openclaw-system/data/red-reviews/2026-12.md
+- metric_result: Red 독립 가짜 Clef 12/12, 격리 반례 두 건 해소.
+- metric_next_decision: 구현 범위 종료; 배포 별도 승인.
+- execution_mode: multi_subagent_roles
+- complexity_tier: medium
+- infinity_commit: f9000dc934e4e2c55cbb24753f072cb7dd5d4ccf
+- infinity_push_verified: true (종료 보고 원격; Archive 검증 별도)
+- role_subagents:
+  - Planner: deleg_eec3cbe7/task-0 → deleg_ec6d788c/task-0; 범위 수용, 신뢰 수명 한계 공개.
+  - Developer: deleg_eec3cbe7/task-1 → deleg_ec6d788c/task-1; 저장 실패 격리 반영 및 재검토.
+  - Marketer: deleg_eec3cbe7/task-2 → deleg_ec6d788c/task-2; 성공 전 선택 미반영 안내 채택.
+  - Operator: deleg_eec3cbe7/task-3 → deleg_ec6d788c/task-3; 보드 저장 이후 기록 및 운영 점검 분리.
+- 역할 근거: artifacts/reel-room-clef-feedback-20261211/work/role-reviews.md
+- 다음: 운영 토큰 수명·공유·교체 판단은 구현과 분리한다.
