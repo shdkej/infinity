@@ -2,7 +2,38 @@ version: 1
 format: infinity-intents-yaml
 lanes:
   backlog: []
-  inbox: []
+  inbox:
+    - id: reel-room-clef-feedback-20261211
+      title: 릴룸 제작 선택을 다음 Clef 추천 순위에 반영
+      task_name: 릴룸 제작 선택을 다음 Clef 추천 순위에 반영
+      status: inbox
+      priority: normal
+      task_type: implementation
+      target_agent: genie
+      source: slack
+      created_at: '2026-12-11T00:49:33+00:00'
+      user_intent: 오늘 만들 영상에서 내가 제작으로 고른 영상의 특성이 다음 추천에 반영되게 한다.
+      desired_outcome: 최근 제작 선택과 유사한 후보에 제한된 가점을 적용하고 기존 시청자 적합도는 유지한다. 이력이 없으면 기존 순위를 유지한다.
+      out_of_scope: 보류·수정 감점, 모델 재학습, 운영 배포, 추가 유료 호출, 기존 무관 변경
+      success_evidence: 같은 고정 후보군에서 제작 이력 유무로 순위를 비교해 유사 후보 상승을 보이고, 보류·수정만 있거나 이력이 없으면 기존 순위 유지 및 회귀 테스트 통과를 확인한다.
+      source_repository: /home/ubuntu/workspace/video-automation
+      approval_boundary: 구현과 무비용 검증 승인. 운영 배포·유료 호출 별도.
+      next_action: '피오가 결과 통합. Windows 지니만 코드 수정. #desk 인계와 코드·테스트 증거를 확인한다.'
+      metric_question: 제작 선택이 다음 유사 후보 순위를 실제로 바꾸는가?
+      metric_signal: 동일 후보군에서 선택 이력 유무별 순위
+      metric_decision_rule: 유사 후보 상승, 이력 없음 및 보류·수정만 있을 때 순위 동일이면 통과
+      context_pack: intents/context/reel-room-clef-feedback-20261211.json
+      context_documents_checked:
+      - /home/ubuntu/workspace/prompt-archive/LLM.md
+      - /home/ubuntu/workspace/infinity/INFINITY_OPERATING_RULES.md
+      - /home/ubuntu/workspace/infinity/INTENTS.yaml
+      - /home/ubuntu/workspace/knowledge-lab/agent-wiki/content/docs/index.mdx
+      context_searches:
+      - 릴룸 Clef Reel Room video-automation
+      notification_channel: slack
+      notification_target: channel:C0BR41W31MM
+      notification_thread: '1796949746.973709'
+      notification_reply_to: '1796950085.031699'
   waiting: []
   active: []
   latest_cycle:
