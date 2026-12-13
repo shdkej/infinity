@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-13T19:30:08.084Z",
+  "generated_at": "2026-12-13T20:02:15.810Z",
   "summary": {
     "total": 781,
     "wiki_reflected": 183,
     "not_reflected": 598,
     "by_status": {
-      "queued": 278,
+      "reviewed": 339,
+      "queued": 271,
       "selected": 13,
-      "reviewed": 332,
       "rejected": 130,
       "integrated": 28
     },
     "by_layer": {
-      "external-links": 184,
       "openclaw-system": 424,
       "shdkej-content": 65,
+      "external-links": 184,
       "infinity": 103,
       "minimal-collect": 4,
       "root": 1
@@ -26,6 +26,154 @@
     }
   },
   "entries": [
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-05-28-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "당일 개인 회고와 고객사·운영 작업 기록. 자동화 경계·상태 표면 원칙은 기존 위키 범위와 겹쳐 추가 공개 근거 없음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-05-28T15:19:58Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "당일 개인 회고와 고객사·운영 작업 기록. 자동화 경계·상태 표면 원칙은 기존 위키 범위와 겹쳐 추가 공개 근거 없음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-05-29-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "당일 회고·업무 경계 기록. 자동화 경계 원칙은 기존 위키에 이미 다뤄진 범위이며 고객사 맥락을 공개 근거로 쓰지 않음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-07-04T05:03:15Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "당일 회고·업무 경계 기록. 자동화 경계 원칙은 기존 위키에 이미 다뤄진 범위이며 고객사 맥락을 공개 근거로 쓰지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-05-30-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "당일 개인 회고와 업무 흐름 기록. 재사용 원칙은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-05-30T14:03:38Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "당일 개인 회고와 업무 흐름 기록. 재사용 원칙은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-05-31-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "당일 개인 회고와 인사이트 기록. 재사용 원칙은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-05-31T15:05:49Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "당일 개인 회고와 인사이트 기록. 재사용 원칙은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/daily-reviews/2026-06-01-review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "당일 회고와 의도 대비 흐름 기록. 해석은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-06-01T22:48:20Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "당일 회고와 의도 대비 흐름 기록. 해석은 기존 위키 범위와 겹치고 공개 근거로 추가할 근거 없음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/data/weekly_review.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "새 2026-W50 주간 회고는 개인 수면·작업 리듬과 다음 주 운영 원칙 기록. 적용 결과 전 단계라 기존 위키 공개 근거로 추가하지 않음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-12-13T19:30:04Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "새 2026-W50 주간 회고는 개인 수면·작업 리듬과 다음 주 운영 원칙 기록. 적용 결과 전 단계라 기존 위키 공개 근거로 추가하지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/docs/projects/WORLD_TRAVEL_PROJECT.md",
+      "status": "reviewed",
+      "source_layer": "openclaw-system",
+      "reason": "여행 종료(11-14 복귀) 상태 정정 한 줄 추가. 운영 원장 상태 변경이며 공개 위키 보강 대상 아님.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "여행 종료(11-14 복귀) 상태 정정 한 줄 추가. 운영 원장 상태 변경이며 공개 위키 보강 대상 아님.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/2026-12.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "새 12-13 절은 콘텐츠·회고·글쓰기 메모, 독서 인용, 아이디어 가설. 적용 결과가 없고 인용 원문 비중이 커 기존 위키 공개 근거로 추가하지 않음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "새 12-13 절은 콘텐츠·회고·글쓰기 메모, 독서 인용, 아이디어 가설. 적용 결과가 없고 인용 원문 비중이 커 기존 위키 공개 근거로 추가하지 않음.",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Health/Routine.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "하루 정리 항목의 체크 상태 갱신과 빈 줄 정리. 개인 진행 상태 표시로, 기존 Routine 페이지에 추가할 재사용 지식 변화 없음.",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [
+        "/docs/outputs/Health/Routine"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
+    {
+      "source": "source/shdkej-content/Integration/Creator.md",
+      "status": "reviewed",
+      "source_layer": "shdkej-content",
+      "reason": "Deep Knowledge에서 Integration으로 경로만 이동, blob 동일(이전 판정 유지). 위키 내비게이션 매핑의 sourceDir 갱신 필요(lint 차단 원인).",
+      "reviewed_at": "2026-12-13T20:02:12+00:00",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [
+        "/docs/outputs/Integration/Creator"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
     {
       "source": "source/external-links/marketing/2026-12-13-composio-outlier-creator-program.md",
       "status": "queued",
@@ -39,38 +187,6 @@
       "promotion_reason": "자동 수집됨; 내용 판정 대기",
       "promotion_target_note": "",
       "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/docs/projects/WORLD_TRAVEL_PROJECT.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-13T12:08:30Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/shdkej-content/Integration/Creator.md",
-      "status": "queued",
-      "source_layer": "shdkej-content",
-      "reason": "자동 수집됨; 내용 판정 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-12-13T12:08:30Z",
-      "promotion_targets": [
-        "/docs/outputs/Integration/Creator"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
     },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-05-03-parkmuhyeun.github.io-여러-서비스에서-트랜잭션을-어떻게-보장해줄-수-있을까-2.md",
@@ -195,20 +311,6 @@
       "reflection_basis": [],
       "promotion_state": "not_applicable",
       "promotion_reason": "AI 브리핑 크론의 현재 실행 계약(모델 지정 이력 포함)을 KL 운영 정본으로 보존. 계정·작업 ID가 포함된 운영 문서라 맞는 공개 위키 대상 없음.",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/shdkej-content/2026-12.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "새 12-12 절은 집중·시간표·장사식 회고·웰니스 방향에 관한 개인 메모와 가설. 적용 결과가 없어 기존 위키 공개 근거로 추가하지 않음.",
-      "reviewed_at": "2026-12-12T20:01:57+00:00",
-      "modified_at": "2026-12-13T12:08:30Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "새 12-12 절은 집중·시간표·장사식 회고·웰니스 방향에 관한 개인 메모와 가설. 적용 결과가 없어 기존 위키 공개 근거로 추가하지 않음.",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
@@ -6317,24 +6419,6 @@
       "wiki_reflected": true
     },
     {
-      "source": "source/shdkej-content/Health/Routine.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Routine.mdx",
-      "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-13T12:08:30Z",
-      "promotion_targets": [
-        "/docs/outputs/Health/Routine"
-      ],
-      "reflection_basis": [
-        "wiki_source_link"
-      ],
-      "promotion_state": "reflected",
-      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
-      "promotion_target_note": "",
-      "wiki_reflected": true
-    },
-    {
       "source": "source/shdkej-content/Human/Balance.md",
       "status": "reviewed",
       "source_layer": "shdkej-content",
@@ -10639,20 +10723,6 @@
       "wiki_reflected": false
     },
     {
-      "source": "source/openclaw-system/data/weekly_review.md",
-      "status": "reviewed",
-      "source_layer": "openclaw-system",
-      "reason": "최근 활성 정본 또는 재사용 가능한 원자료; raw 검색 허용",
-      "reviewed_at": "2026-09-01T09:58:12Z",
-      "modified_at": "2026-12-13T19:30:04Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "최근 활성 정본 또는 재사용 가능한 원자료; raw 검색 허용",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
       "source": "source/openclaw-system/docs/content/X_API_TIMELINE_OPERATING.md",
       "status": "reviewed",
       "source_layer": "openclaw-system",
@@ -11043,20 +11113,6 @@
       "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
       "reviewed_at": "",
       "modified_at": "2026-07-04T14:53:26Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/daily-reviews/2026-05-29-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-07-04T05:03:15Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -11589,62 +11645,6 @@
       "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
       "reviewed_at": "",
       "modified_at": "2026-06-02T14:03:19Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/daily-reviews/2026-06-01-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-06-01T22:48:20Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/daily-reviews/2026-05-31-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-31T15:05:49Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/daily-reviews/2026-05-30-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-30T14:03:38Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/data/daily-reviews/2026-05-28-review.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-05-28T15:19:58Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
