@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-12T20:02:01.044Z",
+  "generated_at": "2026-12-13T19:30:08.084Z",
   "summary": {
-    "total": 780,
-    "wiki_reflected": 182,
+    "total": 781,
+    "wiki_reflected": 183,
     "not_reflected": 598,
     "by_status": {
+      "queued": 278,
       "selected": 13,
-      "reviewed": 333,
+      "reviewed": 332,
       "rejected": 130,
-      "integrated": 28,
-      "queued": 276
+      "integrated": 28
     },
     "by_layer": {
-      "external-links": 183,
+      "external-links": 184,
       "openclaw-system": 424,
       "shdkej-content": 65,
       "infinity": 103,
@@ -20,12 +20,58 @@
       "root": 1
     },
     "by_promotion_state": {
-      "pending_promotion": 2,
       "not_applicable": 596,
-      "reflected": 182
+      "reflected": 183,
+      "pending_promotion": 2
     }
   },
   "entries": [
+    {
+      "source": "source/external-links/marketing/2026-12-13-composio-outlier-creator-program.md",
+      "status": "queued",
+      "source_layer": "external-links",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "자동 수집됨; 내용 판정 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/openclaw-system/docs/projects/WORLD_TRAVEL_PROJECT.md",
+      "status": "queued",
+      "source_layer": "openclaw-system",
+      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [],
+      "reflection_basis": [],
+      "promotion_state": "not_applicable",
+      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
+      "promotion_target_note": "",
+      "wiki_reflected": false
+    },
+    {
+      "source": "source/shdkej-content/Integration/Creator.md",
+      "status": "queued",
+      "source_layer": "shdkej-content",
+      "reason": "자동 수집됨; 내용 판정 대기",
+      "reviewed_at": "",
+      "modified_at": "2026-12-13T12:08:30Z",
+      "promotion_targets": [
+        "/docs/outputs/Integration/Creator"
+      ],
+      "reflection_basis": [
+        "wiki_source_link"
+      ],
+      "promotion_state": "reflected",
+      "promotion_reason": "Agent Wiki outputs 출처 링크 또는 ingest target이 명시됨",
+      "promotion_target_note": "",
+      "wiki_reflected": true
+    },
     {
       "source": "source/external-links/notion-social-media-content/items/2026-05-03-parkmuhyeun.github.io-여러-서비스에서-트랜잭션을-어떻게-보장해줄-수-있을까-2.md",
       "status": "selected",
@@ -158,7 +204,7 @@
       "source_layer": "shdkej-content",
       "reason": "새 12-12 절은 집중·시간표·장사식 회고·웰니스 방향에 관한 개인 메모와 가설. 적용 결과가 없어 기존 위키 공개 근거로 추가하지 않음.",
       "reviewed_at": "2026-12-12T20:01:57+00:00",
-      "modified_at": "2026-12-12T12:00:12Z",
+      "modified_at": "2026-12-13T12:08:30Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
@@ -823,20 +869,6 @@
       "reflection_basis": [],
       "promotion_state": "not_applicable",
       "promotion_reason": "요청을 서비스별 운영 정본에 연결하고 종료된 수집 범위를 구분하는 내부 레지스트리로 보관; 공개 위키 대상 아님.",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/shdkej-content/Deep Knowledge/Creator.md",
-      "status": "reviewed",
-      "source_layer": "shdkej-content",
-      "reason": "이동된 창작자 원문의 역할 구분은 기존 Creator 페이지에 반영됨. 새 예술사 메모는 관찰·가설이므로 이번 공개 보강 근거로 쓰지 않음.",
-      "reviewed_at": "2026-12-08T20:01:41+00:00",
-      "modified_at": "2026-12-08T08:32:52Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "이동된 창작자 원문의 역할 구분은 기존 Creator 페이지에 반영됨. 새 예술사 메모는 관찰·가설이므로 이번 공개 보강 근거로 쓰지 않음.",
       "promotion_target_note": "",
       "wiki_reflected": false
     },
@@ -2700,20 +2732,6 @@
     },
     {
       "source": "source/openclaw-system/docs/projects/MODOO_STARTUP_ROUND2_ROUND1_SUPPORT_GUIDE_2026-10.md",
-      "status": "queued",
-      "source_layer": "openclaw-system",
-      "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "reviewed_at": "",
-      "modified_at": "2026-11-28T17:16:56Z",
-      "promotion_targets": [],
-      "reflection_basis": [],
-      "promotion_state": "not_applicable",
-      "promotion_reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
-      "promotion_target_note": "",
-      "wiki_reflected": false
-    },
-    {
-      "source": "source/openclaw-system/docs/projects/WORLD_TRAVEL_PROJECT.md",
       "status": "queued",
       "source_layer": "openclaw-system",
       "reason": "원문 확인 완료; 현재성·재사용 범위 또는 소비자 경로 판단 대기",
@@ -6304,7 +6322,7 @@
       "source_layer": "shdkej-content",
       "reason": "Agent Wiki의 명시적 원문 참조 확인 · Health/Routine.mdx",
       "reviewed_at": "2026-11-26T22:22:47Z",
-      "modified_at": "2026-12-08T07:52:55Z",
+      "modified_at": "2026-12-13T12:08:30Z",
       "promotion_targets": [
         "/docs/outputs/Health/Routine"
       ],
@@ -10626,7 +10644,7 @@
       "source_layer": "openclaw-system",
       "reason": "최근 활성 정본 또는 재사용 가능한 원자료; raw 검색 허용",
       "reviewed_at": "2026-09-01T09:58:12Z",
-      "modified_at": "2026-12-12T12:00:12Z",
+      "modified_at": "2026-12-13T19:30:04Z",
       "promotion_targets": [],
       "reflection_basis": [],
       "promotion_state": "not_applicable",
