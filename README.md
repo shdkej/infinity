@@ -1,5 +1,7 @@
 # Infinity
 
+> **보관됨 (2026-12-14):** 작업 관리는 Linear SAM 팀으로 옮겼습니다. 운영 규칙은 [prompt-archive `skills/custom/infinity`](https://github.com/shdkej/prompt-archive/tree/main/skills/custom/infinity), 주제별 최종본은 [knowledge-lab `source/infinity/final`](https://github.com/shdkej/knowledge-lab/tree/main/source/infinity/final)에 있습니다. 이 저장소는 이력 보관용 읽기 전용입니다.
+
 사용자의 요청을 접수하고, 에이전트의 실행·대기·완료 결과를 추적하는 태스크 관리 도구입니다. 현재 상태는 GitHub `main`의 YAML 원장으로 관리하며, [대시보드](https://infinity.aws.shdkej.com/)에서 확인합니다.
 
 ## 사용 흐름
